@@ -1,4 +1,4 @@
-// 諜戰情報 網頁版 v1.10
+// 諜戰情報 網頁版 v1.11
 (()=>{'use strict';
 const IMAGES=new Set(["情報卡_截獲.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,直達,3,,,\r\n鎖定,藍,直達,3,,,\r\n鎖定,黑,直達,6,,,\r\n調虎離山,紅,文本,2,,,\r\n調虎離山,藍,文本,2,,,\r\n調虎離山,黑,文本,2,,,\r\n截獲,紅,密電,1,,,\r\n截獲,藍,密電,1,,,\r\n截獲,黑,密電,6,,,\r\n退回,紅,文本,3,,,\r\n退回,藍,文本,3,,,\r\n退回,黑,文本,2,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,2,,,\r\n識破,紅,直達,5,,,\r\n識破,藍,直達,5,,,\r\n識破,黑,直達,4,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n真偽莫辨,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,直達,2,,,\r\n鎖定,藍,直達,2,,,\r\n鎖定,黑,直達,4,,,\r\n鎖定,紅黑,直達,2,,,\r\n鎖定,藍黑,直達,2,,,\r\n調虎離山,紅,文本,2,,,\r\n調虎離山,藍,文本,2,,,\r\n調虎離山,紅黑,文本,1,,,\r\n調虎離山,藍黑,文本,1,,,\r\n截獲,紅,密電,1,,,\r\n截獲,藍,密電,1,,,\r\n截獲,黑,密電,4,,,\r\n截獲,紅黑,密電,1,,,\r\n截獲,藍黑,密電,1,,,\r\n退回,紅,文本,2,,,\r\n退回,藍,文本,2,,,\r\n退回,黑,文本,2,,,\r\n退回,紅黑,文本,1,,,\r\n退回,藍黑,文本,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,2,,,\r\n識破,紅,直達,4,,,\r\n識破,藍,直達,4,,,\r\n識破,黑,直達,2,,,\r\n識破,紅黑,直達,2,,,\r\n識破,藍黑,直達,2,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n真偽莫辨,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
@@ -45,7 +45,7 @@ const $L = {
     OrderBy: (s, f) => $arrOf(s).map(x => ({ x, k: f(x) })).sort((a, b) => $cmp(a.k, b.k)).map(q => q.x),
     OrderByDescending: (s, f) => $arrOf(s).map(x => ({ x, k: f(x) })).sort((a, b) => $cmp(b.k, a.k)).map(q => q.x),
     Range: (a, n) => Array.from({ length: n }, (_, i) => a + i), Reverse: s => [...$it(s)].reverse(),
-    Select: (s, f) => Array.from($arrOf(s), (x, i) => f(x, i)), SelectMany: (s, f) => $arrOf(s).flatMap(x => [...$it(f(x))]),
+    Select: (s, f) => Array.from($arrOf(s), (x, i) => f(x, i)), SelectMany: (s, f) => $arrOf(s).flatMap((x, i) => [...$it(f(x, i))]),
     Skip: (s, n) => $arrOf(s).slice(n), Sum: (s, f) => $arrOf(s).reduce((t, x) => t + (f ? f(x) : x), 0), Take: (s, n) => $arrOf(s).slice(0, Math.max(0, n)),
     ToArray: s => [...$it(s)], ToList: s => [...$it(s)], Where: (s, f) => $arrOf(s).filter((x, i) => f(x, i))
 };
@@ -120,7 +120,7 @@ const $px = v => v + 'px', $D = document;
 const HorizontalAlignment = { Left: 'start', Center: 'center', Right: 'end', Stretch: 'stretch' }, VerticalAlignment = { Top: 'start', Center: 'center', Bottom: 'end', Stretch: 'stretch' };
 const Visibility = { Visible: 0, Hidden: 1, Collapsed: 2 }, Orientation = { Vertical: 0, Horizontal: 1 }, Dock = { Left: 0, Right: 2 }, Stretch = { None: 0, Fill: 1, Uniform: 2, UniformToFill: 3 };
 const TextAlignment = { Left: 'left', Center: 'center', Right: 'right' }, TextWrapping = { NoWrap: 'pre', Wrap: 'pre-wrap' }, TextTrimming = { None: 0, CharacterEllipsis: 1 }, LineStackingStrategy = { BlockLineHeight: 1 };
-const FontWeights = { Normal: '400', Bold: '700' }, Cursors = { Hand: 'pointer' }, ScrollBarVisibility = { Auto: 'auto', Hidden: 'hidden' }, PenLineCap = { Round: 'round', Triangle: 'butt', Flat: 'butt' }, PenLineJoin = { Round: 'round', Bevel: 'bevel' };
+const FontWeights = { Normal: '400', Bold: '700' }, Cursors = { Hand: 'pointer', Help: 'help' }, ScrollBarVisibility = { Auto: 'auto', Hidden: 'hidden' }, PenLineCap = { Round: 'round', Triangle: 'butt', Flat: 'butt' }, PenLineJoin = { Round: 'round', Bevel: 'bevel' };
 const BitmapScalingMode = { HighQuality: 1 }, RenderOptions = { SetBitmapScalingMode() { } }, PixelFormats = { Pbgra32: 1 }, BitmapCacheOption = { OnLoad: 1 }, BrushMappingMode = { Absolute: 1, RelativeToBoundingBox: 0 }, WindowStartupLocation = { CenterScreen: 1 };
 const Key = { Enter: 'Enter', Escape: 'Escape', Space: ' ' };
 
@@ -2765,10 +2765,10 @@ class Engine_Transit{
  Known=new Set([]);
 }
 class GameVersion{
- static Number="1.10";
+ static Number="1.11";
  static Date="2027-01-01";
  static get Text(){
-return "v"+$s("1.10");
+return "v"+$s("1.11");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
@@ -2943,7 +2943,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="1.10";
+ static Version="1.11";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3002,7 +3002,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="1.10";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="1.11";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -3198,7 +3198,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="1.10"){
+if(x.M.Version!=="1.11"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -3572,7 +3572,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="1.10"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="1.11"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -6805,6 +6805,32 @@ let t=Theme.Text(title,title.length>16?38:50,draw?Theme.Paper:Theme.Brass,true);
 Theme.At(Theme.Center(t,1140),0,title.length>16?26:18,g);
 if(!draw){Theme.At(Theme.Center(Theme.Text(win?"你獲勝了":"你輸了",24,win?Theme.Good:Theme.Dim,true),1140),0,88,g);}
 let why=((i)=>steal&&i===e.Seat?"勝利被奪走":steal&&i===e.Target?"奪走勝利":ways[i]===WinWay.Faction?"達成條件":ways[i]===WinWay.Mission?"完成任務":ways[i]===WinWay.Shared||ways[i]===WinWay.Escort?"一同獲勝":ways[i]===WinWay.Wipe?"殲滅敵方":ways[i]===WinWay.Last?(e.Flag?"全員殲滅":"最後倖存"):ways[i]!==WinWay.None?"隊友獲勝":!nv.Seats[i].Alive?(nv.Seats[i].Killed?"死亡":"輸掉"):"");
+let spots=[];
+let tip=null;
+let spot=((i,x,y,w,h,above)=>{
+if(e.Factions[i]!==Faction.Bystander||nv.Seats[i].Role===Role.None){return;}
+let b=$init(new Border(),$o1=>{$o1.Width=w;$o1.Height=h;$o1.Background=Brushes.Transparent;$o1.Cursor=Cursors.Help;});
+Theme.At(b,x,y,g);
+spots.push(b);
+$ev(b,"MouseLeave",((o,a)=>{
+if(tip!=null){
+g.Children.Remove(tip);
+tip=null;
+}
+}));
+$ev(b,"MouseEnter",((o,a)=>{
+if(tip!=null){g.Children.Remove(tip);}
+let r=Roles.Get(nv.Seats[i].Role);
+let p=$init(new StackPanel(),$o1=>{$o1.Width=340;});
+p.Children.Add(Theme.Text($s(r.Name)+"的獲勝條件",17,Theme.Brass,true));
+let m=Theme.Text(r.Mission,19,Theme.Paper);
+m.Margin=new Thickness(0,5,0,0);
+p.Children.Add(m);
+tip=$init(new Border(),$o1=>{$o1.Child=p;$o1.Background=Theme.Ink;$o1.BorderBrush=Theme.Brass;$o1.BorderThickness=new Thickness(2);$o1.CornerRadius=new CornerRadius(8);$o1.Padding=new Thickness(16,10,16,13);$o1.IsHitTestVisible=false;});
+tip.Measure(new Size(400,400));
+Theme.At(tip,Math.max(8,Math.min(1132-tip.DesiredSize.Width,x+w/2-tip.DesiredSize.Width/2)),above?y-tip.DesiredSize.Height-8:y+h+4,g);
+}));
+});
 let lead=steal?e.Target:e.Seat;
 let up=$L.ToList($L.OrderBy($L.Where($L.Range(0,n),((i)=>ways[i]!==WinWay.None)),((i)=>i===lead?0:1)));
 let low=$L.ToList($L.Where($L.Range(0,n),((i)=>!$C.has(up,i))));
@@ -6828,6 +6854,7 @@ Theme.At(tag,x+cw/2-tag.DesiredSize.Width/2,y-20,g);
 let nm=Theme.Text(i===nv.Me?"你":nv.Seats[i].Name,25,Theme.Paper,true);
 Theme.At(Theme.Center(nm,w),x0+a*w,394,g);
 Theme.At(Theme.Center(Theme.Text($s((role?$s(Roles.Get(nv.Seats[i].Role).Name)+"・":""))+$s(Names.Of$3(e.Factions[i])),18,e.Factions[i]===Faction.Lurker?Theme.B("#FF8A8E"):e.Factions[i]===Faction.Bureau?Theme.B("#86BBFF"):Theme.Brass,true),w),x0+a*w,428,g);
+spot(i,x0+a*w,y-20,w,474-y,false);
 }
 }
 if(low.length>0){
@@ -6848,8 +6875,10 @@ let s=Theme.Text(i===nv.Me?"你":nv.Seats[i].Name,18,Theme.Paper,true);
 Theme.At(Theme.Center(s,w),x0+a*w,y+108,g);
 if(role){Theme.At(Theme.Center(Theme.Text(Roles.Get(nv.Seats[i].Role).Name,15,Theme.Dim),w),x0+a*w,y+134,g);}
 Theme.At(Theme.Center(Theme.Text($s(Names.Of$3(e.Factions[i]))+$s((why(i)===""?"":"・"+$s(why(i)))),15,Theme.Dim),w),x0+a*w,y+(role?155:134),g);
+spot(i,x0+a*w,y,w,176,true);
 }
 }
+if(spots.length>0){Theme.At(Theme.Center(Theme.Text("滑鼠移到打醬油的玩家上，可以看他的獲勝條件",15,Theme.Dim),1140),0,824,g);}
 if(Session.IsHost){Theme.At(Theme.Button("回到等候室，再來一局",(()=>Session.Send($init(new Msg(),$o1=>{$o1.Kind="again";}))),Theme.Red,22,340,60),400,752,g);}
 else {Theme.At(Theme.Center(Theme.Text("等待房主開始下一局",20,Theme.Dim),1140),0,770,g);}
 return g;
