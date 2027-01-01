@@ -32,3 +32,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0E141A;color:#EFE6D2}
 .sv{overflow:hidden auto}
 .ns{scrollbar-width:none}.ns::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+#ask { position: fixed; inset: 0; z-index: 50; background: #0b1116c0; display: flex; align-items: center; justify-content: center; }
+#ask > div { background: #16232a; border: 2px solid #d3a94f; border-radius: 12px; padding: 30px 38px 28px; max-width: 460px; text-align: center; }
+#ask p { color: #f1e8d2; font-size: 21px; margin: 0 0 24px; line-height: 1.5; }
+#ask button { font: inherit; font-size: 18px; font-weight: 700; color: #f1e8d2; background: #2a424a; border: 1px solid #47606a; border-radius: 7px; padding: 11px 28px; margin: 0 8px; cursor: pointer; }
+#ask button.yes { background: #b8313a; }
