@@ -1,6 +1,6 @@
-// 諜戰情報 網頁版 v2.0
+// 諜戰情報 網頁版 v2.1
 (()=>{'use strict';
-const IMAGES=new Set(["情報卡_截獲.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,直達,3,,,\r\n鎖定,藍,直達,3,,,\r\n鎖定,黑,直達,6,,,\r\n調虎離山,紅,文本,2,,,\r\n調虎離山,藍,文本,2,,,\r\n調虎離山,黑,文本,2,,,\r\n截獲,紅,密電,1,,,\r\n截獲,藍,密電,1,,,\r\n截獲,黑,密電,6,,,\r\n退回,紅,文本,3,,,\r\n退回,藍,文本,3,,,\r\n退回,黑,文本,2,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,2,,,\r\n識破,紅,直達,5,,,\r\n識破,藍,直達,5,,,\r\n識破,黑,直達,4,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n真偽莫辨,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,直達,2,,,\r\n鎖定,藍,直達,2,,,\r\n鎖定,黑,直達,4,,,\r\n鎖定,紅黑,直達,2,,,\r\n鎖定,藍黑,直達,2,,,\r\n調虎離山,紅,文本,2,,,\r\n調虎離山,藍,文本,2,,,\r\n調虎離山,紅黑,文本,1,,,\r\n調虎離山,藍黑,文本,1,,,\r\n截獲,紅,密電,1,,,\r\n截獲,藍,密電,1,,,\r\n截獲,黑,密電,4,,,\r\n截獲,紅黑,密電,1,,,\r\n截獲,藍黑,密電,1,,,\r\n退回,紅,文本,2,,,\r\n退回,藍,文本,2,,,\r\n退回,黑,文本,2,,,\r\n退回,紅黑,文本,1,,,\r\n退回,藍黑,文本,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,2,,,\r\n識破,紅,直達,4,,,\r\n識破,藍,直達,4,,,\r\n識破,黑,直達,2,,,\r\n識破,紅黑,直達,2,,,\r\n識破,藍黑,直達,2,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n真偽莫辨,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n"},ASSETV={"Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"088e31","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
+const IMAGES=new Set(["情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n"},ASSETV={"Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"088e31","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
 const $it = x => x instanceof Map ? Array.from(x, ([Key, Value]) => ({ Key, Value })) : x;
 const $arrOf = x => x instanceof Map ? $it(x) : Array.isArray(x) ? x : Array.from(x);
@@ -441,7 +441,7 @@ if(this.pf==null){this.InitGuess();}
 for(let i=0;i<this.v.Seats.length;i++){if(this.v.Seats[i].Identity>=0&&this.v.Seats[i].Identity<3){this.Fix(i,this.v.Seats[i].Identity);}}
 this.Remember(e.Card);
 if(e.Cards!=null){for(let c of $it(e.Cards)){this.Remember(c);}}
-{let p;switch(e.Type){
+{let p,none;switch(e.Type){
 case Ev.PlayCard:
 if(e.Func===Func.Probe&&e.Card!=null){$ds(this.probes,e.StackId,e.Card);}
 break;
@@ -455,6 +455,15 @@ if(p!=null&&p.By===e.Seat&&!p.Unsure&&p.Card!=null){
 if(e.Flag){this.Fix(e.Target,p.Card.ProbeFaction);}
 else {this.Exclude(e.Target,p.Card.ProbeFaction);}
 }
+break;
+case Ev.DocRead:
+none=e.Card.Color===CardColor.Red?Faction.Lurker:e.Card.Color===CardColor.Blue?Faction.Bureau:Faction.Bystander;
+if(e.Flag){this.Exclude(e.Seat,none);}
+else {this.Fix(e.Seat,none);}
+break;
+case Ev.Replaced:case Ev.Transferred:
+this.lastTarget=(-1);
+this.lastText=this.v.Transit!=null&&this.v.Transit.FaceUp?this.v.Transit.Card:null;
 break;
 case Ev.Swap:case Ev.Unveil:
 this.lastText=this.v.Transit!=null&&this.v.Transit.FaceUp?this.v.Transit.Card:null;
@@ -736,7 +745,7 @@ left*=1-q;
 return sum+left*this.Value$1(this.me,c)-this.Keep(c);
 }
  Keep(c){
-let k=c.Func===Func.Expose||c.Func===Func.Intercept?0.8:c.Func===Func.Burn?0.7:c.Func===Func.Decode||c.Func===Func.Lock?0.5:0.2;
+let k=c.Func===Func.Doc?0:c.Func===Func.Expose||c.Func===Func.Intercept||c.Func===Func.Reinforce?0.8:c.Func===Func.Burn||c.Func===Func.Swap||c.Func===Func.Transfer?0.7:c.Func===Func.Decode||c.Func===Func.Lock?0.5:0.2;
 if(this.Hard&&(c.Func===Func.Intercept||c.Func===Func.Lure||c.Func===Func.Expose)&&this.Danger){k+=c.Func===Func.Intercept?6:3;}
 if(this.Neutral&&this.RoleOf(this.me)===Role.LaoGui&&c.Color===CardColor.Red){k+=4;}
 if(this.Neutral&&(this.RoleOf(this.me)===Role.LaoJin||this.RoleOf(this.me)===Role.Beret)&&c.Color!==CardColor.Black&&$L.Count(this.v.Hand,((x)=>x.Color===c.Color))<=3){k+=6;}
@@ -826,6 +835,8 @@ return sends.length>0?this.BestSend(sends,q,0.1,{get v(){return _x;},set v($){_x
 let sk=this.UseSkill(q);
 if(sk!=null){return sk;}
 if(sends.length===0&&end==null){return AiBrain.Fallback(q);}
+let extra=this.Extra(plays,spare,hoard,q);
+if(extra!=null){return extra;}
 if(this.lv===AiLevel.Easy){
 if(spare){
 let burn=this.Burn(plays,q);
@@ -880,6 +891,32 @@ let ch=$L.FirstOrDefault(plays,((x)=>x.Func===Func.Chaos));
 if(ch!=null&&spare&&best<(-1)&&this.Num(this.me,CardColor.Black)<2){return AiBrain.Use(ch,(-1),q);}
 return send;
 }
+ Fresh(s){
+let x=0,sum=0;
+for(let i=0;i<15;i++){
+let m=this.v.Mix==null?1:this.v.Mix[i];
+sum+=m;
+x+=m*this.Value$1(s,AiBrain.Tints[i%5]);
+}
+return x/sum;
+}
+ static Twice(f){
+return f===Func.Decode||f===Func.Transfer||f===Func.Swap;
+}
+ Extra(plays,spare,hoard,q){
+let o=$L.FirstOrDefault(plays,((x)=>x.Func===Func.Reinforce&&x.Skill===Skill.None));
+if(o!=null&&!(this.lv===AiLevel.Easy&&this.rng.Next(3)===0)){return AiBrain.Use(o,(-1),q);}
+if(!spare){return null;}
+o=$L.FirstOrDefault(plays,((x)=>x.Func===Func.Weigh&&x.Skill===Skill.None));
+if(o!=null&&!hoard){
+let rest=$L.ToList($L.Where(this.v.Hand,((c)=>c.Id!==o.CardId)));
+if(rest.length>=2&&($L.Average(rest,((c)=>this.Keep(c)))<0.45||!this.v.Sent&&$L.All(rest,((c)=>c.Has(CardColor.Black)))&&this.Num(this.me,CardColor.Black)>=2)){return AiBrain.Use(o,(-1),q);}
+}
+o=$L.FirstOrDefault(plays,((x)=>x.Func===Func.Gamble&&x.Skill===Skill.None));
+if(o==null||this.lv===AiLevel.Easy&&this.rng.Next(2)===0){return null;}
+let t=$L.First($L.OrderByDescending(o.Targets,((s)=>this.Fresh(s))));
+return this.Fresh(t)>(this.lv===AiLevel.Easy?0:1.5)?AiBrain.Use(o,t,q):null;
+}
  WasteLock(o,t){
 let c=this.CardOf(o);
 if(c.Trans!==Trans.Direct||o.Targets==null||t<0||this.v.Seats[t].Locked){return false;}
@@ -918,7 +955,7 @@ return null;
 if(q.Options.length===0||this.Alone){return null;}
 let sk=this.UseSkill(q);
 if(sk!=null){return sk;}
-let plays=$L.ToList($L.Where(q.Options,((o)=>o.Kind===OptKind.Play)));
+let plays=$L.ToList($L.Where(q.Options,((o)=>o.Kind===OptKind.Play&&!(AiBrain.Twice(o.Func)&&$L.Any(this.v.Stack,((k)=>k.Seat===this.me&&k.Func===o.Func))))));
 if(plays.length===0){return null;}
 let has=((f)=>$L.FirstOrDefault(plays,((o)=>o.Func===f&&o.Skill===Skill.None)));
 let tr=this.v.Transit;
@@ -942,6 +979,12 @@ if($C.has(x.Targets,top.Id)&&this.rng.NextDouble()<(this.Hard?0.95:0.7)&&this.Ha
 if(tr==null){return null;}
 if(q.AtMe){
 if((x=has(Func.Decode))!=null&&tr.Card==null&&this.rng.NextDouble()<(this.Hard?0.8:0.5)){return AiBrain.Use(x,(-1),q);}
+if((x=has(Func.Transfer))!=null&&!this.v.Seats[this.me].Locked){
+let val=((s)=>tr.Card!=null?this.Value$1(s,tr.Card):this.UnknownValue(s,tr.Trans));
+let to=$L.First($L.OrderByDescending(x.Targets,val));
+let keep=Math.max(val(this.me),tr.Card!=null?this.Expect$1(tr.Card):0);
+if(val(to)-keep>(tr.Card!=null?5:12)){return AiBrain.Use(x,to,q);}
+}
 if((x=has(Func.Return))!=null&&tr.Card!=null&&tr.Trans!==Trans.Direct&&!this.WantsIt()){
 let s=this.NextOf(this.me,tr.Dir),r=this.NextOf(this.me,-(tr.Dir));
 let f=this.Takes$1(s,tr.Card,tr.Trans,s===tr.Sender)*this.Value$1(s,tr.Card);
@@ -949,6 +992,10 @@ let g=this.Takes$1(r,tr.Card,tr.Trans,r===tr.Sender)*this.Value$1(r,tr.Card);
 if(g-f>5){return AiBrain.Use(x,(-1),q);}
 }
 return null;
+}
+if(tr.Card!=null&&(x=has(Func.Swap))!=null){
+let old=this.Expect$1(tr.Card),now=this.Expect$1(this.CardOf(x));
+if(old<(-20)&&now-old>20){return AiBrain.Use(x,(-1),q);}
 }
 if(this.v.Stack.length>0&&this.v.Stack[this.v.Stack.length-1].Func===Func.Intercept&&tr.Card==null){return null;}
 if(tr.Card!=null){
@@ -969,6 +1016,7 @@ if(tr==null||this.v.Seats[this.me].Lured||$L.Any(this.v.Stack,((s)=>s.Func===Fun
 if(tr.Trans===Trans.Direct){return tr.Target===this.me?1:0;}
 let p=1;
 let at=tr.At;
+if(at!==tr.Sender&&at!==this.me&&!this.v.Seats[at].Lured){p=1-(this.v.Seats[at].Locked?1:tr.Card!=null?this.Takes$1(at,tr.Card,tr.Trans,false):0.45);}
 for(let i=0;i<this.v.Seats.length;i++){
 at=this.NextOf(at,tr.Dir);
 if(at===this.me){return p;}
@@ -997,7 +1045,7 @@ foe=t;
 return foe;
 }
 let left=1;
-for(let i=0,s=this.NextOf(tr.At,tr.Dir);i<this.v.Seats.length&&s!==tr.Sender;i++,s=this.NextOf(s,tr.Dir)){
+for(let i=0,s=tr.At===tr.Sender?this.NextOf(tr.At,tr.Dir):tr.At;i<this.v.Seats.length&&s!==tr.Sender;i++,s=this.NextOf(s,tr.Dir)){
 if(this.v.Seats[s].Lured){continue;}
 if(s===this.me){
 if(this.Value$1(this.me,c)>0){break;}
@@ -1013,9 +1061,10 @@ foe=s;
 return foe;
 }
  Expect(){
+return this.v.Transit==null||this.v.Transit.Card==null?0:this.Expect$1(this.v.Transit.Card);
+}
+ Expect$1(c){
 let tr=this.v.Transit;
-if(tr==null||tr.Card==null){return 0;}
-let c=tr.Card;
 let sum=0,left=1;
 if(tr.Trans===Trans.Direct){
 if(tr.Target>=0&&!this.v.Seats[tr.Target].Lured){
@@ -1052,6 +1101,14 @@ if(this.v.Transit==null||this.v.Transit.Card==null){return Math.max(this.Num(k.S
 return Math.max(0,this.Expect())-this.Value$1(k.Seat,this.v.Transit.Card);
 case Func.Chaos:
 return this.Num(this.me,CardColor.Black)>=2&&this.Value(this.me,CardColor.Black)<0?10:0;
+case Func.Gamble:
+return -(this.Fresh(k.Target))*foe;
+case Func.Reinforce:
+return 2.2*foe*(this.Num(k.Seat,CardColor.Black)+1);
+case Func.Transfer:
+return this.v.Transit==null?0:-((this.v.Transit.Card!=null?this.Value$1(k.Target,this.v.Transit.Card):this.UnknownValue(k.Target,this.v.Transit.Trans)));
+case Func.Swap:
+return this.v.Transit==null||this.v.Transit.Card==null||k.Card==null?0:this.Expect$1(this.v.Transit.Card)-this.Expect$1(k.Card);
 case Func.Probe:
 return k.Target===this.me&&this.Hard?5*foe:0;
 case Func.Expose:
@@ -1075,7 +1132,7 @@ let tr=this.v.Transit;
 let quiet=this.v.Stack.length===0;
 for(let o of $it($L.Where(q.Options,((x)=>x.Kind===OptKind.Skill)))){
 if(this.lv===AiLevel.Easy&&this.rng.NextDouble()<(o.Skill===Skill.TouLong?0.4:0.7)){continue;}
-{let who,best,top,w,f,rich,shady,man,spite,ex,now,fresh,sum;switch(o.Skill){
+{let who,best,top,w,f,rich,shady,man,spite,ex,now;switch(o.Skill){
 case Skill.SuYi:
 if(q.AtMe||tr.Card==null&&this.rng.NextDouble()<0.3){return AiBrain.Use(o,(-1),q);}
 break;
@@ -1188,13 +1245,8 @@ if(tr.Card==null&&quiet&&(this.Hard||this.rng.NextDouble()<0.6)){return AiBrain.
 break;
 case Skill.TouLong:
 if(!quiet||!q.AtMe||!this.v.Seats[this.me].Locked&&tr.Sender!==this.me){break;}
-now=tr.Card!=null?this.Value$1(this.me,tr.Card):this.UnknownValue(this.me,tr.Trans);fresh=0;sum=0;
-for(let i=0;i<15;i++){
-let m=this.v.Mix==null?1:this.v.Mix[i];
-sum+=m;
-fresh+=m*this.Value$1(this.me,AiBrain.Tints[i%5]);
-}
-if(fresh/sum-now>0.3){return AiBrain.Use(o,(-1),q);}
+now=tr.Card!=null?this.Value$1(this.me,tr.Card):this.UnknownValue(this.me,tr.Trans);
+if(this.Fresh(this.me)-now>0.3){return AiBrain.Use(o,(-1),q);}
 break;
 }}
 }
@@ -1292,6 +1344,11 @@ return $L.Max($L.Where($L.Range(0,this.v.Seats.length),((s)=>this.v.Seats[s].Ali
 }
  SkillChoice(q){
 if(q.Skill===Skill.SouQu&&q.Cards!=null&&q.Cards.length>0){return this.Value$1(this.me,q.Cards[0])>=1?1:0;}
+if(q.Skill===Skill.None&&this.v.Transit!=null){
+let g=this.Guess(this.v.Transit.Trans);
+let p=[g[0]+g[3],g[1]+g[4],g[2]+g[3]+g[4]];
+return this.lv===AiLevel.Easy?this.rng.Next(3):$L.First($L.OrderByDescending($L.Range(0,3),((i)=>p[i])));
+}
 return 0;
 }
  SkillPick(q){
@@ -1360,7 +1417,7 @@ $lazy(AiBrain,{
 const CardColor=$enum({Red:0,Blue:1,Black:2});
 const Trans=$enum({Cipher:0,Direct:1,Text:2});
 const Faction=$enum({Lurker:0,Bureau:1,Bystander:2,None:3});
-const Func=$enum({Lock:0,Lure:1,Intercept:2,Return:3,Decode:4,Burn:5,Expose:6,Probe:7,Chaos:8,None:9});
+const Func=$enum({Lock:0,Lure:1,Intercept:2,Return:3,Decode:4,Burn:5,Expose:6,Probe:7,Chaos:8,None:9,Gamble:10,Weigh:11,Reinforce:12,Swap:13,Transfer:14,Doc:15});
 const ProbeEffect=$enum({Discard:0,Draw:1});
 class Card{
  Id=0;
@@ -1417,6 +1474,18 @@ case Func.Probe:
 return "試探";
 case Func.Chaos:
 return "真偽莫辨";
+case Func.Gamble:
+return "博弈";
+case Func.Weigh:
+return "權衡";
+case Func.Reinforce:
+return "增援";
+case Func.Swap:
+return "調包";
+case Func.Transfer:
+return "轉移";
+case Func.Doc:
+return "公開文件";
 default:
 return "";
 }
@@ -1431,23 +1500,35 @@ return r===Role.None?"":Roles.Get(r).Name;
  static Describe(c){
 switch(c.Func){
 case Func.Lock:
-return "自己回合使用。指定一人，本回合情報傳到他時必須接收。";
+return "自己的出牌階段或情報傳遞途中使用。指定一人，本回合情報傳到他時必須接收。";
 case Func.Lure:
-return "宣告傳遞時使用。指定一人不參與本次傳遞。";
+return "情報傳遞途中使用。指定另一人，本次傳遞他不能接收情報。對傳出者和被鎖定的人無效。";
 case Func.Intercept:
-return "他人宣告傳遞時使用。直接獲得這份情報。";
+return "他人回合的情報傳遞途中使用。情報改傳到自己面前；可以不收，情報會回到原本的路線。";
 case Func.Return:
 return "情報傳到自己時使用。改以反方向傳遞。";
 case Func.Decode:
-return "情報傳到自己時使用。先看內容再決定。";
+return "情報傳到自己時使用。先猜顏色再看內容；猜中可以公開情報並抽 1 張牌。看完仍可拒收。";
 case Func.Burn:
 return "可回應的任意時機使用。燒毀一人面前的 1 張黑色假情報（不能燒純紅色、純藍色）。";
 case Func.Expose:
 return "有人使用卡牌時使用。使那張牌無效。";
 case Func.Probe:
 return "猜測："+$s(Names.Of$3(c.ProbeFaction))+"\n猜中："+$s((c.ProbeEffect===ProbeEffect.Discard?"棄 1 張手牌":"抽 2 張牌"))+"\n沒中：「"+$s(c.ProbeText)+"」";
+case Func.Gamble:
+return "自己的出牌階段使用。把牌庫頂的 1 張牌直接變成一人的情報。";
+case Func.Weigh:
+return "自己的出牌階段使用。棄掉全部手牌，再抽相同張數。";
+case Func.Reinforce:
+return "自己的出牌階段使用。抽「自己面前的黑色情報數＋1」張牌。";
+case Func.Swap:
+return "情報傳遞途中使用。用這張牌換掉傳遞中的情報，原本的情報進棄牌堆。換上的牌面朝上，傳遞方式不變。";
+case Func.Transfer:
+return "情報傳到自己時使用。把情報推給另一人，他必須接收。被鎖定時不能使用。";
+case Func.Doc:
+return "只能當作情報。收下的人是"+$s((c.Color===CardColor.Red?"軍情局或打醬油的":c.Color===CardColor.Blue?"潛伏戰線或打醬油的":"潛伏戰線或軍情局"))+"時，抽 1 張牌。";
 default:
-return "自己回合使用。翻出與存活人數相同的牌，每人隨機獲得一張。";
+return "自己回合使用。翻出與存活人數相同的牌，每人隨機獲得一張。害死人算使用者親手殺死。";
 }
 }
 }
@@ -1475,7 +1556,7 @@ let where=$s(file)+" 第 "+(i+1)+" 列：";
 if(f.length<4){throw new FormatException($s(where)+"欄位不足");}
 let count;
 if(!$T.Int32_TryParse(f[3],{get v(){return count;},set v($){count=$;}})||count<0||count>200){throw new FormatException($s(where)+"張數不正確");}
-let func=Deck.Find(f[0],$s(where)+"功能",Func.Lock,Func.Chaos,((x)=>Names.Of$4(x)));
+let func=Deck.Find(f[0],$s(where)+"功能",Func.Lock,Func.Doc,((x)=>Names.Of$4(x)));
 let cn=$T.String_Replace($T.String_Replace(f[1],"+",""),"＋","");
 let mixed=cn==="紅黑"||cn==="藍黑";
 if(mixed){cn=$T.String_Substring(cn,0,1);}
@@ -1584,6 +1665,7 @@ return this.over;
  locked=new Set([]);
  lured=new Set([]);
  skillLocked=new Set([]);
+ skillLured=new Set([]);
  transit=null;
  turn=0;
  round=0;
@@ -1598,6 +1680,7 @@ return this.over;
  encrypted=false;
  cold=false;
  swift=(-1);
+ turnUsed=new Set([]);
  fresh=new Set([]);
  hold=false;
  total=0;
@@ -1715,6 +1798,8 @@ this.sent=false;
 this.locked.clear();
 this.skillLocked.clear();
 this.lured.clear();
+this.skillLured.clear();
+this.turnUsed.clear();
 this.encrypted=this.cold=false;
 this.swift=(-1);
 this.fresh.clear();
@@ -1842,6 +1927,7 @@ let mode=by===Skill.None?card.Trans:Trans.Direct;
 $C.remove(p.Hand,card);
 this.sent=true;
 this.lured.clear();
+this.skillLured.clear();
 if(mode!==Trans.Direct||!$C.has(this.Others(p.Seat),target)){target=(-1);}
 this.transit=$init(new Engine_Transit(),$o1=>{$o1.Card=card;$o1.Sender=p.Seat;$o1.At=p.Seat;$o1.Target=target;$o1.Mode=mode;$o1.FaceUp=mode===Trans.Text;});
 $C.setAdd(this.transit.Known,p.Seat);
@@ -1856,46 +1942,83 @@ $C.setAdd(this.skillLocked,target);
 (await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Locked;$o1.Seat=p.Seat;$o1.Target=target;$o1.Func=Func.Lock;$o1.Skill=by;})));
 (await this.OfferFlipDraw(this.P[target]));
 }
-(await this.RunStack(Engine_Stage.Declare));
-if(this.transit.Taker>=0&&this.P[this.transit.Taker].Alive){
-(await this.Taken(this.P[this.transit.Taker]));
-return;
-}
-this.transit.Taker=(-1);
+if((await this.Travel(Engine_Stage.Declare))){return;}
 if(mode===Trans.Direct){
-if(target>=0&&this.P[target].Alive&&!this.lured.has(target)){
+if(target>=0&&this.P[target].Alive&&!this.Skips(target)){
 (await this.MoveTo(target));
-(await this.RunStack(Engine_Stage.Arrive));
-if(this.P[target].Alive&&!this.transit.Reversed&&(await this.Accepts(target))){
+if((await this.Travel(Engine_Stage.Arrive))){return;}
+let ok=this.P[target].Alive&&!this.transit.Reversed&&!this.Skips(target);
+if(ok&&(await this.Accepts(target))){
 (await this.Receive(target));
 return;
 }
-if(this.P[target].Alive&&!this.transit.Reversed){(await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Refuse;$o1.Seat=target;})));}
+if(ok){(await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Refuse;$o1.Seat=target;})));}
 }
 (await this.ComeBack(p));
 return;
 }
 let cur=p.Seat;
 while(true){
-do {cur=this.Next(cur,this.transit.Dir);} while(cur!==p.Seat&&(!this.P[cur].Alive||this.lured.has(cur)));
+do {cur=this.Next(cur,this.transit.Dir);} while(cur!==p.Seat&&(!this.P[cur].Alive||this.Skips(cur)));
 if(cur===p.Seat){
 (await this.ComeBack(p));
 return;
 }
 (await this.MoveTo(cur));
-(await this.RunStack(Engine_Stage.Arrive));
+if((await this.Travel(Engine_Stage.Arrive))){return;}
 if(this.transit.Reversed){
 this.transit.Reversed=false;
 this.transit.Dir=-(this.transit.Dir);
 continue;
 }
-if(!this.P[cur].Alive){continue;}
+if(!this.P[cur].Alive||this.Skips(cur)){continue;}
 if((await this.Accepts(cur))){
 (await this.Receive(cur));
 return;
 }
 (await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Refuse;$o1.Seat=cur;})));
 }
+}
+ Skips(seat){
+return this.lured.has(seat)&&(!this.locked.has(seat)||this.skillLured.has(seat));
+}
+ async Travel(st){
+while(true){
+let home=this.transit.At;
+(await this.RunStack(st));
+if((await this.Pushed())){return true;}
+if(this.transit.Taker<0){return false;}
+while(this.transit.Taker>=0){
+let s=this.transit.Taker;
+let skill=this.takenBySkill;
+this.transit.Taker=(-1);
+if(!this.P[s].Alive){continue;}
+(await this.Trap(s));
+if(!this.P[s].Alive){continue;}
+if(skill){
+(await this.Caught(s));
+return true;
+}
+(await this.RunStack(Engine_Stage.Arrive));
+if((await this.Pushed())){return true;}
+if(this.transit.Taker>=0||!this.P[s].Alive||this.Skips(s)){continue;}
+if((await this.Accepts(s))){
+(await this.Caught(s));
+return true;
+}
+(await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Refuse;$o1.Seat=s;})));
+}
+(await this.MoveTo(home));
+if(st===Engine_Stage.Arrive&&!this.P[home].Alive){return false;}
+}
+}
+ async Pushed(){
+let to=this.transit.Push;
+this.transit.Push=(-1);
+if(to<0||!this.P[to].Alive){return false;}
+(await this.MoveTo(to));
+(await this.Receive(to));
+return true;
 }
  async ComeBack(p){
 this.transit.Reversed=false;
@@ -1923,6 +2046,7 @@ return;
 }
 this.transit=null;
 (await this.Gain(this.P[seat],c,from,from,true));
+(await this.ReadDoc(this.P[seat],c));
 }
  async Gain(p,c,source,animFrom,passed){
 p.Intel.push(c);
@@ -2001,7 +2125,7 @@ while(true){
 while(this.stack.length>0&&this.stack[this.stack.length-1].Cancelled){this.stack.splice(this.stack.length-1,1);}
 if(this.stack.length===0){
 if(st===Engine_Stage.Main){return;}
-if(this.transit.Taker>=0||this.transit.Reversed){return;}
+if(this.transit.Taker>=0||this.transit.Push>=0||this.transit.Reversed){return;}
 if(st===Engine_Stage.Arrive&&!this.P[this.transit.At].Alive){return;}
 }
 let quick=this.stack.length>0&&this.stack[this.stack.length-1].Seat===this.swift&&this.stack[this.stack.length-1].Card!=null;
@@ -2035,22 +2159,23 @@ for(let c of $it(p.Hand)){
 let t;
 if(this.CanPlay(p,c.Func,st,{get v(){return t;},set v($){t=$;}})){list.push($init(new Option(),$o1=>{$o1.Kind=OptKind.Play;$o1.CardId=c.Id;$o1.Func=c.Func;$o1.Targets=t;}));}
 }
-if(st===Engine_Stage.Declare&&free){this.AddLockSkills(p,list);}
+let moving=st!==Engine_Stage.Main&&free&&!this.transit.Back;
+if(moving){this.AddLockSkills(p,list);}
 this.AddAnyCard(p,list,st);
-this.AddResponseSkills(p,list,st===Engine_Stage.Declare&&free,st===Engine_Stage.Arrive&&free&&this.transit.At===p.Seat);
+this.AddResponseSkills(p,list,moving,st===Engine_Stage.Arrive&&free&&this.transit.At===p.Seat);
 this.AddAnytimeSkills(p,list);
 return this.Number(list);
 }
  get Free(){
-return this.transit!=null&&this.transit.Taker<0&&!this.transit.Reversed;
+return this.transit!=null&&this.transit.Taker<0&&this.transit.Push<0&&!this.transit.Reversed;
 }
  CanPlay(p,f,st,t){
 t.v=null;
-let mine=p.Seat===this.turn,main=st===Engine_Stage.Main&&this.stack.length===0&&mine,declare=st===Engine_Stage.Declare&&this.Free,atMe=st===Engine_Stage.Arrive&&this.Free&&this.transit.At===p.Seat;
+let mine=p.Seat===this.turn,main=st===Engine_Stage.Main&&this.stack.length===0&&mine,moving=st!==Engine_Stage.Main&&this.Free&&!this.transit.Back,atMe=st===Engine_Stage.Arrive&&this.Free&&this.transit.At===p.Seat;
 switch(f){
 case Func.Lock:
 t.v=this.LockTargets(p);
-return t.v.length>0&&(main&&!this.sent||declare&&(mine||p.Is(Role.QiBai)));
+return t.v.length>0&&(main&&!this.sent||moving&&(mine||p.Is(Role.QiBai)));
 case Func.Probe:
 t.v=this.Others(p.Seat);
 return main&&t.v.length>0;
@@ -2063,10 +2188,22 @@ case Func.Expose:
 t.v=$L.ToList($L.Reverse($L.Select($L.Where(this.stack,((x)=>x.ExposableBy(false)&&x.Seat!==p.Seat)),((x)=>x.Id))));
 return t.v.length>0;
 case Func.Lure:
-t.v=this.LureTargets();
-return declare&&!this.encrypted&&t.v.length>0;
+t.v=this.LureTargets(p);
+return moving&&t.v.length>0;
 case Func.Intercept:
-return declare&&!this.encrypted&&!mine;
+return moving&&!this.encrypted&&!mine&&this.transit.At!==p.Seat&&!this.Skips(p.Seat);
+case Func.Swap:
+return moving&&!this.encrypted;
+case Func.Transfer:
+t.v=this.Others(p.Seat);
+return atMe&&!this.encrypted&&!this.transit.Back&&!this.locked.has(p.Seat)&&t.v.length>0;
+case Func.Gamble:
+t.v=$L.ToList($L.Select($L.Where(this.P,((x)=>x.Alive)),((x)=>x.Seat)));
+return main&&this.deck.length>0;
+case Func.Weigh:
+return main&&p.Hand.length>1;
+case Func.Reinforce:
+return main;
 case Func.Return:
 return atMe&&!this.encrypted&&!this.transit.Back&&!this.locked.has(p.Seat);
 case Func.Decode:
@@ -2081,8 +2218,8 @@ return $L.ToList($L.Select($L.Where(this.P,((x)=>x.Alive&&x.Num(CardColor.Black)
  LockTargets(p){
 return $L.ToList($L.Where(this.Others(p.Seat),((x)=>!this.locked.has(x))));
 }
- LureTargets(){
-return $L.ToList($L.Select($L.Where(this.P,((x)=>x.Alive&&x.Seat!==this.turn&&!this.locked.has(x.Seat)&&!this.lured.has(x.Seat))),((x)=>x.Seat)));
+ LureTargets(p){
+return $L.ToList($L.Select($L.Where(this.P,((x)=>x.Alive&&x.Seat!==p.Seat&&x.Seat!==this.turn&&!this.locked.has(x.Seat)&&!this.lured.has(x.Seat))),((x)=>x.Seat)));
 }
  async Resolve(it){
 let e=$init(new GameEvent(),$o1=>{$o1.Seat=it.Seat;$o1.Target=it.Target;$o1.StackId=it.Id;$o1.Func=it.As;$o1.Skill=it.Skill;$o1.Type=Ev.Fizzle;});
@@ -2092,16 +2229,16 @@ if(!gone&&it.As===Func.None){
 return;
 }
 let negatedCard=false;
-if(!gone){{let t,burn,hit;switch(it.As){
+if(!gone){{let guess,aim,luck,hands,t,burn,hit;switch(it.As){
 case Func.Lock:
 $C.setAdd(this.locked,it.Target);
 if(it.Skill!==Skill.None){$C.setAdd(this.skillLocked,it.Target);}
 e.Type=Ev.Locked;
 break;
 case Func.Lure:
-if(this.transit.Taker>=0||this.locked.has(it.Target)&&(it.Skill===Skill.None||this.skillLocked.has(it.Target))){break;}
-this.locked.delete(it.Target);
+if(this.transit.Taker>=0||this.locked.has(it.Target)&&(it.Skill!==Skill.ShengDong||this.skillLocked.has(it.Target))){break;}
 $C.setAdd(this.lured,it.Target);
+if(it.Skill===Skill.ShengDong){$C.setAdd(this.skillLured,it.Target);}
 e.Type=Ev.Lured;
 break;
 case Func.Intercept:
@@ -2117,12 +2254,54 @@ this.transit.Reversed=true;
 e.Type=Ev.Returned;
 break;
 case Func.Decode:
+if(this.transit.Taker>=0){break;}
+guess=this.transit.FaceUp?(-1):(await this.Choose(this.P[it.Seat],Skill.None,"破譯：先猜傳遞中情報的顏色",["紅色","藍色","黑色"],(-1),null));
 $C.setAdd(this.transit.Known,it.Seat);
 e.Type=Ev.Decoded;
 e.Card=this.transit.Card;
+e.Count=guess+1;
 this.discard.push(it.Card);
 (await this.Emit(e,this.SeeTransit()));
+if(guess>=0&&this.transit.Card.Has(guess)&&(await this.AskOne(it.Seat,AskKind.Skill,this.YesNo(),1,"猜中了！要公開這張"+$s(Names.Intel$1(this.transit.Card))+"，並抽 1 張牌嗎？")).OptionId===0){
+this.transit.FaceUp=true;
+(await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Unveil;$o1.Seat=it.Seat;$o1.Card=this.transit.Card;})));
+(await this.DrawCards(this.P[it.Seat],1));
+}
 (await this.AfterDecode());
+return;
+case Func.Swap:
+if(this.transit.Taker>=0){break;}
+aim=this.transit.Target;
+this.discard.push(this.transit.Card);
+this.transit.Card=it.Card;
+this.transit.FaceUp=true;
+this.transit.Known.clear();
+e.Type=Ev.Replaced;
+e.Card=it.Card;
+(await this.Emit(e));
+if(aim>=0&&aim!==it.Seat&&this.transit.At!==aim){(await this.Trap(it.Seat));}
+return;
+case Func.Transfer:
+if(this.transit.Taker>=0||this.locked.has(it.Seat)){break;}
+this.transit.Push=it.Target;
+e.Type=Ev.Transferred;
+break;
+case Func.Gamble:
+this.discard.push(it.Card);
+luck=(await this.Pop());
+if(luck==null){return;}
+(await this.Gain(this.P[it.Target],luck,it.Seat,(-1),false));
+return;
+case Func.Weigh:
+hands=this.P[it.Seat].Hand.length;
+this.discard.push(it.Card);
+if(hands===0){return;}
+(await this.DropHand(this.P[it.Seat],Skill.None));
+(await this.DrawCards(this.P[it.Seat],hands));
+return;
+case Func.Reinforce:
+this.discard.push(it.Card);
+(await this.DrawCards(this.P[it.Seat],this.P[it.Seat].Num(CardColor.Black)+1));
 return;
 case Func.Burn:
 t=this.P[it.Target];
@@ -2225,7 +2404,7 @@ if(!this.P[s].Alive){continue;}
 let c=pool[this.rng.Next(pool.length)];
 $C.remove(pool,c);
 $C.remove(this.limbo,c);
-(await this.Gain(this.P[s],c,(-1),(-1),false));
+(await this.Gain(this.P[s],c,it.Seat,(-1),false));
 }
 for(let c of $it(pool)){
 $C.remove(this.limbo,c);
@@ -2260,6 +2439,13 @@ return this.transit.FaceUp?null:this.transit.Known;
 (await this.io.Emit(e,visibleTo));
 this.CheckWin();
 }
+ async ReadDoc(p,c){
+if(c.Func!==Func.Doc||!p.Alive){return;}
+let none=c.Color===CardColor.Red?Faction.Lurker:c.Color===CardColor.Blue?Faction.Bureau:Faction.Bystander;
+let draw=p.Identity!==none;
+(await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.DocRead;$o1.Seat=p.Seat;$o1.Card=c;$o1.Flag=draw;})));
+if(draw){(await this.DrawCards(p,1));}
+}
  async AskOne(seat,k,o,timeout,text,sk=0,about=-1){
 let d=(await this.io.Ask([$init(new Ask(),$o1=>{$o1.Id=++this.askId;$o1.Seat=seat;$o1.Kind=k;$o1.Options=o;$o1.Timeout=timeout;$o1.Text=text;$o1.Skill=sk;$o1.About=about;$o1.AtMe=this.transit!=null&&this.transit.At===seat;})]));
 let a;
@@ -2276,7 +2462,7 @@ return o.Targets==null||$C.has(o.Targets,a.Target);
 let v=$init(new PlayerView(),$o1=>{$o1.Me=me;$o1.Identity=this.P[me].Identity;$o1.Hand=$L.ToList(this.P[me].Hand);$o1.DeckCount=this.deck.length;$o1.DiscardCount=this.discard.length;$o1.Turn=this.turn;$o1.Sent=this.sent;$o1.Over=this.over;$o1.Started=this.started;$o1.UseRoles=this.useRoles;$o1.Mix=this.mix;$o1.Setup=[this.setup.Lurker,this.setup.Bureau,this.setup.Bystander];$o1.Seats=[];$o1.Stack=[];});
 for(let p of $it(this.P)){
 let open=p.Revealed||this.over||p.Seat===me,know=open||p.KnownTo.has(me);
-v.Seats.push($init(new SeatView(),$o1=>{$o1.Name=p.Name;$o1.Kind=p.Kind;$o1.Level=p.Level;$o1.HandCount=p.Hand.length;$o1.Intel=$L.ToList(p.Intel);$o1.Alive=p.Alive;$o1.Killed=p.Killed;$o1.Locked=this.locked.has(p.Seat);$o1.Lured=this.lured.has(p.Seat);$o1.Connected=p.Connected;$o1.Auto=p.Auto;$o1.Identity=this.started&&know?p.Identity:(-1);$o1.Secret=know&&!p.Revealed&&!this.over;$o1.Role=p.RoleKnown||this.over||p.Seat===me?p.Role:Role.None;$o1.RoleUp=p.RoleUp;$o1.RoleKnown=p.RoleKnown||this.over;$o1.Spent=p.RoleKnown||this.over||p.Seat===me?this.SpentSkills(p):null;$o1.Probes=$L.ToList($L.Where(p.Probes,((r)=>r.By===me||p.Seat===me||r.Seen!=null&&$C.has(r.Seen,me))));}));
+v.Seats.push($init(new SeatView(),$o1=>{$o1.Name=p.Name;$o1.Kind=p.Kind;$o1.Level=p.Level;$o1.HandCount=p.Hand.length;$o1.Intel=$L.ToList(p.Intel);$o1.Alive=p.Alive;$o1.Killed=p.Killed;$o1.Locked=this.locked.has(p.Seat);$o1.Lured=this.Skips(p.Seat);$o1.Connected=p.Connected;$o1.Auto=p.Auto;$o1.Identity=this.started&&know?p.Identity:(-1);$o1.Secret=know&&!p.Revealed&&!this.over;$o1.Role=p.RoleKnown||this.over||p.Seat===me?p.Role:Role.None;$o1.RoleUp=p.RoleUp;$o1.RoleKnown=p.RoleKnown||this.over;$o1.Spent=p.RoleKnown||this.over||p.Seat===me?this.SpentSkills(p):null;$o1.Probes=$L.ToList($L.Where(p.Probes,((r)=>r.By===me||p.Seat===me||r.Seen!=null&&$C.has(r.Seen,me))));}));
 }
 for(let i of $it($L.Where(this.stack,((x)=>!x.Cancelled)))){v.Stack.push($init(new StackView(),$o1=>{$o1.Id=i.Id;$o1.No=this.stack.indexOf(i)+1;$o1.Seat=i.Seat;$o1.Target=i.Target;$o1.Func=i.As;$o1.Skill=i.Skill;$o1.Card=i.Known==null||i.Known.has(me)?i.Card:null;}));}
 if(this.transit!=null){v.Transit=$init(new TransitView(),$o1=>{$o1.Back=this.transit.Back;$o1.Sender=this.transit.Sender;$o1.At=this.transit.At;$o1.Target=this.transit.Target;$o1.Dir=this.transit.Dir;$o1.Trans=this.transit.Mode;$o1.FaceUp=this.transit.FaceUp;$o1.Card=this.transit.FaceUp||this.transit.Known.has(me)?this.transit.Card:null;});}
@@ -2418,7 +2604,7 @@ if(t.length>0){l.push($init(new Option(),$o1=>{$o1.Kind=OptKind.Send;$o1.CardId=
 }
  AddAnyCard(p,l,st){
 if(!p.Is(Role.Perfume)||p.LimitUsed||p.Intel.length===0){return;}
-for(let f of $it([Func.Lock,Func.Lure,Func.Intercept,Func.Return,Func.Decode,Func.Burn,Func.Expose,Func.Chaos])){
+for(let f of $it([Func.Lock,Func.Lure,Func.Intercept,Func.Swap,Func.Transfer,Func.Decode,Func.Burn,Func.Expose,Func.Chaos,Func.Gamble,Func.Weigh,Func.Reinforce])){
 let t;
 if(this.CanPlay(p,f,st,{get v(){return t;},set v($){t=$;}})){l.push($init(new Option(),$o1=>{$o1.Kind=OptKind.Skill;$o1.Func=f;$o1.Skill=Skill.JiZhi;$o1.Targets=t;}));}
 }
@@ -2433,8 +2619,8 @@ if(p.Is(Role.Viper)&&(p.Seat===this.turn||p.Num(CardColor.Black)>0)){Engine.AddS
  AddResponseSkills(p,l,declare,atMe){
 let moving=this.Free&&!this.encrypted;
 if(declare&&p.Is(Role.HuangQue)&&!p.LimitUsed&&p.Seat!==this.turn){Engine.AddSkill(l,Skill.TangLang,this.LockTargets(p));}
+if(declare&&p.Is(Role.Viper)){Engine.AddSkill(l,Skill.ShengDong,this.LureTargets(p));}
 if(this.encrypted){declare=atMe=false;}
-if(declare&&p.Is(Role.Viper)){Engine.AddSkill(l,Skill.ShengDong,this.LureTargets());}
 if(declare&&p.Role===Role.EMei&&!p.RoleUp&&p.Seat!==this.turn){Engine.AddSkill(l,Skill.JieShang,null);}
 if(moving&&p.Role===Role.Coder&&!p.RoleUp){Engine.AddSkill(l,Skill.SuYi,null);}
 if(atMe&&p.Is(Role.Chief)&&!this.transit.Swapped){Engine.AddSkill(l,Skill.TouLong,null);}
@@ -2544,6 +2730,7 @@ mineC=(await this.PickCards(p,$L.ToList($L.Where(p.Intel,((c)=>c.Color!==CardCol
 return false;
 case Skill.TouLong:
 this.transit.Swapped=true;
+$C.setAdd(this.turnUsed,o.Skill);
 break;
 case Skill.JieLu:
 (await this.Throw(p,p.Hand,o.Skill,"揭露：選擇 1 張手牌棄掉"));
@@ -2709,6 +2896,8 @@ break;
 if(p.Role===Role.Viper&&!p.RoleUp){l.push(Skill.ShengDong);}
 if(p.Unmasked&&(p.Role===Role.Beauty||p.Role===Role.Tuxedo)){l.push(p.Role===Role.Beauty?Skill.AiQing:Skill.JiuMei);}
 if(p.Plotted){l.push(Skill.HeMou);}
+if(p.Role===Role.DaoFeng&&this.turnUsed.has(Skill.LiangJian)){l.push(Skill.LiangJian);}
+if(p.Role===Role.Chief&&this.turnUsed.has(Skill.TouLong)){l.push(Skill.TouLong);}
 if(p.LimitUsed){l.push(Roles.Limit(p.Role));}
 return l;
 }
@@ -2904,6 +3093,7 @@ if(f!==Func.Lock&&f!==Func.Lure||!p.Is(Role.Perfume)){return;}
 if(!p.Is(Role.DaoFeng)){return;}
 let t=this.LockTargets(p);
 if(t.length===0||(await this.AskOne(p.Seat,AskKind.Skill,this.YesNo(),1,"亮劍：抽牌之前，指定一人被鎖定？",Skill.LiangJian)).OptionId!==0){return;}
+$C.setAdd(this.turnUsed,Skill.LiangJian);
 (await this.Push(p.Seat,null,Func.Lock,Skill.LiangJian,(await this.AskTarget(p.Seat,t,Skill.LiangJian,"亮劍：要鎖定誰？")),true));
 (await this.RunStack(Engine_Stage.Main));
 }
@@ -2914,14 +3104,18 @@ if(!p.Alive){continue;}
 for(let c of $it($L.ToList($L.Where(p.Intel,((c)=>c.Has(CardColor.Black)&&this.fresh.has(c.Id)))))){(await this.BurnCard(p,p,c,Skill.HeJin));}
 }
 }
- async Taken(taker){
+ async Trap(seat){
+let taker=this.P[seat];
 let to=this.transit.Target;
-let c=this.transit.Card;
 if(to>=0&&to!==taker.Seat&&this.P[to].Is(Role.EMei)&&(await this.Want(this.P[to],Skill.JiZhong,"抽 1 張牌，並燒毀"+$s(taker.Name)+"面前的 1 張情報？",taker.Seat))){
 (await this.DrawCards(this.P[to],1));
 if(taker.Intel.length>0){(await this.BurnCard(this.P[to],taker,(await this.PickCards(this.P[to],taker.Intel,1,1,Skill.JiZhong,"計中計：選擇要燒毀的情報",false,taker.Seat))[0],Skill.JiZhong));}
 }
-(await this.Receive(taker.Seat));
+}
+ async Caught(seat){
+let taker=this.P[seat];
+let c=this.transit.Card;
+(await this.Receive(seat));
 let other=$L.ToList($L.Where(this.discard,((x)=>Card.Tint(x)!==Card.Tint(c))));
 if(!taker.Is(Role.EMei)||other.length===0||!(await this.WantLimit(taker,Skill.MouLiMou,"從棄牌堆拿 1 張不同顏色的牌作為自己的情報？",(-1)))){return;}
 let got=(await this.PickCards(taker,other,1,1,Skill.MouLiMou,"謀裡謀：從棄牌堆選擇 1 張作為自己的情報",false,(-1)))[0];
@@ -3141,6 +3335,7 @@ class Engine_Transit{
  Target=0;
  Dir=1;
  Taker=(-1);
+ Push=(-1);
  Reversed=false;
  FaceUp=false;
  Back=false;
@@ -3149,15 +3344,15 @@ class Engine_Transit{
  Known=new Set([]);
 }
 class GameVersion{
- static Number="2.0";
+ static Number="2.1";
  static Date="2027-01-01";
  static get Text(){
-return "v"+$s("2.0");
+return "v"+$s("2.1");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
 const AiLevel=$enum({Easy:0,Normal:1,Hard:2});
-const Ev=$enum({GameStart:0,TurnStart:1,Draw:2,Reshuffle:3,PlayCard:4,Negated:5,Fizzle:6,Locked:7,Lured:8,Intercepted:9,Returned:10,Decoded:11,Burned:12,ProbeResult:13,ChaosStart:14,Declare:15,Move:16,Refuse:17,Receive:18,Death:19,OutOfIntel:20,GameOver:21,TurnEnd:22,Prepare:23,RoleSet:24,Mulligan:25,Skill:26,Shift:27,Flip:28,Unmask:29,Peek:30,Rescue:31,Reveal:32,Swap:33,Unveil:34,TakeId:35,Reroll:36});
+const Ev=$enum({GameStart:0,TurnStart:1,Draw:2,Reshuffle:3,PlayCard:4,Negated:5,Fizzle:6,Locked:7,Lured:8,Intercepted:9,Returned:10,Decoded:11,Burned:12,ProbeResult:13,ChaosStart:14,Declare:15,Move:16,Refuse:17,Receive:18,Death:19,OutOfIntel:20,GameOver:21,TurnEnd:22,Prepare:23,RoleSet:24,Mulligan:25,Skill:26,Shift:27,Flip:28,Unmask:29,Peek:30,Rescue:31,Reveal:32,Swap:33,Unveil:34,TakeId:35,Reroll:36,Replaced:37,Transferred:38,DocRead:39});
 const AskKind=$enum({Main:0,Respond:1,Receive:2,Discard:3,Role:4,Mulligan:5,Skill:6,Target:7,Pick:8,Choice:9});
 const OptKind=$enum({Play:0,Send:1,EndTurn:2,Yes:3,No:4,Pick:5,Skill:6});
 const Zone=$enum({Hand:0,Intel:1,Deck:2,Discard:3});
@@ -3328,7 +3523,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="2.0";
+ static Version="2.1";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3387,7 +3582,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="2.0";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="2.1";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -3468,8 +3663,9 @@ return s>=Skill.XiSheng;
 }
 }
 $lazy(Roles,{
- All:()=>[Roles.R(Role.LaoGui,"老鬼",Gender.Female,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n城府：被試探時可隱瞞身份，任選牌上的一項行動。\n遺志：死亡時，可將最多 2 張手牌作為一人的情報。\n犧牲（限定）：放 1 張黑色手牌到自己面前，然後抽 1 張牌。","死亡時，手牌有 3 張以上紅色"),Roles.R(Role.Coder,"譯電員",Gender.Female,true,"速譯：情報傳遞時，可翻開此角色，檢視傳遞中的情報並抽 1 張牌。\n洞悉：有人使用破譯或識破時，蓋伏此角色。\n加密（限定）：自己回合傳出情報前，這回合你傳的情報不能被截獲、調換、退回、調虎離山或檢視。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoQiang,"老槍",Gender.Male,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n合謀：出牌階段，與一人互看身份牌（每次翻開後一次）。若他是潛伏角色，可再放 1 張黑色手牌到自己面前，把雙方的角色都蓋伏。\n攤牌（限定）：出牌階段，與一人同時翻開身份牌。","獲得 3 張以上紅色情報"),Roles.R(Role.HuangQue,"黃雀",Gender.Female,true,"潛藏伏擊：出牌階段，翻開此角色，將另一人的 1 張情報放回牌庫頂。\n黃雀在後：其他玩家死亡時，可在一人面前放置最多 2 張黑色情報。\n螳螂捕蟬（限定）：他人回合傳遞情報時，指定一人視為被鎖定。","潛伏戰線與軍情局各至少一人死亡"),Roles.R(Role.ShanLing,"閃靈",Gender.Female,true,"狙擊：翻開此角色，將另一人最多 3 張情報置入棄牌堆。\n點射（限定）：燒毀場上任意 1 張情報。","親手讓一位沒有紅藍情報的玩家死亡"),Roles.R(Role.Beauty,"大美女",Gender.Female,false,"精明：抽牌階段改為抽 3 張牌。\n愛情：出牌階段，翻開身份牌，燒毀場上最多 3 張黑色情報。\n仇恨（限定）：自己回合傳出情報後，棄掉全部手牌，將自己的 1 張黑色情報移到一名男性面前。","男性角色達成勝利條件時，你的黑色情報不超過 1 張"),Roles.R(Role.XiaoBai,"小白",Gender.Both,false,"喬裝：同時視為男性與女性。\n收買：出牌階段，交給一人 4 張手牌，獲得他面前的 1 張情報。\n出賣（限定）：出牌階段，棄掉自己面前 2 張紅藍情報，獲得另一人面前的 1 張情報。","你第一個死亡，或潛伏戰線與軍情局其中一方全滅"),Roles.R(Role.Chief,"情報處長",Gender.Male,false,"隔牆有耳：使用試探時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n偷龍轉鳳：情報傳到你面前時，可將該情報與牌庫頂第一張牌調換（每次傳遞一次）。\n鑿壁偷光（限定）：發動偷龍轉鳳時，先看牌庫頂最多 5 張，挑 1 張來調換。","獲得 3 張以上紅色情報"),Roles.R(Role.Killer,"職業殺手",Gender.Male,false,"連擊：有人獲得你傳出的黑色情報時，抽 2 張牌，然後可在他面前再放置 1 張黑色情報。\n預謀：你的密電牌可以當作鎖定使用。\n冷血（限定）：出牌階段，這回合你的所有手牌都能當作鎖定，而且不能被無效。","親手讓另一人成為第二位或以後死亡的玩家"),Roles.R(Role.Tuxedo,"禮服蒙面人",Gender.Male,false,"英雄：獲得黑色情報時，可抽 3 張牌，然後將 1 張手牌放回牌庫頂。\n救美：一位女性死亡時，可翻開身份牌，燒毀她面前所有黑色情報來拯救她。\n情敵（限定）：一名男性死亡時，收走他的全部手牌。","一位女性達成勝利條件"),Roles.R(Role.QiBai,"柒佰",Gender.Male,false,"敏銳：可在他人回合使用鎖定。\n聯動：成功使用鎖定時，抽 3 張牌，然後將 1 張手牌分給另一人。\n風度：你達成勝利條件時，選擇一位女性一同勝利。\n變裝（限定）：將 1 張直達牌當作鎖定使用，不能被無效。","獲得 5 張以上紅藍情報"),Roles.R(Role.DaoFeng,"刀鋒",Gender.Male,false,"亮劍：回合開始、抽牌之前，可指定一人被鎖定。\n嗜血：其他玩家死亡時，可抽 4 張牌，然後將 1 張手牌分給另一人。\n殺意（限定）：自己回合，將 1 張黑色手牌當作直達傳出。","潛伏戰線與軍情局各至少一人死亡"),Roles.R(Role.LiuJie,"六姐",Gender.Female,false,"拷問：成功試探一人時，可抽取他的 1 張手牌。\n搜取：有玩家死亡時，檢視他的手牌，可拿 1 張加入手牌或作為自己的情報。\n嚴刑（限定）：你的試探讓人抽牌或棄牌時，棄掉他的全部手牌。","獲得 6 張以上情報"),Roles.R(Role.XiaoMaGe,"小馬哥",Gender.Male,false,"英雄本色：獲得黑色情報時，抽 2 張牌，然後可在一人面前放置 1 張黑色情報。\n殺身成仁（限定）：獲得第 3 張黑色情報時，先發動英雄本色，判定勝利之後才判定死亡。","潛伏戰線與軍情局各至少一人死亡"),Roles.R(Role.JiuJiu,"怪盜九九",Gender.Male,false,"陰謀：有人獲得你傳出的黑色情報時，可抽取任意一人的 1 張手牌。\n陽謀：你獲得別人傳出的黑色情報時，可檢視一人的手牌，然後隨機抽取 1 張。\n詭計（限定）：出牌階段，將自己面前的 1 張紅藍情報收回手牌。","手牌達到 10 張以上"),Roles.R(Role.Beret,"貝雷帽",Gender.Male,false,"換日：你的黑色手牌可以當作鎖定使用。\n偷天：有人獲得你傳出的黑色情報時，可將他面前的 1 張情報收進手牌。\n逆轉（限定）：有人獲得你傳出的情報時，將他面前的 1 張紅藍情報移到自己面前。","手牌集齊 3 張紅色與 3 張藍色"),Roles.R(Role.Viper,"蝮蛇",Gender.Male,false,"聲東擊西：情報傳遞時，可蓋伏此角色，視為使用調虎離山。\n彈藥無限：沒有手牌時，可翻開此角色並抽 2 張牌。\n合金裝備（限定）：這回合你不會因為黑色情報死亡；回合結束時，燒毀你這回合獲得的黑色情報。","有人達成勝利條件時沒有玩家死亡（你奪走勝利，獨自獲勝）"),Roles.R(Role.BlackRose,"黑玫瑰",Gender.Female,true,"血染玫瑰：出牌階段，翻開此角色並指定一人，展示牌庫頂兩張牌。其中有黑色時，可在他面前放置最多 3 張黑色情報；否則最多 1 張。\n黑色之吻（限定）：自己回合，將 1 張黑色手牌當作直達傳出，對方視為被鎖定。","親手讓一位有 3 張以上紅藍情報的玩家死亡"),Roles.R(Role.EMei,"峨眉峰",Gender.Male,true,"截上截：他人回合傳遞情報時，可翻開此角色，將傳遞中的情報作為你的情報。\n計中計：有人截獲直達給你的情報時，可抽 1 張牌，並燒毀他面前的 1 張情報。\n謀裡謀（限定）：你截獲情報後，從棄牌堆拿 1 張不同顏色的牌作為自己的情報。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoJin,"老金",Gender.Male,true,"棄卒保帥：你的牌被識破時，可翻開此角色，抽 6 張牌，再將 2 張手牌依任意順序放回牌庫頂。\n釜底抽薪：獲得黑色情報時，可再放 1 張黑色情報到自己面前並蓋伏此角色，然後在任意位玩家面前各放置 1 張情報。\n天衣無縫（限定）：出牌階段，這回合你使用的牌立即生效，其他人不能回應。","手牌集齊 3 張紅色與 3 張藍色"),Roles.R(Role.FuPing,"浮萍",Gender.Female,true,"先機：翻開此角色，抽取另一人最多 3 張手牌，然後他抽 1 張牌。\n後著：死亡時，可檢視另一人的手牌，將其中 1 張放到一人面前。\n部屬（限定）：發動後著時，先多檢視一人的手牌。","成為第二位或以後死亡的玩家"),Roles.R(Role.DaiLi,"戴笠",Gender.Male,false,"笑裡藏刀：其他玩家獲得你傳出的紅藍情報時，可在他面前放置 1 張黑色情報。\n運籌帷幄：獲得情報時，可抽 1 張牌。\n咄咄逼人（限定）：你的試探讓人抽牌或棄牌時，在他面前放置最多 2 張黑色情報。","獲得 3 張以上藍色情報"),Roles.R(Role.Holmes,"福爾摩斯",Gender.Male,false,"揭露：情報傳到你時，可棄 1 張手牌，翻開傳遞中的情報；若為黑色，抽 2 張牌。\n真相：有人使用試探時，先檢視該試探。\n細節（限定）：獲得黑色情報時，可從手牌再放 1 張情報到自己面前。","獲得 3 張以上紅色情報"),Roles.R(Role.Perfume,"致命香水",Gender.Female,false,"攻守兼備：使用鎖定或調虎離山時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n臨危受命：其他玩家死亡、翻開身份牌前，可將你的身份牌移出遊戲，取得他的身份牌。\n急中生智（限定）：將自己面前的 1 張情報當作任意功能牌使用（試探除外）。","無（只能靠臨危受命換身份獲勝）"),Roles.R(Role.SteelK,"鋼鐵特工K",Gender.Male,true,"警覺：有人使用卡牌時，可翻開此角色，視為使用識破。\n掩護：獲得情報時，蓋伏此角色。\n反擊（限定）：有人使用識破時，使它無效，並將那張牌收進手牌。","手牌集齊 4 張識破")],
- limits:()=>[Skill.XiSheng,Skill.JiaMi,Skill.TanPai,Skill.TangLang,Skill.DianShe,Skill.ChouHen,Skill.ChuMai,Skill.ZaoBi,Skill.LengXue,Skill.QingDi,Skill.BianZhuang,Skill.ShaYi,Skill.YanXing,Skill.ShaShen,Skill.GuiJi,Skill.NiZhuan,Skill.HeJin,Skill.HeiWen,Skill.MouLiMou,Skill.TianYi,Skill.BuShu,Skill.DuoDuo,Skill.XiJie,Skill.JiZhi,Skill.FanJi]});
+ All:()=>[Roles.R(Role.LaoGui,"老鬼",Gender.Female,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n城府：被試探時可隱瞞身份，任選牌上的一項行動。\n遺志：死亡時，可將最多 2 張手牌作為一人的情報。\n犧牲（限定）：放 1 張黑色手牌到自己面前，然後抽 1 張牌。","死亡時，手牌有 3 張以上紅色"),Roles.R(Role.Coder,"譯電員",Gender.Female,true,"速譯：情報傳遞時，可翻開此角色，檢視傳遞中的情報並抽 1 張牌。\n洞悉：有人使用破譯或識破時，蓋伏此角色。\n加密（限定）：自己回合傳出情報前，這回合你傳的情報不能被截獲、調包、轉移或破譯。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoQiang,"老槍",Gender.Male,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n合謀：出牌階段，與一人互看身份牌（每次翻開後一次）。若他是潛伏角色，可再放 1 張黑色手牌到自己面前，把雙方的角色都蓋伏。\n攤牌（限定）：出牌階段，與一人同時翻開身份牌。","獲得 3 張以上紅色情報"),Roles.R(Role.HuangQue,"黃雀",Gender.Female,true,"潛藏伏擊：出牌階段，翻開此角色，將另一人的 1 張情報放回牌庫頂。\n黃雀在後：其他玩家死亡時，可在一人面前放置最多 2 張黑色情報。\n螳螂捕蟬（限定）：他人回合傳遞情報時，指定一人視為被鎖定。","潛伏戰線與軍情局各至少一人死亡"),Roles.R(Role.ShanLing,"閃靈",Gender.Female,true,"狙擊：翻開此角色，將另一人最多 3 張情報置入棄牌堆。\n點射（限定）：燒毀場上任意 1 張情報。","親手讓一位沒有紅藍情報的玩家死亡"),Roles.R(Role.Beauty,"大美女",Gender.Female,false,"精明：抽牌階段改為抽 3 張牌。\n愛情：出牌階段，翻開身份牌，燒毀場上最多 3 張黑色情報。\n仇恨（限定）：自己回合傳出情報後，棄掉全部手牌，將自己的 1 張黑色情報移到一名男性面前。","男性角色達成勝利條件時，你的黑色情報不超過 1 張"),Roles.R(Role.XiaoBai,"小白",Gender.Both,false,"喬裝：同時視為男性與女性。\n收買：出牌階段，交給一人 4 張手牌，獲得他面前的 1 張情報。\n出賣（限定）：出牌階段，棄掉自己面前 2 張紅藍情報，獲得另一人面前的 1 張情報。","你第一個死亡，或潛伏戰線與軍情局其中一方全滅"),Roles.R(Role.Chief,"情報處長",Gender.Male,false,"隔牆有耳：使用試探時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n偷龍轉鳳：情報傳到你面前時，可將該情報與牌庫頂第一張牌調換（每次傳遞一次）。\n鑿壁偷光（限定）：發動偷龍轉鳳時，先看牌庫頂最多 5 張，挑 1 張來調換。","獲得 3 張以上紅色情報"),Roles.R(Role.Killer,"職業殺手",Gender.Male,false,"連擊：有人獲得你傳出的黑色情報時，抽 2 張牌，然後可在他面前再放置 1 張黑色情報。\n預謀：你的密電牌可以當作鎖定使用。\n冷血（限定）：出牌階段，這回合你的所有手牌都能當作鎖定，而且不能被無效。","親手讓另一人成為第二位或以後死亡的玩家"),Roles.R(Role.Tuxedo,"禮服蒙面人",Gender.Male,false,"英雄：獲得黑色情報時，可抽 3 張牌，然後將 1 張手牌放回牌庫頂。\n救美：一位女性死亡時，可翻開身份牌，燒毀她面前所有黑色情報來拯救她。\n情敵（限定）：一名男性死亡時，收走他的全部手牌。","一位女性達成勝利條件"),Roles.R(Role.QiBai,"柒佰",Gender.Male,false,"敏銳：可在他人回合使用鎖定。\n聯動：成功使用鎖定時，抽 3 張牌，然後將 1 張手牌分給另一人。\n風度：你達成勝利條件時，選擇一位女性一同勝利。\n變裝（限定）：將 1 張直達牌當作鎖定使用，不能被無效。","獲得 5 張以上紅藍情報"),Roles.R(Role.DaoFeng,"刀鋒",Gender.Male,false,"亮劍：回合開始、抽牌之前，可指定一人被鎖定。\n嗜血：其他玩家死亡時，可抽 4 張牌，然後將 1 張手牌分給另一人。\n殺意（限定）：自己回合，將 1 張黑色手牌當作直達傳出。","潛伏戰線與軍情局各至少一人死亡"),Roles.R(Role.LiuJie,"六姐",Gender.Female,false,"拷問：成功試探一人時，可抽取他的 1 張手牌。\n搜取：有玩家死亡時，檢視他的手牌，可拿 1 張加入手牌或作為自己的情報。\n嚴刑（限定）：你的試探讓人抽牌或棄牌時，棄掉他的全部手牌。","獲得 6 張以上情報"),Roles.R(Role.XiaoMaGe,"小馬哥",Gender.Male,false,"英雄本色：獲得黑色情報時，抽 2 張牌，然後可在一人面前放置 1 張黑色情報。\n殺身成仁（限定）：獲得第 3 張黑色情報時，先發動英雄本色，判定勝利之後才判定死亡。","潛伏戰線與軍情局各至少一人死亡"),Roles.R(Role.JiuJiu,"怪盜九九",Gender.Male,false,"陰謀：有人獲得你傳出的黑色情報時，可抽取任意一人的 1 張手牌。\n陽謀：你獲得別人傳出的黑色情報時，可檢視一人的手牌，然後隨機抽取 1 張。\n詭計（限定）：出牌階段，將自己面前的 1 張紅藍情報收回手牌。","手牌達到 10 張以上"),Roles.R(Role.Beret,"貝雷帽",Gender.Male,false,"換日：你的黑色手牌可以當作鎖定使用。\n偷天：有人獲得你傳出的黑色情報時，可將他面前的 1 張情報收進手牌。\n逆轉（限定）：有人獲得你傳出的情報時，將他面前的 1 張紅藍情報移到自己面前。","手牌集齊 3 張紅色與 3 張藍色"),Roles.R(Role.Viper,"蝮蛇",Gender.Male,false,"聲東擊西：情報傳遞時，可蓋伏此角色，視為使用調虎離山。\n彈藥無限：沒有手牌時，可翻開此角色並抽 2 張牌。\n合金裝備（限定）：這回合你不會因為黑色情報死亡；回合結束時，燒毀你這回合獲得的黑色情報。","有人達成勝利條件時沒有玩家死亡（你奪走勝利，獨自獲勝）"),Roles.R(Role.BlackRose,"黑玫瑰",Gender.Female,true,"血染玫瑰：出牌階段，翻開此角色並指定一人，展示牌庫頂兩張牌。其中有黑色時，可在他面前放置最多 3 張黑色情報；否則最多 1 張。\n黑色之吻（限定）：自己回合，將 1 張黑色手牌當作直達傳出，對方視為被鎖定。","親手讓一位有 3 張以上紅藍情報的玩家死亡"),Roles.R(Role.EMei,"峨眉峰",Gender.Male,true,"截上截：他人回合傳遞情報時，可翻開此角色，將傳遞中的情報作為你的情報。\n計中計：有人截獲或調包直達給你的情報時，可抽 1 張牌，並燒毀他面前的 1 張情報。\n謀裡謀（限定）：你截獲情報後，從棄牌堆拿 1 張不同顏色的牌作為自己的情報。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoJin,"老金",Gender.Male,true,"棄卒保帥：你的牌被識破時，可翻開此角色，抽 6 張牌，再將 2 張手牌依任意順序放回牌庫頂。\n釜底抽薪：獲得黑色情報時，可再放 1 張黑色情報到自己面前並蓋伏此角色，然後在任意位玩家面前各放置 1 張情報。\n天衣無縫（限定）：出牌階段，這回合你使用的牌立即生效，其他人不能回應。","手牌集齊 3 張紅色與 3 張藍色"),Roles.R(Role.FuPing,"浮萍",Gender.Female,true,"先機：翻開此角色，抽取另一人最多 3 張手牌，然後他抽 1 張牌。\n後著：死亡時，可檢視另一人的手牌，將其中 1 張放到一人面前。\n部屬（限定）：發動後著時，先多檢視一人的手牌。","成為第二位或以後死亡的玩家"),Roles.R(Role.DaiLi,"戴笠",Gender.Male,false,"笑裡藏刀：其他玩家獲得你傳出的紅藍情報時，可在他面前放置 1 張黑色情報。\n運籌帷幄：獲得情報時，可抽 1 張牌。\n咄咄逼人（限定）：你的試探讓人抽牌或棄牌時，在他面前放置最多 2 張黑色情報。","獲得 3 張以上藍色情報"),Roles.R(Role.Holmes,"福爾摩斯",Gender.Male,false,"揭露：情報傳到你時，可棄 1 張手牌，翻開傳遞中的情報；若為黑色，抽 2 張牌。\n真相：有人使用試探時，先檢視該試探。\n細節（限定）：獲得黑色情報時，可從手牌再放 1 張情報到自己面前。","獲得 3 張以上紅色情報"),Roles.R(Role.Perfume,"致命香水",Gender.Female,false,"攻守兼備：使用鎖定或調虎離山時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n臨危受命：其他玩家死亡、翻開身份牌前，可將你的身份牌移出遊戲，取得他的身份牌。\n急中生智（限定）：將自己面前的 1 張情報當作任意功能牌使用（試探除外）。","無（只能靠臨危受命換身份獲勝）"),Roles.R(Role.SteelK,"鋼鐵特工K",Gender.Male,true,"警覺：有人使用卡牌時，可翻開此角色，視為使用識破。\n掩護：獲得情報時，蓋伏此角色。\n反擊（限定）：有人使用識破時，使它無效，並將那張牌收進手牌。","手牌集齊 4 張識破")],
+ limits:()=>[Skill.XiSheng,Skill.JiaMi,Skill.TanPai,Skill.TangLang,Skill.DianShe,Skill.ChouHen,Skill.ChuMai,Skill.ZaoBi,Skill.LengXue,Skill.QingDi,Skill.BianZhuang,Skill.ShaYi,Skill.YanXing,Skill.ShaShen,Skill.GuiJi,Skill.NiZhuan,Skill.HeJin,Skill.HeiWen,Skill.MouLiMou,Skill.TianYi,Skill.BuShu,Skill.DuoDuo,Skill.XiJie,Skill.JiZhi,Skill.FanJi],
+ TurnSkills:()=>[Skill.LiangJian,Skill.TouLong]});
 class Variant{
  Name=null;
  Lurker=0;
@@ -3594,7 +3790,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="2.0"){
+if(x.M.Version!=="2.1"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -3972,7 +4168,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="2.0"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="2.1"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -4345,6 +4541,35 @@ CardArt.Add(c,"M50,54 A4,4 0 1 1 49.9,54Z",pale,null,0);
 break;
 case Func.None:
 break;
+case Func.Gamble:
+CardArt.Add(c,"M22,10 H78 Q90,10 90,22 V78 Q90,90 78,90 H22 Q10,90 10,78 V22 Q10,10 22,10Z",ink,null,0);
+CardArt.Add(c,"M30,22 A8,8 0 1 1 29.9,22Z M70,22 A8,8 0 1 1 69.9,22Z M50,42 A8,8 0 1 1 49.9,42Z M30,62 A8,8 0 1 1 29.9,62Z M70,62 A8,8 0 1 1 69.9,62Z",pale,null,0);
+break;
+case Func.Weigh:
+CardArt.Add(c,"M50,10 V86 M28,90 H72 M14,26 H86",null,ink,8);
+CardArt.Add(c,"M16,28 L4,58 M16,28 L28,58 M84,28 L72,58 M84,28 L96,58",null,ink,4);
+CardArt.Add(c,"M2,58 H30 A14,14 0 0 1 2,58Z M70,58 H98 A14,14 0 0 1 70,58Z",ink,null,0);
+break;
+case Func.Reinforce:
+CardArt.Add(c,"M10,24 H46 V82 H10Z",pale,ink,6);
+CardArt.Add(c,"M24,14 H60 V72 H24Z",ink,pale,3);
+CardArt.Add(c,"M78,44 V84 M58,64 H98",null,ink,12);
+break;
+case Func.Swap:
+CardArt.Add(c,"M34,30 H66 V70 H34Z",ink,null,0);
+CardArt.Add(c,"M37,33 L50,50 L63,33",null,pale,4);
+CardArt.Add(c,"M10,44 V12 H78 M64,2 L80,12 L64,24",null,ink,8);
+CardArt.Add(c,"M90,56 V88 H22 M36,76 L20,88 L36,98",null,ink,8);
+break;
+case Func.Transfer:
+CardArt.Add(c,"M4,34 H48 V70 H4Z",ink,null,0);
+CardArt.Add(c,"M7,37 L26,54 L45,37",null,pale,4);
+CardArt.Add(c,"M56,52 H88 M74,34 L92,52 L74,70",null,ink,10);
+break;
+case Func.Doc:
+CardArt.Add(c,"M20,6 H62 L82,26 V94 H20Z",pale,ink,7);
+CardArt.Add(c,"M34,40 H68 M34,56 H68 M34,72 H54",null,ink,6);
+break;
 default:
 a=CardArt.Add(c,"M18,16 H58 V84 H18Z",pale,ink,6);
 a.RenderTransform=new RotateTransform((-14),38,50);
@@ -4471,7 +4696,7 @@ this.Fill();}
 class GamePage extends Canvas{
  async Play(e,nv){
 let who=this.NameOf(e.Seat),tgt=this.NameOf(e.Target);
-{let peek,tp,note;switch(e.Type){
+{let peek,rp,tp,gs,note;switch(e.Type){
 case Ev.Prepare:
 this.notes.clear();
 this.marks.clear();
@@ -4525,6 +4750,24 @@ peek=e.Skill===Skill.ZhenXiang;
 this.Log(peek?"你檢視了"+$s(tgt)+"的試探：猜測"+$s(Names.Of$3(e.Card.ProbeFaction))+"，猜中"+$s((e.Card.ProbeEffect===ProbeEffect.Draw?"抽 2":"棄 1")):"牌庫頂是"+$s(Names.Intel$1(e.Card))+"【"+$s(Names.Of$4(e.Card.Func))+"】，展示後放回",Theme.Glow$1(e.Card));
 Sound.Play("抽牌");
 (await this.FxFlipBig(CardArt.Back(170),CardArt.Front(e.Card,170),peek?this.SeatPos(e.Target):GamePage.DeckPos,peek?1500:900));
+break;
+case Ev.Replaced:
+this.Log($s(who)+"調包：傳遞中的情報換成了"+$s(Names.Intel$1(e.Card))+"【"+$s(Names.Of$4(e.Card.Func))+"】",Theme.Glow$1(e.Card),true);
+Sound.Play("交牌");
+if(this.v.Transit==null){break;}
+GamePage.Hide(this.transitEl);
+rp=this.TransitPos(this.v.Transit.At);
+(await Task.WhenAll([this.Fly(CardArt.FrontOrBack(this.v.Transit.Card,84),rp,GamePage.DiscardPos,620,1,0.85,0,70),this.Fly(CardArt.Front(e.Card,84),new Point(565,285),rp,620,1.3,1,0,(-70))]));
+(await Anim.Wait(500));
+break;
+case Ev.Transferred:
+this.Log($s(who)+"把情報轉移給"+$s(tgt)+"，"+$s(tgt)+"必須接收",Theme.Paper,true);
+Sound.Play("傳出直達");
+(await this.Bubble(e.Seat,"轉移！",Theme.BrassDark,480));
+break;
+case Ev.DocRead:
+this.Log($s(who)+$s((e.Flag?"依公開文件抽 1 張牌":"看了公開文件，身份不符，不抽牌")),Theme.Dim);
+(await this.Bubble(e.Seat,e.Flag?"抽 1 張":"不抽牌",Theme.BrassDark,480));
 break;
 case Ev.Swap:
 this.Log($s(who)+"將傳遞中的情報與牌庫頂調換",Theme.Paper);
@@ -4607,7 +4850,8 @@ Sound.Play("退回");
 (await this.FxReturn());
 break;
 case Ev.Decoded:
-this.Log(e.Card!=null&&e.Seat===this.v.Me?"你破譯了情報："+$s(Names.Intel$1(e.Card)):$s(who)+"破譯並查看了情報",Theme.Paper);
+gs=e.Count>0?"猜"+$s(Names.Of((e.Count-1)))+"色，":"";
+this.Log(e.Card!=null&&e.Seat===this.v.Me?"你"+$s(gs)+"破譯了情報："+$s(Names.Intel$1(e.Card)):$s(who)+$s(gs)+"破譯並查看了情報",Theme.Paper);
 Sound.Play("破譯");
 (await this.FxDecode(e));
 break;
@@ -5834,6 +6078,10 @@ no="保留手牌";
 if(this.ask.Kind===AskKind.Skill){
 yes=this.ask.Skill===Skill.ChengFu?"是":"發動";
 no=this.ask.Skill===Skill.ChengFu?"否，改為宣稱":"不發動";
+if($T.String_StartsWith(((this.ask.Text??"")),"猜中")){
+yes="公開，抽 1 張";
+no="不公開";
+}
 }
 this.AddButton(k.Kind===OptKind.EndTurn?(this.v.Sent?"結束回合":"放棄（輸掉）"):k.Kind===OptKind.Yes?yes:no,(()=>this.Reply(k,(-1))),k.Kind===OptKind.No?null:Theme.BrassDark);
 }
@@ -5886,7 +6134,7 @@ let limit=$T.String_Contains(line,"（限定）：");
 let name=$T.String_Replace($T.String_Substring(line,0,$T.String_IndexOf(line,"：")),"（限定）","");
 let used=spent==null?Skill.None:($L.FirstOrDefault(spent,((k)=>Names.Of$5(k)===name))??0);
 let red=used!==Skill.None;
-let t=Theme.Text(red?"【"+$s(GamePage.SpentNote(used))+"】"+$s(line):line,size,red?Theme.B("#FF6B6F"):limit?GamePage.LimitText:Theme.Paper,red);
+let t=Theme.Text(red?$s(line)+"【"+$s(GamePage.SpentNote(used))+"】":line,size,red?Theme.B("#FF6B6F"):limit?GamePage.LimitText:$L.Any(Roles.TurnSkills,((k)=>Names.Of$5(k)===name))?GamePage.TurnText:Theme.Paper,red);
 t.LineHeight=size*1.42;
 s.Children.Add(t);
 }
@@ -5896,7 +6144,7 @@ p.Children.Add(m);
 return p;
 }
  static SpentNote(k){
-return Roles.IsLimit(k)?"本局已用過":k===Skill.LiangJian?"本回合已發動":k===Skill.AiQing||k===Skill.JiuMei?"已發動，不能再用":k===Skill.ZaiHou?"翻開身份牌的效果已用過":k===Skill.ShengDong?"已發動，角色翻開後才能再用":"已發動，角色蓋伏後才能再用";
+return Roles.IsLimit(k)?"本局已用過":$L.Contains(Roles.TurnSkills,k)?"本回合已發動":k===Skill.AiQing||k===Skill.JiuMei?"已發動，不能再用":k===Skill.ZaiHou?"翻開身份牌的效果已用過":k===Skill.ShengDong?"已發動，角色翻開後才能再用":"已發動，角色蓋伏後才能再用";
 }
  static RoleTextFit(r,width,size,height){
 for(let f=size*Settings.TextScale;;f-=0.5){
@@ -6331,7 +6579,7 @@ this.HidePreview();
 this.OpenEmotes();
 }));
 Theme.At(im,x,122,c);
-if(s.Spent!=null&&s.Spent.length>0){Theme.At(GamePage.SpentTag($s($T.String_Join("\n",$L.Select(s.Spent,((k)=>$s(Names.Of$5(k))+$s((Roles.IsLimit(k)?"・本局":""))))))+"\n已發動",92,13),x,126,c);}
+if(s.Spent!=null&&s.Spent.length>0){Theme.At(GamePage.SpentTag($s($T.String_Join("\n",$L.Select(s.Spent,((k)=>$s(Names.Of$5(k))+$s((Roles.IsLimit(k)?"・本局":$L.Contains(Roles.TurnSkills,k)?"・本回合":""))))))+"\n已發動",92,13),x,126,c);}
 if(!s.RoleUp){Theme.At($init(new Border(),$o1=>{$o1.Child=Theme.Text("蓋伏中",14,Theme.InkText,true);$o1.Background=Theme.Brass;$o1.CornerRadius=new CornerRadius(4);$o1.Padding=new Thickness(6,1,6,2);}),x+17,180,c);}
 x+=100;
 }
@@ -7358,6 +7606,7 @@ $lazy(GamePage,{
  QuickNotes:()=>["潛伏戰線？","軍情局？","打醬油的？","可疑","隊友"],
  LimitText:()=>Theme.B("#D9BC66"),
  LimitButton:()=>Theme.B("#7D6220"),
+ TurnText:()=>Theme.B("#7FB2F5"),
  DeckPos:()=>new Point(445,455),
  DiscardPos:()=>new Point(685,455),
  RoleTints:()=>["#A8463F","#3F8FA8","#7A5C3A","#C9A227","#8E7CC3","#C2577A","#7FA6A0","#5B6F8C","#8B1E2D","#4A4E69","#B5762A","#5E7F9B","#B0406A","#A67C37","#6A4C93","#7B4B3A","#3E8E5A","#7D1D3F","#4F9D9D","#C49A2C","#5C9E8B","#4B6584","#A9713C","#B565A7","#6C7A89"]});
