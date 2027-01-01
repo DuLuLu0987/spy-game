@@ -1,4 +1,4 @@
-// 諜戰情報 網頁版 v2.6
+// 諜戰情報 網頁版 v2.7
 (()=>{'use strict';
 const IMAGES=new Set(["情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n"},ASSETV={"Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"088e31","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
@@ -3378,10 +3378,10 @@ class Engine_Transit{
  Known=new Set([]);
 }
 class GameVersion{
- static Number="2.6";
+ static Number="2.7";
  static Date="2027-01-01";
  static get Text(){
-return "v"+$s("2.6");
+return "v"+$s("2.7");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
@@ -3559,7 +3559,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="2.6";
+ static Version="2.7";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3618,7 +3618,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="2.6";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="2.7";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -3828,7 +3828,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="2.6"){
+if(x.M.Version!=="2.7"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -4225,7 +4225,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="2.6"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="2.7"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -5855,6 +5855,13 @@ this.top.Children.Add(g);
 }
  AllProbes(){
 return $L.ToList($L.OrderByDescending($L.SelectMany(this.v.Seats,((s,i)=>$L.Select(((s.Probes??[])),((p)=>({Key:i,Value:p}))))),((k)=>k.Value.No)));
+}
+ OpenHelp(){
+if(this.codex!=null||this.ask!=null&&this.ask.Timeout>0&&!this.ask.Auto){return;}
+let f=this.v!=null&&this.v.Stack.length>0?this.v.Stack[this.v.Stack.length-1].Func:Func.None;
+let card=f!==Func.None&&f!==Func.Return;
+this.codex=card?new HelpPage($m(this,"CloseCodex"),3,f):new HelpPage($m(this,"CloseCodex"));
+this.top.Children.Add(this.codex);
 }
  CloseCodex(){
 if(this.codex!=null){
@@ -7654,8 +7661,11 @@ set.LayoutTransform=new ScaleTransform(0.8,0.8);
 Theme.At(set,1156,494,this.uiLayer);
 Theme.At(this.PassToggle(),1155,628,this.uiLayer);
 Theme.At(Theme.Button("互動",$m(this,"OpenEmotes"),Theme.B("#2F7D5B"),21,270,46),1155,684,this.uiLayer);
-Theme.At(Theme.Button("試探紀錄",$m(this,"OpenProbes"),Theme.B("#4A5F8C"),18,131,44),1155,736,this.uiLayer);
-Theme.At(Theme.Button("角色圖鑑",$m(this,"OpenCodex"),Theme.BrassDark,18,131,44),1294,736,this.uiLayer);
+let three=[Theme.Button("試探紀錄",$m(this,"OpenProbes"),Theme.B("#4A5F8C"),16,85,44),Theme.Button("角色圖鑑",$m(this,"OpenCodex"),Theme.BrassDark,16,85,44),Theme.Button("遊戲說明",$m(this,"OpenHelp"),Theme.BrassDark,16,85,44)];
+for(let i=0;i<3;i++){
+three[i].Padding=new Thickness(2,0,2,0);
+Theme.At(three[i],1155+i*92.5,736,this.uiLayer);
+}
 Theme.At(Theme.Button("離開遊戲",$m(this,"Leave"),null,16,270,40),1155,787,this.uiLayer);
 let pt=$init(new StackPanel(),$o1=>{$o1.VerticalAlignment=VerticalAlignment.Center;});
 this.pauseText.TextAlignment=TextAlignment.Center;
@@ -7745,6 +7755,590 @@ class UiExt{
 let p=$as(e,Panel);
 if(p!=null&&p.Background==null){p.Background=Brushes.Transparent;}
 }
+}
+class HelpPage extends Canvas{
+ body=new Canvas();
+ tabs=new Canvas();
+ tab=0;
+ now=Func.Lock;
+ Fill(){
+this.tabs.Children.Clear();
+this.body.Children.Clear();
+for(let i=0;i<HelpPage.Tabs.length;i++){
+let k=i;
+Theme.At(Theme.Button(HelpPage.Tabs[i],(()=>{
+this.tab=k;
+this.Fill();
+}),k===this.tab?Theme.BrassDark:Theme.PanelHi,17,117,44),i*125,0,this.tabs);
+}
+switch(this.tab){
+case 0:
+this.Turn();
+break;
+case 1:
+this.Pass();
+break;
+case 2:
+this.Wins();
+break;
+case 3:
+this.Cards();
+break;
+case 4:
+this.Chain();
+break;
+case 5:
+this.People();
+break;
+case 6:
+this.Modes();
+break;
+default:
+this.Ask();
+break;
+}
+}
+ static Box(w,h,line=null){
+return $init(new Border(),$o1=>{$o1.Width=w;$o1.Height=h;$o1.Background=Theme.Panel;$o1.BorderBrush=(line??Theme.Line);$o1.BorderThickness=new Thickness(1.5);$o1.CornerRadius=new CornerRadius(10);});
+}
+ static Words(s,size,w,c=null,bold=false){
+let t=Theme.Text(s,size,(c??Theme.Paper),bold);
+t.Width=w;
+t.TextWrapping=TextWrapping.Wrap;
+t.LineHeight=size*1.5;
+return t;
+}
+ static Chip(s,bg,size=15){
+return $init(new Border(),$o1=>{$o1.Child=Theme.Text(s,size,Theme.Paper,true);$o1.Background=bg;$o1.CornerRadius=new CornerRadius(5);$o1.Padding=new Thickness(9,2,9,3);});
+}
+ static Of(f,c=2,t=0){
+return $init(new Card(),$o1=>{$o1.Func=f;$o1.Color=c;$o1.Trans=t;$o1.ProbeFaction=Faction.Lurker;$o1.ProbeEffect=ProbeEffect.Discard;$o1.ProbeText="我是一個好人";});
+}
+ Head(s,x,y){
+Theme.At(Theme.Text(s,24,Theme.Brass,true),x,y,this.body);
+}
+ Points(x,y,w,size,lines){
+for(let s of $it(lines)){
+let dot=Theme.Text("•",size,Theme.Brass,true);
+Theme.At(dot,x,y,this.body);
+let q=HelpPage.Words(s,size,w-20);
+q.Measure(new Size(w-20,2000));
+let h=q.DesiredSize.Height;
+Theme.At(q,x+20,y,this.body);
+y+=h+10;
+}
+return y;
+}
+ Note(x,y,w,h,title,text,c=null,size=16.5){
+Theme.At(HelpPage.Box(w,h,c),x,y,this.body);
+Theme.At(Theme.Text(title,20,(c??Theme.Paper),true),x+18,y+14,this.body);
+Theme.At(HelpPage.Words(text,size,w-36,Theme.Dim),x+18,y+48,this.body);
+}
+ Turn(){
+this.Head("一回合怎麼進行",0,0);
+let steps=[["抽牌","回合開始抽 2 張牌。"],["出牌","想出幾張功能卡都可以，也可以發動角色技能。"],["傳出情報","一定要從手牌傳出 1 張當作情報。"],["結束回合","傳完還能繼續出牌，之後輪到右手邊的玩家。"]];
+for(let i=0;i<4;i++){
+let x=i*344;
+Theme.At(HelpPage.Box(322,160),x,42,this.body);
+Theme.At($init(new Ellipse(),$o1=>{$o1.Width=42;$o1.Height=42;$o1.Fill=Theme.BrassDark;}),x+16,58,this.body);
+Theme.At(Theme.Center(Theme.Text($T.Int32_ToString((i+1)),24,Theme.Paper,true),42),x+16,61,this.body);
+Theme.At(Theme.Text(steps[i][0],25,Theme.Paper,true),x+72,60,this.body);
+Theme.At(HelpPage.Words(steps[i][1],18,288,Theme.Dim),x+18,116,this.body);
+if(i<3){Theme.At(Theme.Text("›",34,Theme.Brass,true),x+326,92,this.body);}
+}
+Theme.At(HelpPage.Box(666,350),0,240,this.body);
+this.Head("開局",22,256);
+this.Points(22,304,620,20,["系統分配身份，只有自己知道。","從發到的角色牌中選 1 張，不滿意可以全部重骰一次。","每人抽 3 張起始手牌；看過之後可以整手換掉一次。","隨機決定由誰先開始，之後逆時針輪流。"]);
+Theme.At(HelpPage.Box(688,350),688,240,this.body);
+this.Head("要注意的事",710,256);
+this.Points(710,304,640,20,["每張牌都有兩種用途：當功能卡打出，或當情報傳出。傳出去時看的是顏色，不會發動牌上的效果（公開文件例外）。","每回合一定要傳出 1 張情報。傳之前把手牌用光、沒有牌可傳，就直接輸掉，所以至少要留 1 張。","傳出情報之後還可以繼續出牌或發動技能。手牌用光時，回合自動結束。","手牌沒有張數上限。"]);
+}
+ Pass(){
+let ways=[Trans.Cipher,Trans.Text,Trans.Direct];
+let say=["牌面朝下，從右手邊開始一個一個傳。每個人都可以收或不收，收下的人才知道內容。","牌面朝上，從右手邊開始一個一個傳。大家都看得到內容，每個人都可以收或不收。","牌面朝下，直接給指定的一個人。他可以收或不收。不能指定自己。"];
+for(let i=0;i<3;i++){
+let x=i*458;
+Theme.At(HelpPage.Box(436,262),x,0,this.body);
+Theme.At(HelpPage.Chip(Names.Of$2(ways[i]),Theme.BrassDark,21),x+18,18,this.body);
+Theme.At(HelpPage.Words(say[i],17.5,400),x+18,68,this.body);
+let g=$init(new Canvas(),$o1=>{$o1.Width=400;$o1.Height=70;});
+Theme.At(g,x+18,174,this.body);
+let who=ways[i]===Trans.Direct?[20,330]:[20,124,228,332];
+for(let k=0;k<who.length;k++){
+Theme.At(CardArt.Avatar(GamePage.SeatTint(k),46),who[k],12,g);
+if(k>0){HelpPage.Arrow(g,who[k-1]+52,35,who[k]-6,35,Theme.Brass);}
+}
+Theme.At(ways[i]===Trans.Text?CardArt.Front(HelpPage.Of(Func.Burn,CardColor.Red,Trans.Text),30):CardArt.Back(30),who[0]+(ways[i]===Trans.Direct?145:62),14,g);
+}
+Theme.At(HelpPage.Box(666,330),0,286,this.body);
+this.Head("沒有人收怎麼辦",22,302);
+this.Points(22,350,620,20,["密電、文本：傳完一圈都沒人收，情報回到傳出的人面前，他一定要自己收下。","直達：對方不收，情報就退回傳出的人，同樣一定要自己收下。","所以傳出黑色情報有風險，可能會回到自己身上。"]);
+Theme.At(HelpPage.Box(688,330),688,286,this.body);
+this.Head("一定要收、不能收",710,302);
+this.Points(710,350,640,20,["被【鎖定】的人：這回合情報傳到他面前，一定要收。","被【調虎離山】的人：這次傳遞不能收，情報直接跳過他。","兩個同時中，以鎖定為準。","【截獲】會讓情報改傳到截獲的人面前，他可以不收，情報就回到原本的路線。","【轉移】會把情報推給另一個人，他一定要收。"]);
+}
+ Wins(){
+let win=[({F:Faction.Lurker,A:"面前集滿 3 張紅色情報",B:"同陣營的人一起獲勝，已經出局的隊友也算。"}),({F:Faction.Bureau,A:"面前集滿 3 張藍色情報",B:"同陣營的人一起獲勝，已經出局的隊友也算。"}),({F:Faction.Bystander,A:"完成角色牌上的機密任務",B:"沒有隊友，只有自己獲勝。每個角色的任務都不同，可以在角色圖鑑查。"})];
+for(let i=0;i<3;i++){
+let x=i*458;
+Theme.At(HelpPage.Box(436,222),x,0,this.body);
+Theme.At(CardArt.Identity(win[i].F,122),x+18,20,this.body);
+Theme.At(Theme.Text(Names.Of$3(win[i].F),27,Theme.Paper,true),x+160,20,this.body);
+Theme.At(HelpPage.Words(win[i].A,18,260,Theme.Brass,true),x+160,62,this.body);
+Theme.At(HelpPage.Words(win[i].B,16.5,260,Theme.Dim),x+160,96,this.body);
+}
+Theme.At(HelpPage.Box(666,400),0,244,this.body);
+this.Head("其他獲勝方式",22,260);
+let y=this.Points(22,308,620,20,["殲滅敵方：活著的人全部屬於同一個陣營（至少 2 人），該陣營立即獲勝。還有打醬油的活著就不算。","最後倖存：其他人都出局，只剩自己活著，立即獲勝。"]);
+Theme.At(Theme.Text("同時達成的時候",20,Theme.Brass,true),22,y+10,this.body);
+this.Points(22,y+46,620,20,["達成條件就立刻結束，不需要宣告。","同時達成時，輪到回合的玩家優先，再依座位順序。","幾位打醬油的同時完成任務，會一起獲勝。"]);
+Theme.At(HelpPage.Box(688,400,Theme.Bad),688,244,this.body);
+Theme.At(Theme.Text("死亡與輸掉",24,Theme.Bad,true),710,260,this.body);
+this.Points(710,308,640,20,["面前有第 3 張黑色情報就死亡出局，並公開身份。","第 3 張黑色到手當下就死，來不及用【燒毀】，要提早燒。","如果同一張牌剛好也讓他達成勝利條件，算獲勝，不算死亡。","輪到自己卻沒有牌可以當情報傳出，會直接輸掉，這種情況不公開身份。","有些角色的技能會在有人死亡時發動，也有角色的任務和死亡有關。"]);
+}
+ Chain(){
+Theme.At(HelpPage.Box(1376,340),0,0,this.body);
+this.Head("後出的牌先生效",22,16);
+Theme.At(HelpPage.Words("有人出牌時，其他人都可以用牌回應，回應也可以再被回應。全部的人都不再出牌後，從最後打出的那張開始，一張一張往回結算。",18,760),22,60,this.body);
+let show=[({F:Func.Lock,C:CardColor.Red,W:"電腦1 鎖定你",T:"第 3 個結算：生效"}),({F:Func.Expose,C:CardColor.Blue,W:"你識破鎖定",T:"第 2 個結算：已經無效"}),({F:Func.Expose,C:CardColor.Black,W:"電腦2 識破你的識破",T:"第 1 個結算：生效"})];
+for(let i=0;i<3;i++){
+let x=830+i*180;
+Theme.At(CardArt.Front(HelpPage.Of(show[i].F,show[i].C,i===0?Trans.Cipher:Trans.Direct),104),x+24,52,this.body);
+Theme.At(Theme.Center(Theme.Text("第 "+(i+1)+" 張",16,Theme.Brass,true),152),x,24,this.body);
+Theme.At(Theme.Center(Theme.Text(show[i].W,15.5,Theme.Paper,true),176),x-12,216,this.body);
+Theme.At(Theme.Center(Theme.Text(show[i].T,14.5,i===1?Theme.Bad:Theme.Good,true),176),x-12,240,this.body);
+if(i===1){HelpPage.Cross(this.body,x+76,130,34);}
+}
+HelpPage.Arrow(this.body,1300,288,860,288,Theme.Brass);
+Theme.At(Theme.Text("結算方向",15,Theme.Brass,true),1046,296,this.body);
+this.Points(22,136,760,20,["牌桌上會標示每張牌是第幾張打出的，最後一張標著「先生效」。","例子：識破最後打出，所以先生效，把中間那張識破取消；鎖定沒有被擋下，仍然成功。"]);
+Theme.At(HelpPage.Box(666,270),0,362,this.body);
+this.Head("好幾個人都想回應",22,378);
+this.Points(22,426,620,20,["大家同時決定要不要出牌，一次只會打出一張。","同時有人要出牌時，從上一位出牌者的右手邊開始算，先輪到的人先出。","連線時，每次回應有 10 秒可以考慮。"]);
+Theme.At(HelpPage.Box(688,270),688,362,this.body);
+this.Head("功能卡和角色技能",710,378);
+this.Points(710,426,640,20,["角色技能的優先權比功能卡高，不能用【識破】擋下。","例外：鋼鐵特工K的「警覺」可以擋下把牌「當作」其他卡使用的技能，例如預謀、換日、聲東擊西。","截上截發動後，別人再打出的【截獲】搶不走。"]);
+}
+ People(){
+Theme.At(HelpPage.Box(666,352),0,0,this.body);
+this.Head("身份",22,16);
+this.Points(22,64,620,20,["身份決定你怎麼贏：潛伏戰線、軍情局，或打醬油的。","身份全程保密，直到死亡或發動某些技能才會公開。","可以從別人收了什麼、拒絕什麼、把牌傳給誰來推測。","有人集滿 3 張紅色卻沒有獲勝，他就一定不是潛伏戰線；藍色同理。","可以點「標記身份」或寫註記，只有自己看得到。"]);
+Theme.At(HelpPage.Box(688,352),688,0,this.body);
+this.Head("角色",710,16);
+Theme.At(CardArt.RoleCard(Role.Viper,118),710,62,this.body);
+Theme.At(CardArt.RoleCard(Role.LaoGui,118),842,62,this.body);
+Theme.At(Theme.Center(Theme.Text("公開角色",15,Theme.Brass,true),118),710,244,this.body);
+Theme.At(Theme.Center(Theme.Text("潛伏角色",15,Theme.Brass,true),118),842,244,this.body);
+this.Points(982,64,372,17.5,["角色和身份無關，任何身份都可能拿到任何角色。","公開角色：一開始就讓大家看到。","潛伏角色：一開始蓋著，發動「翻開此角色」的技能時才亮出來。蓋著時其他技能不能用。","男性、女性會影響部分技能。"]);
+Theme.At(HelpPage.Box(1376,336),0,374,this.body);
+this.Head("技能文字的顏色",22,390);
+let col=[({C:Theme.Paper,N:"白色",T:"條件符合就能發動，沒有次數限制。"}),({C:Theme.B("#7FB2F5"),N:"藍色",T:"每回合（或每次傳遞）只能發動一次。"}),({C:Theme.B("#D9BC66"),N:"黃色",T:"限定技能，整局只能用一次。"}),({C:Theme.Bad,N:"紅色註記",T:"已經發動過，目前不能再用。"})];
+for(let i=0;i<4;i++){
+let x=22+i*336;
+Theme.At($init(new Border(),$o1=>{$o1.Width=320;$o1.Height=116;$o1.Background=Theme.Ink;$o1.CornerRadius=new CornerRadius(8);}),x,438,this.body);
+Theme.At(Theme.Text(col[i].N,21,col[i].C,true),x+16,450,this.body);
+Theme.At(HelpPage.Words(col[i].T,16.5,290,Theme.Dim),x+16,486,this.body);
+}
+this.Points(22,578,1320,20,["滑鼠移到角色牌上可以看技能；25 位角色的技能、任務和你的戰績都在「角色圖鑑」。","打醬油的才有機密任務。有陣營的人拿到同一張角色牌，只看技能、不看任務。"]);
+}
+ Modes(){
+Theme.At(HelpPage.Box(1376,196),0,0,this.body);
+this.Head("人數與身份",22,14);
+for(let i=0;i<Variant.All.length;i++){
+let v=Variant.All[i];
+let x=22+i%5*268,y=56+Math.trunc(i/5)*64;
+Theme.At(Theme.Text(v.Name,18,Theme.Paper,true),x,y,this.body);
+let q=x+96;
+for(let k of $it([({N:v.Lurker,F:Faction.Lurker,S:"潛"}),({N:v.Bureau,F:Faction.Bureau,S:"軍"}),({N:v.Bystander,F:Faction.Bystander,S:"醬"})])){if(k.N>0){
+Theme.At(HelpPage.Chip($s(k.S)+" "+k.N,Theme.Of$2(k.F),14.5),q,y,this.body);
+q+=52;
+}}
+}
+let n=[["簡易","沒有打醬油的，可以選擇要不要使用角色牌與技能。適合第一次玩。"],["混色牌模式","加入紅黑、藍黑的牌，同時算兩種顏色：既能幫忙湊滿 3 張，也算 1 張黑色情報。"],["專長補給","技能需要特定功能卡的角色，保證抽得到那種牌。開局 3 張一定有 1 張，之後每兩次回合抽牌至少進 1 張。"],["出牌時間（連線）","不限時：只有回應和發動技能限 10 秒。\n標準：每次行動 60 秒。快速：30 秒。\n時間到由電腦代為決定那一次。"],["全玩家自選（連線）","房主可以開放每個人秘密選擇想要的陣營或角色。太多人選同一個時抽籤決定。"],["斷線（連線）","有人斷線時全場暫停並等他回來，房主可以讓電腦暫時接手。用同樣的名字重新加入就能回到座位。"]];
+for(let i=0;i<6;i++){this.Note(i%3*458,218+Math.trunc(i/3)*184,436+(i%3===2?24:0),166,n[i][0],n[i][1]);}
+Theme.At(HelpPage.Box(1376,124),0,588,this.body);
+this.Head("電腦難度",22,600);
+let lv=["簡單","直來直往，常常忘記用技能。","普通","會推測身份、和隊友配合。","困難","會記牌、記仇，也會偽裝陣營。","瘋狂","和困難一樣聰明，但非常積極殺人。"];
+for(let i=0;i<4;i++){
+Theme.At(Theme.Text(lv[i*2],19,Theme.Paper,true),22+i*336,640,this.body);
+Theme.At(Theme.Text(lv[i*2+1],16,Theme.Dim),22+i*336,670,this.body);
+}
+}
+ Ask(){
+let q=["第 3 張紅色和第 3 張黑色是同一張混色牌，算贏還是死？","算贏。勝利優先於死亡。","被鎖定了，還能用什麼牌？","可以用識破擋掉鎖定、用調包換掉內容。但不能轉移，情報傳到面前就要收。","截獲之後一定要收嗎？","不一定。不收的話，情報會回到原本的路線繼續傳。","破譯看完內容，一定要收嗎？","不用，看完還是可以拒收。猜中顏色可以公開並抽 1 張牌；不公開就不能抽。","燒毀可以燒紅色或藍色情報嗎？","不行，只能燒黑色。混色牌也算黑色，可以燒。","識破可以擋角色技能嗎？","不行，識破只能擋功能卡。","真偽莫辨算傳出情報嗎？","不算，這回合還是要再傳 1 張，記得留一張手牌。","用真偽莫辨或博弈害死人，算誰殺的？","算使用的人親手殺死，會影響和殺人有關的任務。","試探的結果可以說謊嗎？","一般角色不行，系統會照身份執行。只有老鬼翻開後可以用「城府」隱瞞。","為什麼明明達成條件，卻是蝮蛇贏？","打醬油的蝮蛇活著，而且整局沒有人死亡時，他會奪走勝利、獨自獲勝。"];
+for(let i=0;i<Math.trunc(q.length/2);i++){
+let x=i%2*694,y=Math.trunc(i/2)*143;
+Theme.At(HelpPage.Box(682,131),x,y,this.body);
+Theme.At(HelpPage.Words(q[i*2],18.5,646,Theme.Brass,true),x+18,y+14,this.body);
+Theme.At(HelpPage.Words(q[i*2+1],17,646),x+18,y+52,this.body);
+}
+}
+ Cards(){
+let gx=[0,0,300,0,300],gy=[0,248,248,496,496];
+for(let g=0;g<HelpPage.Groups.length;g++){
+Theme.At(Theme.Text(HelpPage.Groups[g],18,Theme.Brass,true),gx[g],gy[g],this.body);
+for(let i=0;i<HelpPage.Order[g].length;i++){
+let f=HelpPage.Order[g][i];
+let c=$init(new Canvas(),$o1=>{$o1.Width=96;$o1.Height=142;$o1.Background=Brushes.Transparent;$o1.Cursor=Cursors.Hand;$o1.Opacity=f===this.now?1:0.82;});
+if(f===this.now){Theme.At($init(new Border(),$o1=>{$o1.Width=96;$o1.Height=140;$o1.Background=Theme.Brass;$o1.CornerRadius=new CornerRadius(8);}),(-4),(-4),c);}
+Theme.At(CardArt.Front(HelpPage.Of(f,HelpPage.Look(f),HelpPage.Way(f)),88),0,0,c);
+$ev(c,"MouseLeftButtonUp",((s,e)=>{
+Sound.Play("按鈕");
+this.now=f;
+this.Fill();
+}));
+Theme.At(c,gx[g]+4+i*99,gy[g]+36,this.body);
+}
+}
+Theme.At(Theme.Text("點一張牌看說明",16,Theme.Dim),0,712,this.body);
+this.Detail();
+}
+ static Look(f){
+return f===Func.Lock||f===Func.Decode||f===Func.Chaos||f===Func.Doc?CardColor.Blue:f===Func.Probe||f===Func.Lure||f===Func.Transfer?CardColor.Red:CardColor.Black;
+}
+ static Way(f){
+return f===Func.Swap||f===Func.Chaos||f===Func.Doc?Trans.Text:f===Func.Lock||f===Func.Lure||f===Func.Decode||f===Func.Probe||f===Func.Reinforce?Trans.Cipher:Trans.Direct;
+}
+ Detail(){
+let d=new Canvas();
+Theme.At(d,624,0,this.body);
+let n=HelpPage.Get(this.now);
+d.Children.Add(HelpPage.Box(736,736));
+Theme.At(CardArt.Front(HelpPage.Of(this.now,HelpPage.Look(this.now),HelpPage.Way(this.now)),176),22,22,d);
+let p=$init(new StackPanel(),$o1=>{$o1.Width=500;});
+Theme.At(p,216,18,d);
+let head=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
+p.Children.Add(head);
+head.Children.Add(Theme.Text(Names.Of$4(this.now),34,Theme.Paper,true));
+let chip=HelpPage.Chip(n.When,Theme.BrassDark);
+chip.VerticalAlignment=VerticalAlignment.Center;
+chip.Margin=new Thickness(14,6,0,0);
+head.Children.Add(chip);
+let ef=HelpPage.Words(n.Effect,20,500,null,true);
+ef.Margin=new Thickness(0,8,0,8);
+p.Children.Add(ef);
+for(let s of $it(n.Notes)){
+let row=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.Margin=new Thickness(0,0,0,5);});
+let dot=Theme.Text("•",17,Theme.Brass,true);
+dot.Width=18;
+row.Children.Add(dot);
+row.Children.Add(HelpPage.Words(s,16.5,480,Theme.Dim));
+p.Children.Add(row);
+}
+Theme.At($init(new Border(),$o1=>{$o1.Width=692;$o1.Height=1.5;$o1.Background=Theme.Line;}),22,306,d);
+Theme.At(Theme.Text("情境範例",21,Theme.Brass,true),22,318,d);
+Theme.At(Theme.Text(n.Title,18,Theme.Paper),124,321,d);
+for(let i=0;i<n.Shots.length;i++){
+let x=22+i*234;
+let g=$init(new Canvas(),$o1=>{$o1.Width=224;$o1.Height=226;});
+Theme.At($init(new Border(),$o1=>{$o1.Width=224;$o1.Height=226;$o1.Background=Theme.Ink;$o1.BorderBrush=Theme.Line;$o1.BorderThickness=new Thickness(1);$o1.CornerRadius=new CornerRadius(8);}),x,360,d);
+Theme.At(g,x,360,d);
+n.Shots[i].Draw(g);
+Theme.At($init(new Ellipse(),$o1=>{$o1.Width=28;$o1.Height=28;$o1.Fill=Theme.BrassDark;}),x+2,597,d);
+Theme.At(Theme.Center(Theme.Text($T.Int32_ToString((i+1)),17,Theme.Paper,true),28),x+2,598,d);
+Theme.At(HelpPage.Words(n.Shots[i].Text,16.5,184),x+38,596,d);
+}
+}
+ static Who(g,p,name,tint){
+Theme.At(CardArt.Avatar(GamePage.SeatTint(tint),46),p.X-23,p.Y-30,g);
+Theme.At(Theme.Center(Theme.Text(name,13.5,Theme.Paper,true),80),p.X-40,p.Y+16,g);
+}
+ static Table(g){
+HelpPage.Who(g,HelpPage.You,"你",0);
+HelpPage.Who(g,HelpPage.Left,"電腦1",1);
+HelpPage.Who(g,HelpPage.Right,"電腦2",2);
+}
+ static Put(g,card,x,y,tilt=0){
+card.RenderTransformOrigin=new Point(0.5,0.5);
+card.RenderTransform=new RotateTransform(tilt);
+Theme.At(card,x,y,g);
+}
+ static Tag(g,s,x,y,bg){
+let t=HelpPage.Chip(s,bg,13.5);
+t.Measure(new Size(300,60));
+Theme.At(t,x-t.DesiredSize.Width/2,y,g);
+}
+ static Arrow(g,x1,y1,x2,y2,c){
+g.Children.Add($init(new Line(),$o1=>{$o1.X1=x1;$o1.Y1=y1;$o1.X2=x2;$o1.Y2=y2;$o1.Stroke=c;$o1.StrokeThickness=3;$o1.StrokeStartLineCap=PenLineCap.Round;$o1.StrokeEndLineCap=PenLineCap.Round;}));
+let a=Math.atan2(y2-y1,x2-x1);
+for(let s of $it([2.6,(-2.6)])){g.Children.Add($init(new Line(),$o1=>{$o1.X1=x2;$o1.Y1=y2;$o1.X2=x2+Math.cos(a+s)*11;$o1.Y2=y2+Math.sin(a+s)*11;$o1.Stroke=c;$o1.StrokeThickness=3;$o1.StrokeStartLineCap=PenLineCap.Round;$o1.StrokeEndLineCap=PenLineCap.Round;}));}
+}
+ static Cross(g,x,y,r){
+for(let s of $it([(-1),1])){g.Children.Add($init(new Line(),$o1=>{$o1.X1=x-r;$o1.Y1=y-r*s;$o1.X2=x+r;$o1.Y2=y+r*s;$o1.Stroke=Theme.Bad;$o1.StrokeThickness=6;$o1.StrokeStartLineCap=PenLineCap.Round;$o1.StrokeEndLineCap=PenLineCap.Round;}));}
+}
+ static Get(f){
+let up=((k,c,t,w)=>CardArt.Front(HelpPage.Of(k,c,t),w));
+switch(f){
+case Func.Lock:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="出牌階段、傳遞途中";$o1.Effect="指定一個人，這回合情報傳到他面前時一定要收。";$o1.Notes=["只能在自己的回合使用（柒佰除外），傳遞途中也能出。","被鎖定的人不能再用【轉移】。","同時被鎖定和【調虎離山】時，以鎖定為準。"];$o1.Title="想把黑色情報塞給對手";$o1.Shots=[new HelpPage_Shot("你對電腦2 使用鎖定。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lock,CardColor.Blue,Trans.Cipher,46),66,74,(-6));
+HelpPage.Arrow(g,120,100,156,74,Theme.Brass);
+HelpPage.Tag(g,"鎖定",182,6,Theme.BrassDark);
+})),new HelpPage_Shot("你把黑色情報用直達傳給他，他不能拒收。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(42),76,82);
+HelpPage.Arrow(g,124,100,156,74,Theme.Brass);
+HelpPage.Tag(g,"鎖定",182,6,Theme.BrassDark);
+HelpPage.Tag(g,"不能拒收",178,108,Theme.Bad);
+})),new HelpPage_Shot("電腦2 收下，面前多了 1 張黑色情報。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Black,Trans.Direct,46),104,76,4);
+HelpPage.Tag(g,"▲ 黑 +1",182,6,Theme.Black);
+}))];});
+case Func.Swap:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="情報傳遞途中";$o1.Effect="用這張調包換掉傳遞中的情報，原本的情報進棄牌堆。";$o1.Notes=["換上去的調包牌面朝上，大家都看得到顏色。","傳遞方式和路線都不變，收不收仍由對方決定。","所以手上這張調包是什麼顏色很重要。"];$o1.Title="對手差 1 張紅色就要贏了";$o1.Shots=[new HelpPage_Shot("紅色情報正傳到電腦2 面前，他收下就獲勝。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Probe,CardColor.Red,Trans.Text,46),89,30);
+HelpPage.Arrow(g,140,62,156,62,Theme.Brass);
+HelpPage.Tag(g,"● 紅 2",182,6,Theme.Red);
+})),new HelpPage_Shot("你打出黑色的調包，紅色情報進棄牌堆。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Probe,CardColor.Red,Trans.Text,40),34,104,(-14));
+HelpPage.Cross(g,54,134,15);
+HelpPage.Put(g,up(Func.Swap,CardColor.Black,Trans.Text,46),89,50);
+HelpPage.Arrow(g,112,152,112,126,Theme.Brass);
+HelpPage.Tag(g,"● 紅 2",182,6,Theme.Red);
+})),new HelpPage_Shot("電腦2 面前變成黑色情報，他贏不了，也不想收。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Swap,CardColor.Black,Trans.Text,46),89,30);
+HelpPage.Tag(g,"● 紅 2",182,6,Theme.Red);
+HelpPage.Tag(g,"不接收",180,104,Theme.PanelHi);
+}))];});
+case Func.Expose:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="有人使用功能卡時";$o1.Effect="讓一張正在使用的功能卡無效。";$o1.Notes=["識破也可以再被識破。","擋不了角色技能。","大家輪流疊牌回應，最後打出的牌最先生效。"];$o1.Title="識破，又被別人識破";$o1.Shots=[new HelpPage_Shot("電腦1 對你使用鎖定。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Cipher,46),89,58);
+HelpPage.Tag(g,"第 1 張",112,38,Theme.PanelHi);
+HelpPage.Arrow(g,112,130,112,150,Theme.Brass);
+})),new HelpPage_Shot("你用識破回應，電腦2 再識破你的識破。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Cipher,38),42,84);
+HelpPage.Put(g,up(Func.Expose,CardColor.Blue,Trans.Direct,38),93,76);
+HelpPage.Put(g,up(Func.Expose,CardColor.Black,Trans.Direct,38),144,84);
+HelpPage.Tag(g,"先生效",166,146,Theme.BrassDark);
+})),new HelpPage_Shot("你的識破無效，所以鎖定仍然成功。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Cipher,42),60,82);
+HelpPage.Put(g,up(Func.Expose,CardColor.Blue,Trans.Direct,42),122,82);
+HelpPage.Cross(g,143,114,16);
+HelpPage.Tag(g,"你被鎖定",176,182,Theme.BrassDark);
+}))];});
+case Func.Probe:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="自己的出牌階段";$o1.Effect="蓋著交給一個人，只有他看得到內容，並照自己的身份執行。";$o1.Notes=["牌上寫著一種身份：猜中就照牌上抽牌或棄牌，沒中就要說出指定台詞。","你會從他的反應知道他是不是那個身份。","用完就移出這局遊戲。"];$o1.Title="找出誰是潛伏戰線";$o1.Shots=[new HelpPage_Shot("你把試探蓋著交給電腦2，牌上猜的是潛伏戰線。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(42),70,78,(-6));
+HelpPage.Arrow(g,120,98,156,74,Theme.Brass);
+})),new HelpPage_Shot("只有電腦2 看得到內容。猜中的話要棄 1 張牌。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Probe,CardColor.Red,Trans.Cipher,48),88,66,0);
+HelpPage.Tag(g,"猜中：棄 1 張",168,134,Theme.BrassDark);
+})),new HelpPage_Shot("他真的棄了 1 張牌，你就知道他是潛伏戰線。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Decode,CardColor.Blue,Trans.Cipher,40),90,80,10);
+HelpPage.Tag(g,"潛伏戰線",180,6,Theme.Red);
+HelpPage.Tag(g,"棄牌",160,104,Theme.PanelHi);
+}))];});
+case Func.Chaos:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="自己的出牌階段";$o1.Effect="翻出和存活人數一樣多的牌，每人隨機拿 1 張當情報。";$o1.Notes=["從自己開始依序分配，途中有人獲勝就立刻結束。","因此死亡的人，算你親手殺死的。","這不算傳出情報，這回合還是要再傳 1 張。"];$o1.Title="混亂中碰運氣";$o1.Shots=[new HelpPage_Shot("場上還有 3 個人，你使用真偽莫辨。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Chaos,CardColor.Blue,Trans.Text,50),87,66,0);
+})),new HelpPage_Shot("從牌庫頂翻出 3 張牌，大家都看得到。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Cipher,38),44,98,0);
+HelpPage.Put(g,up(Func.Burn,CardColor.Black,Trans.Direct,38),93,98,0);
+HelpPage.Put(g,up(Func.Decode,CardColor.Blue,Trans.Cipher,38),142,98,0);
+})),new HelpPage_Shot("每人隨機拿到 1 張，變成自己的情報。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Black,Trans.Direct,34),72,30,0);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Cipher,34),118,30,0);
+HelpPage.Put(g,up(Func.Decode,CardColor.Blue,Trans.Cipher,34),142,152,0);
+}))];});
+case Func.Gamble:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="自己的出牌階段";$o1.Effect="把牌庫頂的 1 張牌直接變成某個人的情報。";$o1.Notes=["可以指定任何人，包括自己。翻開前沒有人知道是什麼顏色。","因此死亡的人，算你親手殺死的。","牌庫空了不能用。"];$o1.Title="對手已經有 2 張黑色情報";$o1.Shots=[new HelpPage_Shot("電腦2 面前有 2 張黑色情報，你對他使用博弈。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Gamble,CardColor.Black,Trans.Direct,46),66,74,(-6));
+HelpPage.Arrow(g,120,100,156,74,Theme.Brass);
+HelpPage.Tag(g,"▲ 黑 2",182,6,Theme.Black);
+})),new HelpPage_Shot("牌庫頂的牌直接成為他的情報，他不能拒絕。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(42),70,82,0);
+HelpPage.Arrow(g,118,100,156,74,Theme.Brass);
+HelpPage.Tag(g,"不能拒絕",176,108,Theme.Bad);
+})),new HelpPage_Shot("如果是黑色，他就死亡，而且算你親手殺死。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lure,CardColor.Black,Trans.Cipher,44),92,74,4);
+HelpPage.Tag(g,"▲ 黑 3",182,6,Theme.Black);
+HelpPage.Cross(g,182,56,20);
+}))];});
+case Func.Weigh:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="自己的出牌階段";$o1.Effect="棄掉全部手牌，再抽同樣張數。";$o1.Notes=["適合手上都是用不到的牌時重新來過。"];$o1.Title="手上都是用不到的牌";$o1.Shots=[new HelpPage_Shot("你有 3 張不想要的牌，再打出權衡。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Black,Trans.Direct,36),28,100,(-8));
+HelpPage.Put(g,up(Func.Lure,CardColor.Black,Trans.Cipher,36),62,97,(-3));
+HelpPage.Put(g,up(Func.Gamble,CardColor.Black,Trans.Direct,36),96,97,3);
+HelpPage.Put(g,up(Func.Weigh,CardColor.Black,Trans.Direct,44),148,92,8);
+})),new HelpPage_Shot("那 3 張牌全部棄掉。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Black,Trans.Direct,36),44,100,(-16));
+HelpPage.Put(g,up(Func.Lure,CardColor.Black,Trans.Cipher,36),93,92,4);
+HelpPage.Put(g,up(Func.Gamble,CardColor.Black,Trans.Direct,36),142,100,18);
+HelpPage.Cross(g,112,120,24);
+})),new HelpPage_Shot("重新抽 3 張。用權衡之前記得留意，傳情報還需要 1 張牌。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(38),52,86,(-6));
+HelpPage.Put(g,CardArt.Back(38),93,80,0);
+HelpPage.Put(g,CardArt.Back(38),134,86,6);
+HelpPage.Tag(g,"抽 3 張",112,64,Theme.Good);
+}))];});
+case Func.Reinforce:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="自己的出牌階段";$o1.Effect="抽「自己面前的黑色情報數＋1」張牌。";$o1.Notes=["沒有黑色情報抽 1 張，有 2 張黑色情報就抽 3 張。"];$o1.Title="黑色情報越多，抽越多";$o1.Shots=[new HelpPage_Shot("你面前有 2 張黑色情報，情況危險。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Black,Trans.Direct,38),70,86,(-4));
+HelpPage.Put(g,up(Func.Lure,CardColor.Black,Trans.Cipher,38),116,86,4);
+HelpPage.Tag(g,"▲ 黑 2",176,178,Theme.Black);
+})),new HelpPage_Shot("在自己的出牌階段使用增援。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Reinforce,CardColor.Black,Trans.Cipher,54),85,64,0);
+HelpPage.Tag(g,"▲ 黑 2",176,178,Theme.Black);
+})),new HelpPage_Shot("抽 2＋1＝3 張牌。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(38),52,86,(-6));
+HelpPage.Put(g,CardArt.Back(38),93,80,0);
+HelpPage.Put(g,CardArt.Back(38),134,86,6);
+HelpPage.Tag(g,"抽 3 張",112,64,Theme.Good);
+}))];});
+case Func.Lure:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="情報傳遞途中";$o1.Effect="指定另一個人，這次傳遞他不能接收情報。";$o1.Notes=["自己或別人的回合都能用，但不能指定自己。","對傳出情報的人、被鎖定的人沒有效果。"];$o1.Title="不讓對手收下致勝的情報";$o1.Shots=[new HelpPage_Shot("電腦1 傳出紅色文本，正要傳到電腦2，他只差 1 張紅色。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Decode,CardColor.Red,Trans.Text,44),90,32,0);
+HelpPage.Arrow(g,140,62,156,62,Theme.Brass);
+HelpPage.Tag(g,"● 紅 2",182,6,Theme.Red);
+})),new HelpPage_Shot("你對電腦2 使用調虎離山。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lure,CardColor.Blue,Trans.Cipher,46),66,82,(-6));
+HelpPage.Arrow(g,120,104,156,78,Theme.Brass);
+HelpPage.Tag(g,"不能收",182,6,Theme.Bad);
+})),new HelpPage_Shot("情報跳過電腦2，繼續傳給下一個人。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Decode,CardColor.Red,Trans.Text,44),90,76,0);
+HelpPage.Arrow(g,112,148,112,152,Theme.Brass);
+HelpPage.Tag(g,"跳過",182,6,Theme.PanelHi);
+}))];});
+case Func.Intercept:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="別人回合的傳遞途中";$o1.Effect="讓傳遞中的情報改傳到自己面前。";$o1.Notes=["可以看情況不收，情報會回到原本的路線。","多人截獲時，最後打出的先生效。"];$o1.Title="搶下自己需要的情報";$o1.Shots=[new HelpPage_Shot("電腦1 傳出紅色文本，正要經過電腦2。你是潛伏戰線，只差 1 張。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Text,44),90,32,0);
+HelpPage.Arrow(g,140,62,156,62,Theme.Brass);
+HelpPage.Tag(g,"● 紅 2",172,180,Theme.Red);
+})),new HelpPage_Shot("你打出截獲，情報改傳到你面前。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Intercept,CardColor.Black,Trans.Direct,42),142,98,8);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Text,42),84,60,0);
+HelpPage.Arrow(g,106,128,106,150,Theme.Brass);
+})),new HelpPage_Shot("你收下就集滿 3 張紅色，獲勝。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Text,48),88,78,0);
+HelpPage.Tag(g,"● 紅 3",172,180,Theme.Red);
+HelpPage.Tag(g,"獲勝",112,48,Theme.Good);
+}))];});
+case Func.Decode:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="情報在自己面前時";$o1.Effect="先猜顏色，再看這份情報的內容。";$o1.Notes=["猜中可以公開這張情報並抽 1 張牌；不公開就不能抽。","混色牌猜中其中一種顏色就算中。","看完之後還是可以不收。"];$o1.Title="不確定該不該收的密電";$o1.Shots=[new HelpPage_Shot("一張密電傳到你面前，你使用破譯，猜紅色。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(44),62,82,0);
+HelpPage.Put(g,up(Func.Decode,CardColor.Blue,Trans.Cipher,44),118,82,6);
+HelpPage.Tag(g,"猜紅色",112,52,Theme.Red);
+})),new HelpPage_Shot("你看到內容真的是紅色，可以公開它，並抽 1 張牌。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Red,Trans.Cipher,48),88,74,0);
+HelpPage.Tag(g,"猜中",112,44,Theme.Good);
+})),new HelpPage_Shot("知道內容後，再決定要不要收。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Red,Trans.Cipher,44),90,84,0);
+HelpPage.Tag(g,"接收",62,104,Theme.BrassDark);
+HelpPage.Tag(g,"不接收",166,104,Theme.PanelHi);
+}))];});
+case Func.Transfer:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="情報在自己面前時";$o1.Effect="把情報推給另一個人，他一定要收。";$o1.Notes=["對方不能再轉移出去。","自己被鎖定時不能用。"];$o1.Title="把危險推出去";$o1.Shots=[new HelpPage_Shot("你已經有 2 張黑色情報，又有一張不明的密電傳到你面前。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(44),90,82,0);
+HelpPage.Tag(g,"▲ 黑 2",172,180,Theme.Black);
+})),new HelpPage_Shot("你使用轉移，把情報推給電腦2。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Transfer,CardColor.Red,Trans.Direct,42),38,96,(-8));
+HelpPage.Put(g,CardArt.Back(40),92,82,0);
+HelpPage.Arrow(g,138,98,160,78,Theme.Brass);
+})),new HelpPage_Shot("電腦2 一定要收，也不能再轉移出去。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,CardArt.Back(40),122,92,0);
+HelpPage.Tag(g,"一定要收",176,6,Theme.Bad);
+}))];});
+case Func.Burn:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="可以出牌的任何時候";$o1.Effect="燒掉任何一個人面前的 1 張黑色情報。";$o1.Notes=["混色牌也算黑色，可以燒。","第 3 張黑色情報到手時馬上死亡，來不及燒，要提早用。"];$o1.Title="快要死掉時自救";$o1.Shots=[new HelpPage_Shot("你面前有 2 張黑色情報，再 1 張就死亡。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lure,CardColor.Black,Trans.Cipher,40),66,82,(-4));
+HelpPage.Put(g,up(Func.Gamble,CardColor.Black,Trans.Direct,40),116,82,4);
+HelpPage.Tag(g,"▲ 黑 2",172,180,Theme.Black);
+})),new HelpPage_Shot("趁第 3 張還沒到手，先對自己使用燒毀。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Burn,CardColor.Black,Trans.Direct,52),86,68,0);
+HelpPage.Tag(g,"▲ 黑 2",172,180,Theme.Black);
+})),new HelpPage_Shot("燒掉其中 1 張，只剩 1 張。也可以用來救隊友。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Lure,CardColor.Black,Trans.Cipher,40),66,82,(-4));
+HelpPage.Put(g,up(Func.Gamble,CardColor.Black,Trans.Direct,40),116,82,4);
+HelpPage.Cross(g,136,112,18);
+HelpPage.Tag(g,"▲ 黑 1",172,180,Theme.Black);
+}))];});
+default:
+return $init(new HelpPage_Info(),$o1=>{$o1.When="只能當情報傳出";$o1.Effect="收下的人依身份決定能不能抽 1 張牌。";$o1.Notes=["紅色：軍情局、打醬油的可以抽。","藍色：潛伏戰線、打醬油的可以抽。","黑色：潛伏戰線、軍情局可以抽。","別人不能回應這個抽牌效果。"];$o1.Title="用來打聽身份";$o1.Shots=[new HelpPage_Shot("你傳出紅色的公開文件，電腦2 收下。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Doc,CardColor.Red,Trans.Text,46),70,76,(-4));
+HelpPage.Arrow(g,122,98,156,74,Theme.Brass);
+})),new HelpPage_Shot("紅色是軍情局、打醬油的才能抽牌，他抽了 1 張。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Put(g,up(Func.Doc,CardColor.Red,Trans.Text,42),62,76,0);
+HelpPage.Put(g,CardArt.Back(38),128,82,6);
+HelpPage.Tag(g,"抽 1 張",180,6,Theme.Good);
+})),new HelpPage_Shot("所以你知道，電腦2 不是潛伏戰線。",((g)=>{
+HelpPage.Table(g);
+HelpPage.Tag(g,"不是潛伏戰線",112,104,Theme.BrassDark);
+}))];});
+}
+}
+ constructor(close,first=0,card=0){super();this.Width=1440;
+this.Height=860;
+this.Background=Theme.Felt;
+this.tab=first;
+this.now=card;
+let t=Theme.Text("遊戲說明",46,Theme.Paper,true);
+t.FontFamily=Theme.Kai;
+Theme.At(t,40,24,this);
+Theme.At(Theme.Button("關閉",close,null,18,120,44),1280,28,this);
+Theme.At(this.tabs,256,28,this);
+Theme.At(this.body,40,100,this);
+this.Fill();}
+}
+$lazy(HelpPage,{
+ Tabs:()=>["回合流程","傳遞方式","勝利與死亡","功能卡","結算順序","身份與角色","模式與設定","常見問題"],
+ Groups:()=>["自己的出牌階段","情報傳遞途中","情報在自己面前時","隨時或回應時","只能當情報"],
+ Order:()=>[[Func.Lock,Func.Probe,Func.Chaos,Func.Gamble,Func.Weigh,Func.Reinforce],[Func.Lure,Func.Intercept,Func.Swap],[Func.Decode,Func.Transfer],[Func.Burn,Func.Expose],[Func.Doc]],
+ You:()=>new Point(112,186),
+ Left:()=>new Point(42,62),
+ Right:()=>new Point(182,62),
+ Mid:()=>new Point(112,104)});
+class HelpPage_Info{
+ When=null;
+ Effect=null;
+ Notes=null;
+ Title=null;
+ Shots=null;
+}
+class HelpPage_Shot{
+ Text=null;
+ Draw=null;
+ constructor(text,draw){this.Text=text;
+this.Draw=draw;}
 }
 class Session{
  static room=null;
@@ -7940,7 +8534,13 @@ box.Children.Add(MenuPage.Gap(Theme.Button("建立線上房間",(()=>this.Host(f
 box.Children.Add(MenuPage.Gap(MenuPage.Row("房號",this.ip),26));
 
 box.Children.Add(MenuPage.Gap(Theme.Button("加入房間",$m(this,"Join"),Theme.PanelHi,24,520,62),14));
-box.Children.Add(MenuPage.Gap(Theme.Button("角色圖鑑",(()=>App.Win.Show(new CodexPage((()=>App.Win.Show(new MenuPage(null)))))),Theme.BrassDark,22,520,52),14));
+let books=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
+let menu=(()=>App.Win.Show(new MenuPage(null)));
+box.Children.Add(MenuPage.Gap(books,14));
+let help=Theme.Button("遊戲說明",(()=>App.Win.Show(new HelpPage(menu))),Theme.BrassDark,22,253,52);
+help.Margin=new Thickness(0,0,14,0);
+books.Children.Add(help);
+books.Children.Add(Theme.Button("角色圖鑑",(()=>App.Win.Show(new CodexPage(menu))),Theme.BrassDark,22,253,52));
 this.status.Text=(message??"");
 this.status.Height=52;
 box.Children.Add(MenuPage.Gap(this.status,12));
@@ -8513,7 +9113,7 @@ class BrokenCard_Piece{
  Edge=[];
 }
 
-Object.assign($types,{AiBrain,Card,Names,Deck,Emotes,GameOverException,PlayerState,Engine,Engine_Item,Engine_Transit,GameVersion,ProbeRecord,GameEvent,Option,Ask,Answer,SeatView,TransitView,StackView,PlayerView,LobbySeat,Msg,Wire,LocalLink,RemoteLink,RoleInfo,Roles,Variant,Room,Room_Seat,Room_In,Room_Stopped,Room_Reply,Anim,Anim_T,App,MainWindow,CardArt,CodexPage,GamePage,GamePage_Sprite,UiExt,Session,MenuPage,LobbyPage,Settings,Stats,Stats_Record1,Theme,GamePage_BrokenCard,BrokenCard_Piece});
+Object.assign($types,{AiBrain,Card,Names,Deck,Emotes,GameOverException,PlayerState,Engine,Engine_Item,Engine_Transit,GameVersion,ProbeRecord,GameEvent,Option,Ask,Answer,SeatView,TransitView,StackView,PlayerView,LobbySeat,Msg,Wire,LocalLink,RemoteLink,RoleInfo,Roles,Variant,Room,Room_Seat,Room_In,Room_Stopped,Room_Reply,Anim,Anim_T,App,MainWindow,CardArt,CodexPage,GamePage,GamePage_Sprite,UiExt,HelpPage,HelpPage_Info,HelpPage_Shot,Session,MenuPage,LobbyPage,Settings,Stats,Stats_Record1,Theme,GamePage_BrokenCard,BrokenCard_Piece});
 // ---------- 網頁版專用的調整 ----------
 Wire.ToLine = m => JSON.stringify(m, (k, v) => k === 'Seen' ? undefined : v);      // Seen 只有房主端知道，不傳給玩家
 Wire.FromLine = s => $hydrate(Msg, JSON.parse(s));
