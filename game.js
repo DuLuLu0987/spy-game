@@ -1,6 +1,6 @@
-// 諜戰情報 網頁版 v2.9
+// 諜戰情報 網頁版 v3.1
 (()=>{'use strict';
-const IMAGES=new Set(["情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n"},ASSETV={"Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"088e31","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
+const IMAGES=new Set(["情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","特效_冰裂1.webp","特效_冰裂2.webp","特效_冰裂3.webp","特效_冰霜1.webp","特效_冰霜2.webp","特效_冰霜3.webp","特效_冰霜4.webp","特效_冰霜5.webp","特效_冰霜6.webp","特效_冰面.webp","特效_刀光.webp","特效_布料.webp","特效_彈孔1.webp","特效_彈孔2.webp","特效_彈孔3.webp","特效_煙.webp","特效_玻璃片1.webp","特效_玻璃片2.webp","特效_玻璃片3.webp","特效_玻璃片4.webp","特效_玻璃片5.webp","特效_玻璃片6.webp","特效_磚牆.webp","特效_軟木板.webp","特效_鏡圈冷.webp","特效_鏡圈金.webp","特效_鐵拳.webp","特效_震裂.webp","特效_鱗甲.webp","特效_黃雀現身.webp","特效_黃雀眼神.webp","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","特效_加密","特效_吊燈","特效_噴霧","特效_對焦","特效_心跳","特效_心跳重","特效_披風","特效_拍桌","特效_撕裂","特效_散牌","特效_時鐘","特效_殺意","特效_水滴","特效_煙霧","特效_窺視","特效_結霜","特效_縫線","特效_腳步","特效_落子","特效_蓄力","特效_金屬","特效_鎖鏡","特效_鐵拳","特效_鐵拳重","特效_點燃","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n"},ASSETV={"Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/特效_冰裂1.webp":"51ff8c","Images/特效_冰裂2.webp":"fa3919","Images/特效_冰裂3.webp":"545361","Images/特效_冰霜1.webp":"2ed279","Images/特效_冰霜2.webp":"5bbfd8","Images/特效_冰霜3.webp":"2e3f42","Images/特效_冰霜4.webp":"55c129","Images/特效_冰霜5.webp":"656ee4","Images/特效_冰霜6.webp":"eb4f42","Images/特效_冰面.webp":"164e81","Images/特效_刀光.webp":"6c1bd9","Images/特效_布料.webp":"015644","Images/特效_彈孔1.webp":"686f33","Images/特效_彈孔2.webp":"c0f71e","Images/特效_彈孔3.webp":"7f6f44","Images/特效_煙.webp":"c3a85a","Images/特效_玻璃片1.webp":"9ff9bf","Images/特效_玻璃片2.webp":"40d4b2","Images/特效_玻璃片3.webp":"8a6ac4","Images/特效_玻璃片4.webp":"2929b5","Images/特效_玻璃片5.webp":"1896e8","Images/特效_玻璃片6.webp":"f5dd6c","Images/特效_磚牆.webp":"f81da7","Images/特效_軟木板.webp":"0780f2","Images/特效_鏡圈冷.webp":"c8458b","Images/特效_鏡圈金.webp":"cfe599","Images/特效_鐵拳.webp":"315090","Images/特效_震裂.webp":"11a55e","Images/特效_鱗甲.webp":"7263fa","Images/特效_黃雀現身.webp":"f19eb0","Images/特效_黃雀眼神.webp":"45be72","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"088e31","Sounds/特效_加密.mp3":"aff5b9","Sounds/特效_吊燈.mp3":"702aa1","Sounds/特效_噴霧.mp3":"29128d","Sounds/特效_對焦.mp3":"26fcc9","Sounds/特效_心跳.mp3":"d93140","Sounds/特效_心跳重.mp3":"a106a7","Sounds/特效_披風.mp3":"6ebb6e","Sounds/特效_拍桌.mp3":"e37c4e","Sounds/特效_撕裂.mp3":"d92947","Sounds/特效_散牌.mp3":"bda837","Sounds/特效_時鐘.mp3":"36a197","Sounds/特效_殺意.mp3":"1e1c8d","Sounds/特效_水滴.mp3":"c20b03","Sounds/特效_煙霧.mp3":"37c700","Sounds/特效_窺視.mp3":"502eb5","Sounds/特效_結霜.mp3":"4a7367","Sounds/特效_縫線.mp3":"66fd62","Sounds/特效_腳步.mp3":"468ff6","Sounds/特效_落子.mp3":"bf8a09","Sounds/特效_蓄力.mp3":"a9e791","Sounds/特效_金屬.mp3":"d2c291","Sounds/特效_鎖鏡.mp3":"36e046","Sounds/特效_鐵拳.mp3":"177210","Sounds/特效_鐵拳重.mp3":"776bcd","Sounds/特效_點燃.mp3":"17a60e","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
 const $it = x => x instanceof Map ? Array.from(x, ([Key, Value]) => ({ Key, Value })) : x;
 const $arrOf = x => x instanceof Map ? $it(x) : Array.isArray(x) ? x : Array.from(x);
@@ -32,6 +32,7 @@ const $C = {
 const $cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const $L = {
     All: (s, f) => $arrOf(s).every(x => f(x)), Any: (s, f) => $arrOf(s).some(x => f(x)), AsEnumerable: s => $arrOf(s),
+    Min: (s, f = x => x) => $arrOf(s).reduce((t, x) => Math.min(t, f(x)), Infinity),
     Average: (s, f) => { const a = $arrOf(s); return a.reduce((t, x) => t + f(x), 0) / a.length; },
     Concat: (a, b) => [...$it(a), ...$it(b)], Contains: (s, x) => $arrOf(s).includes(x),
     Count: (s, f) => f ? $arrOf(s).reduce((n, x) => n + (f(x) ? 1 : 0), 0) : $arrOf(s).length,
@@ -47,7 +48,7 @@ const $L = {
     Range: (a, n) => Array.from({ length: n }, (_, i) => a + i), Reverse: s => [...$it(s)].reverse(),
     Select: (s, f) => Array.from($arrOf(s), (x, i) => f(x, i)), SelectMany: (s, f) => $arrOf(s).flatMap((x, i) => [...$it(f(x, i))]),
     Skip: (s, n) => $arrOf(s).slice(n), Sum: (s, f) => $arrOf(s).reduce((t, x) => t + (f ? f(x) : x), 0), Take: (s, n) => $arrOf(s).slice(0, Math.max(0, n)),
-    ToArray: s => [...$it(s)], ToList: s => [...$it(s)], Where: (s, f) => $arrOf(s).filter((x, i) => f(x, i))
+    Cast: s => [...$it(s)], ToArray: s => [...$it(s)], ToList: s => [...$it(s)], Where: (s, f) => $arrOf(s).filter((x, i) => f(x, i))
 };
 class DateTime { constructor(ms) { this.ms = ms; } static get Now() { return new DateTime(Date.now()); } static get UtcNow() { return new DateTime(Date.now()); } toString() { return new Date(this.ms).toLocaleString(); } }
 class TimeSpan { constructor(ms) { this.ms = ms; } get TotalSeconds() { return this.ms / 1000; } get TotalMilliseconds() { return this.ms; } static FromMilliseconds(ms) { return new TimeSpan(ms); } }
@@ -56,6 +57,7 @@ const $T = {
     DateTime, Int32: { TryParse(s, o) { const ok = /^\s*[+-]?\d+\s*$/.test(s ?? ''); o.v = ok ? parseInt(s, 10) : 0; return ok; } }, String: String,
     Round(x, d = 0) { const k = 10 ** d, y = x * k, f = Math.floor(y), r = y - f; return (r < 0.5 ? f : r > 0.5 ? f + 1 : f % 2 === 0 ? f : f + 1) / k; },
     Char_IsControl: c => c < ' ' || c >= '\x7f' && c <= '\x9f', Double_ToString: (x, f) => $fmt(x, f), Int32_ToString: x => String(x),
+    Double_Parse: s => parseFloat(s),
     Double_TryParse(s, a, b, o) { const ok = s != null && s.trim() !== '' && isFinite(s); o.v = ok ? Number(s) : 0; return ok; },
     Int32_TryParse(s, o) { return $T.Int32.TryParse(s, o); },
     Enum_ToObject: (t, i) => i, Enum_TryParse(s, o, E) { const ok = Object.prototype.hasOwnProperty.call(E, s); o.v = ok ? E[s] : 0; return ok; },
@@ -277,7 +279,7 @@ class ImageSource { Freeze() { } }
 class Uri { constructor(s) { this.s = s; } }
 class BitmapImage extends ImageSource { BeginInit() { } EndInit() { } get url() { return $asset(this.UriSource.s); } }
 class RenderTargetBitmap extends ImageSource { constructor(w, h, dx, dy) { super(); this.w = w / (dx / 96); this.h = h / (dy / 96); } Render(e) { this.node = e.el; } }
-class Image extends FrameworkElement { constructor() { super(); this.el.classList.add('im'); this._Stretch = 2; } $show() { const s = this._Source; if (!s || !this._Width) return; if (s instanceof BitmapImage) { this.el.style.background = `url("${s.url}") center/${this._Stretch === 3 ? 'cover' : '100% 100%'} no-repeat`; return; } if (isNaN(this._Height)) return; if (!this.n) { this.n = s.node.cloneNode(true); this.n.classList.add('bk'); this.el.replaceChildren(this.n); } this.n.style.transform = `scale(${this._Width / s.w},${this._Height / s.h})`; } }
+class Image extends FrameworkElement { constructor() { super(); this.el.classList.add('im'); this._Stretch = 2; } $show() { const s = this._Source; if (!s || !this._Width) return; if (s instanceof BitmapImage) { this.el.style.borderRadius = this._Stretch === 1 ? '0' : ''; this.el.style.background = `url("${s.url}") center/${this._Stretch === 3 ? 'cover' : '100% 100%'} no-repeat`; return; } if (isNaN(this._Height)) return; if (!this.n) { this.n = s.node.cloneNode(true); this.n.classList.add('bk'); this.el.replaceChildren(this.n); } this.n.style.transform = `scale(${this._Width / s.w},${this._Height / s.h})`; } }
 $ease(Image, 'Source', function () { this.n = null; this.$show(); }); $ease(Image, 'Stretch', function () { this.$show(); });
 for (const n of ['Width', 'Height']) { const d = Object.getOwnPropertyDescriptor(UIElement.prototype, n); Object.defineProperty(Image.prototype, n, { get: d.get, set(v) { d.set.call(this, v); this.$show(); } }); }
 // ---------- 圖形 ----------
@@ -1705,6 +1707,12 @@ return this.over;
  round=0;
  askId=0;
  stackId=0;
+ get TurnSeat(){
+return this.started&&!this.over?this.turn:(-1);
+}
+ get TurnNo(){
+return this.round;
+}
  sent=false;
  over=false;
  started=false;
@@ -3378,10 +3386,10 @@ class Engine_Transit{
  Known=new Set([]);
 }
 class GameVersion{
- static Number="2.9";
+ static Number="3.1";
  static Date="2027-01-01";
  static get Text(){
-return "v"+$s("2.9");
+return "v"+$s("3.1");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
@@ -3548,6 +3556,7 @@ class Msg{
  Supply=false;
  PickFaction=false;
  Time=0;
+ Reply=0;
  PickRole=false;
  WantFaction=0;
  WantRole=0;
@@ -3559,7 +3568,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="2.9";
+ static Version="3.1";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3618,7 +3627,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="2.9";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="3.1";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -3725,7 +3734,8 @@ $lazy(Variant,{
  All:()=>[Variant.V("4 人",1,1,2),Variant.V("4 人簡易",2,2,0),Variant.V("5 人",2,2,1),Variant.V("6 人",2,2,2),Variant.V("6 人簡易",3,3,0),Variant.V("7 人標準",3,3,1),Variant.V("7 人",2,2,3),Variant.V("8 人",3,3,2),Variant.V("9 人",3,3,3)]});
 class Room{
  static DefaultPort=47800;
- static ResponseSeconds=10;
+ static DefaultReply=2;
+ static WaitSeconds=20;
  static IdleSeconds=10;
  static SubstituteLevel=1;
  box=new BlockingCollection();
@@ -3741,6 +3751,7 @@ class Room{
  paused=false;
  variant=2;
  time=0;
+ reply=2;
  roles=false;
  mixed=false;
  supply=false;
@@ -3761,12 +3772,13 @@ this.Hook(a);
 this.Resize(Variant.All[this.variant].Players);
 return b;
 }
- Preset(v,useRoles,mix,sup,tm,pf,pr){
+ Preset(v,useRoles,mix,sup,tm,pf,pr,rp){
 if(v>=0&&v<Variant.All.length){this.variant=v;}
 this.roles=useRoles;
 this.mixed=mix&&this.LoadMixed!=null;
 this.supply=sup;
-this.time=Math.max(0,Math.min(Room.Times.length-1,tm));
+this.time=Math.max(0,Math.min(Room.Turns.length-1,tm));
+this.reply=Math.max(0,Math.min(Room.Replies.length-1,rp));
 this.pickFaction=pf;
 this.pickRole=pr;
 }
@@ -3837,7 +3849,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="2.9"){
+if(x.M.Version!=="3.1"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -3886,7 +3898,11 @@ this.supply=x.M.Value===1;
 this.SendLobby(null);
 }
 else {if(x.M.Kind==="time"){
-this.time=Math.max(0,Math.min(Room.Times.length-1,x.M.Value));
+this.time=Math.max(0,Math.min(Room.Turns.length-1,x.M.Value));
+this.SendLobby(null);
+}
+else {if(x.M.Kind==="reply"){
+this.reply=Math.max(0,Math.min(Room.Replies.length-1,x.M.Value));
 this.SendLobby(null);
 }
 else {if(x.M.Kind==="pickrole"){
@@ -3914,7 +3930,7 @@ this.SendLobby("還有空位，請等待玩家加入，或改由電腦補位");
 continue;
 }
 return;
-}}}}}}}}}
+}}}}}}}}}}
 }
 }
  Resize(n){
@@ -3945,7 +3961,7 @@ t.Name="電腦"+n++;
  SendLobby(text,only=null){
 this.NameAis();
 let l=$L.ToList($L.Select(this.seats,((q)=>$init(new LobbySeat(),$o1=>{$o1.Kind=q.Kind;$o1.Name=q.Name;$o1.Level=q.Level;$o1.Host=q.Host;}))));
-for(let i=0;i<this.seats.length;i++){if(only==null||this.seats[i]===only){this.Send(this.seats[i],$init(new Msg(),$o1=>{$o1.Kind="lobby";$o1.Seat=i;$o1.Lobby=l;$o1.Text=text;$o1.Value=this.variant;$o1.Value2=this.roles?1:0;$o1.Mixed=this.mixed;$o1.Supply=this.supply;$o1.Time=this.time;$o1.PickFaction=this.pickFaction;$o1.PickRole=this.pickRole;$o1.WantFaction=this.seats[i].WantFaction;$o1.WantRole=this.seats[i].WantRole;}));}}
+for(let i=0;i<this.seats.length;i++){if(only==null||this.seats[i]===only){this.Send(this.seats[i],$init(new Msg(),$o1=>{$o1.Kind="lobby";$o1.Seat=i;$o1.Lobby=l;$o1.Text=text;$o1.Value=this.variant;$o1.Value2=this.roles?1:0;$o1.Mixed=this.mixed;$o1.Supply=this.supply;$o1.Time=this.time;$o1.Reply=this.reply;$o1.PickFaction=this.pickFaction;$o1.PickRole=this.pickRole;$o1.WantFaction=this.seats[i].WantFaction;$o1.WantRole=this.seats[i].WantRole;}));}}
 }
  static Clean(s){
 s=$T.String_Trim($T.newString($L.ToArray($L.Where(((s??"")),((c)=>!$T.Char_IsControl(c))))));
@@ -3995,10 +4011,12 @@ if(!this.single&&this.seats[i].Kind===SeatKind.Human){
 if(this.pickFaction&&(this.seats[i].WantFaction!==Faction.Bystander||Variant.All[this.variant].Bystander>0)){ps[i].WantFaction=this.seats[i].WantFaction;}
 if(this.pickRole){ps[i].WantRole=this.seats[i].WantRole;}
 }
-this.seats[i].Sub=this.seats[i].Idle=false;
+this.seats[i].Sub=false;
+this.seats[i].Late=0;
 this.seats[i].Brain=new AiBrain(i,this.seats[i].Kind===SeatKind.Ai?this.seats[i].Level:Room.SubstituteLevel,new Random(this.rng.Next()));
 }
 this.paused=false;
+this.bankTurn=(-1);
 this.engine=$init(new Engine(ps,deck,this,this.rng,Variant.All[this.variant],this.roles),$o1=>{$o1.Supply=this.supply;});
 (await this.engine.Run());
 }
@@ -4061,13 +4079,19 @@ for(let q of $it(asks)){
 let s=this.seats[q.Seat];
 q.Auto=false;
 if(this.single){q.Timeout=0;}
-else {if(q.Timeout>0){q.Timeout=10;}
-else {
-q.Timeout=Room.Times[this.time][q.Kind===AskKind.Main?0:q.Kind===AskKind.Role||q.Kind===AskKind.Mulligan?2:1];
-q.Auto=q.Timeout>0;
-if(q.Auto&&s.Idle){q.Timeout=Math.min(q.Timeout,10);}
-}}
-if(s.Auto){
+else {if(q.Timeout>0){q.Timeout=Room.Replies[this.reply];}
+else {if(this.time>0){
+let mine=this.Banked(q);
+if(mine&&this.bankTurn!==this.engine.TurnNo){
+this.bankTurn=this.engine.TurnNo;
+this.bank=Room.Turns[this.time];
+if(s.Late>=2){this.bank=Math.min(this.bank,10);}
+}
+q.Timeout=mine?Math.trunc(Math.ceil(Math.max(0,this.bank))):q.Kind===AskKind.Role||q.Kind===AskKind.Mulligan?Room.Starts[this.time]:Room.Others[this.time];
+q.Auto=true;
+if(!mine&&s.Late>=2){q.Timeout=Math.min(q.Timeout,10);}
+}}}
+if(s.Auto||q.Auto&&q.Timeout<=0){
 let a=s.Brain.Decide(q,this.engine.ViewFor(q.Seat));
 a.AskId=q.Id;
 if(!Engine.Valid(q,a)){a=AiBrain.Fallback(q);}
@@ -4083,9 +4107,11 @@ s.Unshown=0;
 this.Send(s,$init(new Msg(),$o1=>{$o1.Kind="ask";$o1.Ask=q;}));
 }
 }
-let clock=0;
+let clock=0,held=0;
+let told=(-1);
 let w=Stopwatch.StartNew();
 let lastT=0;
+this.nudged=false;
 while(true){
 for(let d of $it(due)){if(d.Value<=clock&&!this.answers.has(d.Key)){$ds(this.answers,d.Key,$dg(thought,d.Key));}}
 if(this.answers.size>=asks.length){break;}
@@ -4101,26 +4127,58 @@ $ds(this.answers,q.Seat,AiBrain.Fallback(q));
 }
 }
 clock+=dt;
+let open=$L.ToList($L.Where(asks,((q)=>q.Timeout===0&&this.seats[q.Seat].Pending===q)));
+if(!this.single&&open.length>0){
+held+=dt;
+let sec=Math.trunc(held);
+if(sec>=20&&sec!==told){
+told=sec;
+this.Broadcast($init(new Msg(),$o1=>{$o1.Kind="waiting";$o1.Value=sec;$o1.Value2=$L.Any(open,((q)=>!this.seats[q.Seat].Host))?1:0;$o1.Text=open[0].Kind===AskKind.Respond?open.length+" 位玩家回應":$T.String_Join("、",$L.Select(open,((q)=>this.seats[q.Seat].Name)));}));
+}
+if(this.nudged){
+this.nudged=false;
+for(let q of $it($L.Where(open,((k)=>!this.seats[k.Seat].Host)))){this.Overdue(q,q.Kind!==AskKind.Respond);}
+held=0;
+told=(-1);
+}
+}
 for(let q of $it(asks)){
 let s=this.seats[q.Seat];
 if(q.Timeout===0||s.Pending!==q){continue;}
-if(s.Shown){s.Elapsed+=dt;}
+if(s.Shown){
+s.Elapsed+=dt;
+if(q.Auto&&this.Banked(q)){this.bank-=dt;}
+}
 else {s.Unshown+=dt;}
 if(s.Elapsed>q.Timeout+1.5||s.Unshown>30){
+if(q.Auto){
+s.Late++;
+if(this.Banked(q)){this.bank=0;}
+}
+this.Overdue(q,q.Auto);
+}
+}
+}
+if(told>=0){this.Broadcast($init(new Msg(),$o1=>{$o1.Kind="waiting";$o1.Value=0;}));}
+return this.answers;
+}
+ bank=0;
+ bankTurn=(-1);
+ nudged=false;
+ Banked(q){
+return q.Kind!==AskKind.Role&&q.Kind!==AskKind.Mulligan&&this.engine.TurnSeat===q.Seat;
+}
+ Overdue(q,ai){
+let s=this.seats[q.Seat];
 s.Pending=null;
 let late=$init(new Answer(),$o1=>{$o1.AskId=q.Id;$o1.OptionId=(-1);});
-if(q.Auto){
-s.Idle=true;
+if(ai){
 late=s.Brain.Decide(q,this.engine.ViewFor(q.Seat));
 late.AskId=q.Id;
 if(!Engine.Valid(q,late)){late=AiBrain.Fallback(q);}
 }
 $ds(this.answers,q.Seat,late);
 this.Send(s,$init(new Msg(),$o1=>{$o1.Kind="askdone";$o1.Value=q.Id;}));
-}
-}
-}
-return this.answers;
 }
  replies=[];
  life=Stopwatch.StartNew();
@@ -4216,12 +4274,15 @@ if(s.Pending!=null&&s.Pending.Id===x.M.Value){s.Shown=true;}
 break;
 case "answer":
 if(s.Pending==null||x.M.Answer==null||x.M.Answer.AskId!==s.Pending.Id||!Engine.Valid(s.Pending,x.M.Answer)){break;}
-if(s.Pending.Auto||x.M.Answer.OptionId>=0){s.Idle=false;}
+if(s.Pending.Auto||x.M.Answer.OptionId>=0){s.Late=0;}
 s.Pending=null;
 $ds(this.answers,i,x.M.Answer);
 break;
 case "takeover":
 if(s.Host){this.TakeOver();}
+break;
+case "nudge":
+if(s.Host){this.nudged=true;}
 break;
 case "emote":
 this.Say(i,x.M.Value);
@@ -4234,7 +4295,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="2.9"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="3.1"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -4247,7 +4308,7 @@ s.Link=null;
 old.Close();
 }
 s.Link=x.Link;
-s.Idle=false;
+s.Late=0;
 s.Ack=this.seq;
 let i=this.seats.indexOf(s);
 this.engine.P[i].Connected=true;
@@ -4292,7 +4353,10 @@ this.pace=pace;
 this.rng=(seed!=null)?new Random(seed):new Random();}
 }
 $lazy(Room,{
- Times:()=>[[0,0,0],[60,20,30],[30,10,15]]});
+ Turns:()=>[0,45,90,180],
+ Others:()=>[0,15,20,30],
+ Starts:()=>[0,20,30,60],
+ Replies:()=>[0,5,10,20]});
 class Room_Seat{
  Kind=0;
  Name=null;
@@ -4309,7 +4373,7 @@ class Room_Seat{
  WantRole=Role.None;
  WantFaction=Faction.None;
  Said=[];
- Idle=false;
+ Late=0;
  Sub=false;
  get Auto(){
 return this.Kind===SeatKind.Ai||this.Sub;
@@ -4445,8 +4509,17 @@ let i=$init(new Image(),$o1=>{$o1.Source=s;$o1.Width=width;$o1.Height=width*300/
 RenderOptions.SetBitmapScalingMode(i,BitmapScalingMode.HighQuality);
 return i;
 }
+ static Art(name,w,h){
+let i=CardArt.Picture(name);
+if(i!=null){
+i.Width=w;
+i.Height=h;
+i.Stretch=Stretch.Fill;
+}
+return i;
+}
  static Picture(name){
-for(let ext of $it([".png",".jpg"])){try{
+for(let ext of $it([".png",".jpg",".webp"])){try{
 let p=IOPath.Combine(AppDomain.CurrentDomain.BaseDirectory,"Images",$s(name)+$s(ext));
 if(!File.Exists(p)){continue;}
 let b=new BitmapImage();
@@ -4927,6 +5000,10 @@ Sound.Play("破譯");
 break;
 case Ev.Burned:
 this.Log($s(who)+"燒毀了"+$s((e.Seat===e.Target?"自己":tgt))+"面前的 1 張"+$s((e.Card!=null?Names.Intel$1(e.Card):"情報")),Theme.Paper);
+if(e.Skill===Skill.DianShe){
+(await this.FxSnipe(e));
+break;
+}
 Sound.Play("燒毀");
 (await this.FxBurn(e));
 break;
@@ -5330,6 +5407,11 @@ a.S.At(new Point(p.X+a.X+Math.sin(k*6)*12,y-30-110*k));
 }),false));
 }
  async FxSkill(e,who){
+let own=Roles.IsLimit(e.Skill)?this.LimitFx(e,who,""):null;
+if(own!=null){
+(await own);
+return;
+}
 let limit=Roles.IsLimit(e.Skill);
 Sound.Play(limit?"技能_限定":"技能_"+$s(Names.Of$5(e.Skill)));
 let role=e.Role!==Role.None?e.Role:this.v.Seats[e.Seat].Role;
@@ -5687,7 +5769,7 @@ return Theme.B(GamePage.Tints[i%GamePage.Tints.length]);
  midLayer=new Canvas();
  handLayer=new Canvas();
  uiLayer=new Canvas();
- fx=$init(new Canvas(),$o1=>{$o1.IsHitTestVisible=false;});
+ fx=$init(new Canvas(),$o1=>{$o1.Width=1140;$o1.Height=860;$o1.HorizontalAlignment=HorizontalAlignment.Left;$o1.VerticalAlignment=VerticalAlignment.Top;$o1.IsHitTestVisible=false;});
  top=new Canvas();
  talk=$init(new Canvas(),$o1=>{$o1.IsHitTestVisible=false;});
  buttons=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
@@ -6030,6 +6112,10 @@ return;
 case "info":
 this.Log(m.Text,Theme.Brass,true);
 return;
+case "waiting":
+this.held=m.Value>0?m:null;
+if(this.ask==null&&!this.pumping){this.RefreshAsk();}
+return;
 case "offline":
 this.SetPause(true,"與主機的連線中斷\n正在自動重新連線…");
 return;
@@ -6047,6 +6133,7 @@ try{
 while(this.queue.length>0&&!this.closed){
 let m=this.queue.shift();
 if(m.Kind==="event"){
+this.held=null;
 this.CloseAsk();
 if(m.Event.Type===Ev.GameOver){
 this.CloseCodex();
@@ -6118,6 +6205,7 @@ this.lastBeep=99;
 Sound.Play(q.Kind===AskKind.Main?"輪到你":"需要回應");
 this.RefreshAsk();
 }
+ held=null;
  CloseAsk(){
 if(this.ask==null){return;}
 this.ask=null;
@@ -6151,6 +6239,10 @@ if(this.ask==null||this.ask.Timeout<=0||this.paused){return;}
 this.remain-=dt;
 let s=Math.max(0,Math.trunc(Math.ceil(this.remain)));
 this.clock.Text=$T.Int32_ToString(s);
+if(this.turnClock!=null&&this.ask.Auto&&this.v!=null&&this.v.Turn===this.v.Me){
+this.turnClock.Text="剩下 "+s+" 秒";
+this.turnClock.Foreground=s<=10?Theme.Bad:Theme.Dim;
+}
 this.clock.Foreground=s<=3?Theme.Bad:Theme.Brass;
 if(s<=3&&s>0&&s<this.lastBeep){
 this.lastBeep=s;
@@ -6158,7 +6250,7 @@ Sound.Play("倒數");
 }
 if(this.remain>0){return;}
 if(this.ask.Auto){
-this.Log("時間到，由電腦代為決定",Theme.Brass);
+this.Log(this.v!=null&&this.v.Turn===this.v.Me&&this.v.Started?"時間到，這回合剩下的動作由電腦完成":"時間到，由電腦代為決定",Theme.Brass);
 this.CloseAsk();
 }
 else {this.Reply(null,(-1));}
@@ -6196,7 +6288,17 @@ this.prompt.Foreground=this.ask!=null?Theme.Paper:Theme.Dim;
 this.HidePreview();
 this.RenderHand();
 this.MarkTargets();
-if(this.ask==null){this.prompt.Text=this.Waiting();}
+if(this.ask==null){
+this.prompt.Text=this.Waiting();
+if(this.held!=null){
+this.prompt.Text="正在等"+$s(this.held.Text)+"（"+this.held.Value+" 秒）";
+if(Session.IsHost&&this.held.Value2===1){this.AddButton("請電腦代為決定",(()=>{
+this.held=null;
+Session.Send($init(new Msg(),$o1=>{$o1.Kind="nudge";}));
+this.RefreshAsk();
+}),Theme.BrassDark);}
+}
+}
 else {this.FillAsk();}
 this.buttons.LayoutTransform=Transform.Identity;
 this.buttons.Measure(new Size(2000,100));
@@ -6607,6 +6709,7 @@ if(this.v.Started&&!this.v.Over){this.RenderPhase();}
 this.turnText.Text=!this.v.Started?"準備開始":this.v.Over?"遊戲結束":this.v.Turn===this.v.Me?"你的回合":$s(this.v.Seats[this.v.Turn].Name)+"的回合";
 this.RefreshAsk();
 }
+ turnClock=null;
  RenderPhase(){
 let now=this.v.Transit!=null?1:this.v.Sent?2:0;
 let big=this.v.Stack.length===0&&this.v.Transit==null;
@@ -6631,6 +6734,13 @@ t.Margin=new Thickness(0,0,0,10);
 box.Children.Add(t);
 }
 box.Children.Add(sp);
+this.turnClock=null;
+if(big&&this.v.Turn===this.v.Me){
+this.turnClock=Theme.Text(" ",18,Theme.Dim,true);
+this.turnClock.HorizontalAlignment=HorizontalAlignment.Center;
+this.turnClock.Margin=new Thickness(0,8,0,0);
+box.Children.Add(this.turnClock);
+}
 box.Measure(new Size(600,200));
 Theme.At(box,565-box.DesiredSize.Width/2,big?255:565,this.midLayer);
 }
@@ -7055,6 +7165,1636 @@ t.Margin=new Thickness(0,head?10:2,0,1);
 this.log.Children.Add(t);
 if(this.log.Children.Count>300){this.log.Children.RemoveAt(0);}
 this.logView.ScrollToEnd();
+}
+ static Ease(x){
+x=Math.max(0,Math.min(1,x));
+return x*x*(3-2*x);
+}
+ static Part(x,a,b){
+return Math.max(0,Math.min(1,(x-a)/(b-a)));
+}
+ Cover(b){
+let r=$init(new Rectangle(),$o1=>{$o1.Width=1140;$o1.Height=860;$o1.Fill=b;$o1.Opacity=0;});
+this.fx.Children.Add(r);
+return r;
+}
+ Card3(role,s,who,w,size){
+let g=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
+g.Children.Add(CardArt.RoleCard(role,w));
+let sp=$init(new StackPanel(),$o1=>{$o1.Margin=new Thickness(26,0,0,0);$o1.VerticalAlignment=VerticalAlignment.Center;});
+g.Children.Add(sp);
+let a=Theme.Text($s(who)+"・"+$s(Names.Of$6(role))+"・限定技能",size*0.34,GamePage.LimitText,true);
+a.TextWrapping=TextWrapping.NoWrap;
+sp.Children.Add(a);
+let b=Theme.Text(Names.Of$5(s),size,Theme.Paper,true);
+b.TextWrapping=TextWrapping.NoWrap;
+sp.Children.Add(b);
+return g;
+}
+ async FxAim(e,who,tgt){
+let D=250;
+Sound.Play("技能_限定");
+let a=new Point(565,325),b=this.SeatPos(e.Target);
+let side=b.X<565?1:(-1);
+let mid=new Point(565+side*260,190);
+let hole=this.Put($init(new Ellipse(),$o1=>{$o1.Width=3450;$o1.Height=3450;$o1.Stroke=Theme.B("#F2030608");$o1.StrokeThickness=1600;}),a);
+let glass=this.Put($init(new Ellipse(),$o1=>{$o1.Width=250;$o1.Height=250;$o1.Fill=new RadialGradientBrush(Color.FromArgb(0,120,200,170),Color.FromArgb(90,10,40,34));}),a);
+let calm=this.Put(GamePage.Reticle(Theme.B("#C8E8DC"),250),a);
+let hot=this.Put(GamePage.Reticle(Theme.B("#FF4A4A"),250),a);
+hot.Fade(0);
+let name=this.Put(this.Card3(Role.ShanLing,e.Skill,who,130,62),new Point(565,b.Y>430?190:690));
+let all=[hole,glass,calm,hot];
+let at=((x)=>{
+let p=x<0.45?GamePage.Lerp(a,mid,GamePage.Ease(x/0.45)):GamePage.Lerp(mid,b,GamePage.Ease((x-0.45)/0.55));
+return new Point(p.X+Math.sin(x*17)*7,p.Y+Math.cos(x*13)*9);
+});
+(await Anim.Run(1250,((x)=>{
+let p=at(x);
+let o=Math.min(1,x*7);
+for(let q of $it(all)){q.At(p);}
+hole.Fade(o);
+glass.Fade(o);
+calm.Fade(o);
+name.Fade(Math.min(1,x*5));
+}),false));
+Sound.Play("鎖定");
+let z=at(1);
+(await Anim.Run(520,((x)=>{
+let k=1-0.16*GamePage.Ease(x*2);
+let p=GamePage.Lerp(z,b,GamePage.Ease(x*2));
+for(let q of $it(all)){q.At(p);}
+glass.Scale(k);
+calm.Scale(k);
+hot.Scale(k);
+hole.Scale(k);
+hot.Fade(x<0.5?(Math.sin(x*50)>0?1:0.25):1);
+calm.Fade(0);
+}),false));
+(await Anim.Run(260,((x)=>{
+for(let q of $it(all)){q.Fade(1-x);}
+name.Fade(1-x);
+})));
+for(let q of $it(all)){q.Kill();}
+name.Kill();
+}
+ async FxSnipe(e){
+let from=this.IntelPos(e.Target),c=new Point(565,310),gun=this.SeatPos(e.Seat);
+let rnd=new Random();
+let dark=this.Cover(Theme.B("#060A0D"));
+let hit=new Point(rnd.Next((-26),27),rnd.Next((-60),(-18)));
+let card=e.Card;
+let br=new GamePage_BrokenCard((()=>CardArt.Front(card,240)),[hit],rnd);
+br.Pose(0,(-1));
+let q=this.Put(br.Root,from,0.15);
+(await Anim.Run(330,((x)=>{
+q.At(GamePage.Lerp(from,c,x));
+q.Scale(0.15+0.75*x);
+dark.Opacity=0.72*x;
+})));
+let p=new Point(c.X+hit.X*0.9,c.Y+hit.Y*0.9);
+let dot=this.Put(this.Glow(Theme.B("#FF2A2A"),46),p);
+let core=this.Put($init(new Ellipse(),$o1=>{$o1.Width=8;$o1.Height=8;$o1.Fill=Theme.B("#FFD0D0");}),p);
+(await Anim.Run(560,((x)=>{
+let k=1-GamePage.Ease(x*1.15);
+let m=new Point(p.X+Math.sin(x*11)*70*k,p.Y+Math.cos(x*8)*90*k);
+dot.At(m);
+core.At(m);
+}),false));
+dot.Kill();
+core.Kill();
+Sound.Play("勝利_槍響");
+let dx=p.X-gun.X,dy=p.Y-gun.Y;
+let l1=$init(new Line(),$o1=>{$o1.X1=gun.X;$o1.Y1=gun.Y;$o1.X2=p.X;$o1.Y2=p.Y;$o1.Stroke=Theme.B("#66FFC766");$o1.StrokeThickness=12;});
+let l2=$init(new Line(),$o1=>{$o1.X1=gun.X;$o1.Y1=gun.Y;$o1.X2=p.X;$o1.Y2=p.Y;$o1.Stroke=Theme.B("#FFF6DC");$o1.StrokeThickness=3.5;});
+this.fx.Children.Add(l1);
+this.fx.Children.Add(l2);
+let hole=this.Put(GamePage.BulletHole(rnd),p,0.3);
+let flash=this.Put(this.Glow(Theme.B("#FFE2A0"),460),p);
+let muzzle=this.Put(this.Glow(Theme.B("#FFD27A"),220),gun);
+let white=this.Cover(Theme.B("#FFF8E8"));
+let sparks=$L.ToList($L.Select($L.Range(0,26),((k)=>({A:rnd.NextDouble()*3.1415926535897931*2,R:70+rnd.NextDouble()*210,S:this.Put($init(new Ellipse(),$o1=>{$o1.Width=4+k%3;$o1.Height=4+k%3;$o1.Fill=Theme.B(k%3===0?"#FFF3C4":"#FFB347");}),p)}))));
+(await Anim.Run(520,((x)=>{
+let y=1-(1-x)*(1-x),kick=Math.sin(x*46)*13*(1-x)*(1-x);
+br.Pose(x*520,(-1));
+q.At(new Point(c.X+kick,c.Y));
+hole.At(new Point(p.X+kick,p.Y));
+hole.Scale(0.3+0.6*Math.min(1,x*8));
+white.Opacity=0.5*Math.max(0,1-x*6);
+flash.Fade(Math.max(0,1-x*2));
+flash.Scale(0.6+x);
+muzzle.Fade(Math.max(0,1-x*4));
+l1.Opacity=Math.max(0,1-x*3.2);
+l2.Opacity=Math.max(0,1-x*5);
+for(let k of $it(sparks)){
+k.S.At(new Point(p.X+Math.cos(k.A)*k.R*y,p.Y+Math.sin(k.A)*k.R*y+90*x*x));
+k.S.Fade(1-x);
+}
+}),false));
+this.Smoke$1(p,rnd);
+this.fx.Children.Remove(l1);
+this.fx.Children.Remove(l2);
+this.fx.Children.Remove(white);
+flash.Kill();
+muzzle.Kill();
+for(let k of $it(sparks)){k.S.Kill();}
+(await Anim.Wait(160));
+Sound.Play("勝利_碎裂");
+(await Anim.Run(620,((x)=>{
+br.Pose(9999,x);
+hole.Fade(1-Math.min(1,x*5));
+dark.Opacity=0.72*(1-GamePage.Part(x,0.45,1));
+}),false));
+q.Kill();
+hole.Kill();
+this.fx.Children.Remove(dark);
+}
+ static Reticle(b,d){
+let g=$init(new Canvas(),$o1=>{$o1.Width=d;$o1.Height=d;});
+let m=d/2;
+let bar=((x,y,w,h)=>Theme.At($init(new Rectangle(),$o1=>{$o1.Width=w;$o1.Height=h;$o1.Fill=b;}),x,y,g));
+Theme.At($init(new Ellipse(),$o1=>{$o1.Width=d;$o1.Height=d;$o1.Stroke=b;$o1.StrokeThickness=4;}),0,0,g);
+Theme.At($init(new Ellipse(),$o1=>{$o1.Width=7;$o1.Height=7;$o1.Fill=b;}),m-3.5,m-3.5,g);
+bar(0,m-0.75,m-16,1.5);
+bar(m+16,m-0.75,m-16,1.5);
+bar(m-0.75,0,1.5,m-16);
+bar(m-0.75,m+16,1.5,m-16);
+bar(0,m-2.5,d*0.17,5);
+bar(d*0.83,m-2.5,d*0.17,5);
+bar(m-2.5,d*0.83,5,d*0.17);
+for(let i=1;i<=4;i++){
+let k=i*d*0.072,s=i%2===0?12:7;
+bar(m-k,m-s/2,1.5,s);
+bar(m+k,m-s/2,1.5,s);
+bar(m-s/2,m+k,s,1.5);
+}
+return g;
+}
+ IceShards(c,rnd){
+let l=[];
+let inv=CultureInfo.InvariantCulture;
+for(let d of $it(GamePage.iceCut)){
+let q=$L.ToList($L.Select($L.Select($T.String_Split($T.String_Substring(d,1,d.length-2),[" "]),((s)=>$T.String_Split(s,[","]))),((s)=>new Point($T.Double_Parse(s[0],inv),$T.Double_Parse(s[1],inv)))));
+let img=CardArt.Art("特效_冰面",1140,860);
+if(img==null){break;}
+let mid=new Point($L.Average(q,((k)=>k.X)),$L.Average(q,((k)=>k.Y)));
+let g=$init(new GamePage_Shard(),$o1=>{$o1.E=$init(new Canvas(),$o2=>{$o2.Width=1140;$o2.Height=860;$o2.Clip=Geometry.Parse(d);$o2.Opacity=0;});$o1.C=mid;$o1.Far=Math.sqrt((mid.X-c.X)*(mid.X-c.X)+(mid.Y-c.Y)*(mid.Y-c.Y));$o1.Seed=rnd.NextDouble();});
+g.E.Children.Add(img);
+g.E.RenderTransformOrigin=new Point(mid.X/1140,mid.Y/860);
+g.E.RenderTransform=$init(new TransformGroup(),$o1=>{{let $p2=$o1.Children;$p2.Add(g.Turn);$p2.Add(g.Move);}});
+this.fx.Children.Add(g.E);
+l.push(g);
+}
+return l;
+}
+ async FxCold(e,who){
+let c=new Point(570,360);
+let rnd=new Random();
+this.fx.ClipToBounds=true;
+Sound.Play("技能_限定");
+Sound.Play("特效_結霜");
+let tint=this.Cover(new RadialGradientBrush(Color.FromArgb(150,9,26,40),Color.FromArgb(215,12,44,66)));
+let ice=$L.ToList($L.Select($L.Where($L.Select($L.Range(1,6),((i)=>CardArt.Art("特效_冰霜"+i,1140,860))),((i)=>i!=null)),((i)=>{
+i.Opacity=0;
+i.RenderTransformOrigin=new Point(0.5,0.5);
+i.RenderTransform=new ScaleTransform(1,1);
+this.fx.Children.Add(i);
+return i;
+})));
+let fog=$L.ToList($L.Select($L.Range(0,7),((i)=>({X:90+i*165+rnd.Next((-40),41),Y:250+rnd.Next(0,420),D:rnd.NextDouble()*6,S:this.Put(this.Glow(Theme.B("#A9D6EA"),420+rnd.Next(0,200)),new Point(0,0))}))));
+for(let f of $it(fog)){f.S.Fade(0);}
+let plate=this.Put($init(new Rectangle(),$o1=>{$o1.Width=1140;$o1.Height=460;$o1.Fill=new LinearGradientBrush($init(new GradientStopCollection(),$o2=>{$o2.Add(new GradientStop(Color.FromArgb(0,7,18,28),0));$o2.Add(new GradientStop(Color.FromArgb(215,7,18,28),0.3));$o2.Add(new GradientStop(Color.FromArgb(215,7,18,28),0.7));$o2.Add(new GradientStop(Color.FromArgb(0,7,18,28),1));}),new Point(0,0),new Point(0,1));}),c);
+plate.Fade(0);
+let halo=this.Put(this.Glow(Theme.B("#BFE8F8"),560),new Point(c.X-190,c.Y));
+halo.Fade(0);
+let name=this.Put(this.Card3(Role.Killer,e.Skill,who,220,96),c,0.96);
+name.Fade(0);
+let air=((ms)=>{
+for(let f of $it(fog)){
+f.S.At(new Point(f.X+Math.sin(ms/900+f.D)*60,f.Y-ms*0.035));
+f.S.Fade(0.2*GamePage.Part(ms,250,1100)*(1-GamePage.Part(ms,2350,2750)));
+}
+});
+(await Anim.Run(2250,((x)=>{
+let ms=x*2250;
+tint.Opacity=GamePage.Part(ms,0,350);
+air(ms);
+for(let i=0;i<ice.length;i++){
+let k=GamePage.Ease(GamePage.Part(ms,60+i*185,420+i*185));
+ice[i].Opacity=k;
+let s=ice[i].RenderTransform;
+s.ScaleX=s.ScaleY=1.05-0.05*k;
+}
+let n=GamePage.Ease(GamePage.Part(ms,560,900));
+name.Fade(n);
+name.Scale(0.96+0.04*GamePage.Part(ms,560,2250));
+plate.Fade(n);
+plate.ScaleX(1,0.3+0.7*n);
+halo.Fade(0.34*n*(0.85+0.15*Math.sin(ms/260)));
+}),false));
+let sh=this.IceShards(c,rnd);
+let split=$L.ToList($L.Where($L.Select($L.Range(1,3),((i)=>CardArt.Art("特效_冰裂"+i,1140,860))),((i)=>i!=null)));
+for(let i of $it(split)){
+i.Opacity=0;
+this.fx.Children.Add(i);
+}
+Sound.Play("勝利_碎裂");
+(await Anim.Run(560,((x)=>{
+air(2250+x*560);
+for(let i=0;i<split.length;i++){split[i].Opacity=GamePage.Part(x,i*0.2,i*0.2+0.1);}
+let k=Math.sin(x*30)*5*(1-x);
+name.At(new Point(c.X+k,c.Y));
+}),false));
+let white=this.Cover(Theme.B("#E8F8FF"));
+for(let i of $it(split)){this.fx.Children.Remove(i);}
+(await Anim.Run(900,((x)=>{
+white.Opacity=0.32*(1-GamePage.Part(x,0,0.16));
+for(let i of $it(ice)){i.Opacity=1-GamePage.Part(x,0,0.16);}
+let f=1-GamePage.Part(x,0,0.2);
+name.Fade(f);
+plate.Fade(f);
+halo.Fade(0.3*f);
+air(2810+x*820);
+tint.Opacity=1-GamePage.Part(x,0.15,0.85);
+for(let g of $it(sh)){
+let y=Math.max(0,x-g.Far/820*0.16)/0.84,dx=(g.C.X-c.X)/300,dy=(g.C.Y-c.Y)/300;
+g.Move.X=dx*90*y*(0.6+g.Seed);
+g.Move.Y=dy*50*y+(300+420*g.Seed)*y*y;
+g.Turn.Angle=(g.Seed-0.5)*110*y;
+g.E.Opacity=1-y*y;
+}
+}),false));
+this.fx.ClipToBounds=false;
+this.fx.Children.Remove(tint);
+this.fx.Children.Remove(white);
+for(let i of $it(ice)){this.fx.Children.Remove(i);}
+for(let g of $it(sh)){this.fx.Children.Remove(g.E);}
+for(let f of $it(fog)){f.S.Kill();}
+name.Kill();
+plate.Kill();
+halo.Kill();
+}
+ async FxKiss(e,who,tgt){
+let a=this.SeatPos(e.Seat),b=this.SeatPos(e.Target),c=new Point(570,330);
+let rnd=new Random();
+Sound.Play("技能_限定");
+let dark=this.Cover(new RadialGradientBrush(Color.FromArgb(205,46,6,22),Color.FromArgb(245,8,2,6)));
+let col=["#2B0710","#4D0A1B","#7A1028","#170308","#A01A38"];
+let pet=$L.ToList($L.Select($L.Range(0,46),((i)=>({A:rnd.NextDouble()*3.1415926535897931*2,R:130+rnd.NextDouble()*470,T:rnd.NextDouble(),W:rnd.NextDouble()*6,V:0.7+rnd.NextDouble(),S:this.Put(GamePage.Petal(Theme.B(col[i%5]),26+rnd.Next(0,34)),a,0.3)}))));
+let swirl=((i,t)=>{
+let k=pet[i];
+let g=k.A+t*1.5*k.V;
+return new Point(c.X+Math.cos(g)*k.R*1.05,c.Y+Math.sin(g)*k.R*0.66+Math.sin(t*5+k.W)*14);
+});
+let turn=((i,t,size)=>{
+let k=pet[i];
+k.S.Rot((k.W*60+t*150*k.V)%360);
+k.S.ScaleX(size*(0.25+0.75*Math.abs(Math.cos(t*3.2*k.V+k.W))),size);
+});
+let name=this.Put(this.Card3(Role.BlackRose,e.Skill,who,200,76),c,0.94);
+name.Fade(0);
+let now=0;
+(await Anim.Run(1500,((x)=>{
+now=x*1.5;
+dark.Opacity=Math.min(1,x*3.5);
+for(let i=0;i<pet.length;i++){
+let y=GamePage.Ease(x*2.1-pet[i].T*0.5);
+pet[i].S.At(GamePage.Lerp(a,swirl(i,now),y));
+turn(i,now,0.3+0.7*y);
+}
+let f=GamePage.Part(x,0.14,0.34)*(1-GamePage.Part(x,0.86,1));
+name.Fade(f);
+name.Scale(0.94+0.06*x);
+}),false));
+name.Kill();
+let glow=this.Put(this.Glow(Theme.B("#E0284C"),520),c,0.5);
+glow.Fade(0);
+let lips=this.Put(GamePage.Lips(300),c,1.5);
+lips.Fade(0);
+lips.Rot((-9));
+Sound.Play("技能_血染玫瑰");
+(await Anim.Run(900,((x)=>{
+let t=now+x*0.9,y=GamePage.Ease(x*4);
+for(let i=0;i<pet.length;i++){
+pet[i].S.At(swirl(i,t));
+turn(i,t,1);
+}
+lips.Fade(y);
+lips.Scale(x<0.25?1.5-0.56*y:0.94+0.06*GamePage.Ease((x-0.25)*4));
+glow.Fade(0.75*Math.sin(3.1415926535897931*Math.min(1,x*1.05)));
+glow.Scale(0.5+0.7*x);
+}),false));
+glow.Kill();
+now+=0.9;
+let at=$L.ToList($L.Select($L.Range(0,pet.length),((i)=>swirl(i,now))));
+(await Anim.Run(480,((x)=>{
+let y=x*x;
+lips.At(new Point(Anim.Lerp(c.X,b.X,y),Anim.Lerp(c.Y,b.Y,y)-Math.sin(y*3.1415926535897931)*46));
+lips.Scale(1-0.62*y);
+lips.Rot((-9)-8*y);
+dark.Opacity=1-0.42*x;
+for(let i=0;i<pet.length;i++){
+let z=GamePage.Ease(x*1.5-pet[i].T*0.5),g=pet[i].A+z*5,r=(1-z)*60+92;
+let to=new Point(b.X+Math.cos(g)*r*1.25,b.Y+Math.sin(g)*r*0.78);
+pet[i].S.At(GamePage.Lerp(at[i],to,z));
+turn(i,now+x*0.5,1-0.45*z);
+}
+}),false));
+now+=0.5;
+Sound.Play("鎖定");
+let thorn=this.Put(GamePage.Thorns(250),b,1.9);
+let ring=this.Ring(b,Theme.B("#E0284C"),240,420);
+let el;
+let tt=$C.tryGet(this.seatEl,e.Target,{get v(){return el;},set v($){el=$;}},null)?$as(el.RenderTransform,TranslateTransform):null;
+(await Anim.Run(900,((x)=>{
+let y=GamePage.Ease(x*4);
+thorn.Scale(1.9-0.9*y);
+thorn.Rot(70*(1-y));
+thorn.Fade(y*(1-GamePage.Part(x,0.78,1)));
+if(tt!=null){tt.X=x>0.2&&x<0.6?Math.sin(x*60)*6*(0.6-x)/0.4:0;}
+for(let i=0;i<pet.length;i++){
+let k=pet[i];
+let g=k.A+5,r=92+120*x*k.V;
+k.S.At(new Point(b.X+Math.cos(g)*r*1.25+Math.sin(x*6+k.W)*12,b.Y+Math.sin(g)*r*0.78+170*x*x*k.V));
+turn(i,now+x,0.55);
+k.S.Fade(1-GamePage.Part(x,0.35,0.95));
+}
+lips.Fade(1-GamePage.Part(x,0.75,1));
+dark.Opacity=0.58*(1-GamePage.Part(x,0.5,1));
+}),false));
+(await ring);
+if(tt!=null){tt.X=0;}
+this.fx.Children.Remove(dark);
+for(let k of $it(pet)){k.S.Kill();}
+lips.Kill();
+thorn.Kill();
+}
+ static Petal(b,s){
+let g=$init(new Grid(),$o1=>{$o1.Width=s;$o1.Height=s;});
+g.Children.Add(CardArt.Shape("M48,97 C26,88 6,62 12,34 C17,12 36,2 54,7 C66,3 86,14 90,36 C95,62 72,88 48,97Z",b,null,0,s));
+g.Children.Add(CardArt.Shape("M48,97 C26,88 6,62 12,34 C16,16 30,6 44,6 C28,22 24,58 48,97Z",Theme.B("#55000000"),null,0,s));
+g.Children.Add(CardArt.Shape("M56,10 C72,12 84,22 86,40 C88,54 80,68 70,78 C80,56 78,28 56,10Z",Theme.B("#40FFB4C2"),null,0,s));
+return g;
+}
+ static Lips(s){
+let g=$init(new Grid(),$o1=>{$o1.Width=s;$o1.Height=s;});
+let add=((d,f,k,t)=>g.Children.Add(CardArt.Shape(d,f==null?Brushes.Transparent:Theme.B(f),k==null?null:Theme.B(k),t,s)));
+add("M3,47 C16,40 27,25 39,24 C45,24 47,29 50,29 C53,29 55,24 61,24 C73,25 84,40 97,47 C84,46 72,45 62,46 C57,47 54,48 50,48 C46,48 43,47 38,46 C28,45 16,46 3,47Z","#960F2C",null,0);
+add("M7,50 C20,49 31,50 40,51 C46,52 54,52 60,51 C69,50 80,49 93,50 C85,64 69,75 50,75 C31,75 15,64 7,50Z","#AD1534",null,0);
+add("M30,55 C40,57 60,57 70,55 C66,62 58,65 50,65 C42,65 34,62 30,55Z","#38FF8098",null,0);
+let rnd=new Random(7);
+let up=new StringBuilder();
+let inv=CultureInfo.InvariantCulture;
+let f1=((v)=>$T.Double_ToString(v,"0.0",inv));
+for(let x=12;x<89;x+=2.1+rnd.NextDouble()*1.9){
+let u=Math.abs(x-50)/50,hi=17*(1-u*u),lo=23*(1-u*u),k=(x-50)*0.05,a=hi*(0.35+rnd.NextDouble()*0.6),c=lo*(0.4+rnd.NextDouble()*0.58),w=rnd.NextDouble()*1.6-0.8;
+up.Append("M"+$s(f1(x))+","+$s(f1(46.5))+" Q"+$s(f1(x+w))+","+$s(f1(46-a*0.5))+" "+$s(f1(x-k))+","+$s(f1(46-a))+" M"+$s(f1(x))+",51.5 Q"+$s(f1(x-w))+","+$s(f1(51.5+c*0.5))+" "+$s(f1(x-k*1.6))+","+$s(f1(51.5+c))+" ");
+}
+add(up.ToString(),null,"#C0200510",0.8);
+return g;
+}
+ static Thorns(d){
+let g=$init(new Canvas(),$o1=>{$o1.Width=d;$o1.Height=d;});
+let m=d/2;
+let inv=CultureInfo.InvariantCulture;
+let pt=((r,a)=>$s($T.Double_ToString((m+Math.cos(a)*r),"0.0",inv))+","+$s($T.Double_ToString((m+Math.sin(a)*r*0.72),"0.0",inv)));
+for(let w of $it([({P:0,C:"#1C3A22"}),({P:3.1415926535897931,C:"#2C5531"})])){
+let s=new StringBuilder();
+for(let i=0;i<=96;i++){
+let a=i*3.1415926535897931*2/96;
+s.Append(i===0?"M":" L").Append(pt(m*0.9+Math.sin(a*9+w.P)*6,a));
+}
+g.Children.Add($init(new Path(),$o1=>{$o1.Data=Geometry.Parse(s.Append("Z").ToString());$o1.Stroke=Theme.B("#99050805");$o1.StrokeThickness=9;$o1.StrokeLineJoin=PenLineJoin.Round;}));
+g.Children.Add($init(new Path(),$o1=>{$o1.Data=Geometry.Parse(s.ToString());$o1.Stroke=Theme.B(w.C);$o1.StrokeThickness=5.5;$o1.StrokeLineJoin=PenLineJoin.Round;}));
+}
+let t=new StringBuilder();
+for(let i=0;i<26;i++){
+let a=i*3.1415926535897931*2/26,r=m*0.9+Math.sin(a*9+(i%2)*3.1415926535897931)*6,o=i%2===0?17:(-15);
+t.Append("M").Append(pt(r,a-0.045)).Append(" L").Append(pt(r+o,a+0.03)).Append(" L").Append(pt(r,a+0.045)).Append("Z ");
+}
+g.Children.Add($init(new Path(),$o1=>{$o1.Data=Geometry.Parse(t.ToString());$o1.Fill=Theme.B("#6E9A5F");$o1.Stroke=Theme.B("#1C3A22");$o1.StrokeThickness=1;}));
+return g;
+}
+ LimitFx(e,who,tgt){
+let at=e.Target>=0&&e.Target<this.v.Seats.length;
+switch(e.Skill){
+case Skill.DianShe:
+return at?this.FxAim(e,who,tgt):null;
+case Skill.HeiWen:
+return at?this.FxKiss(e,who,tgt):null;
+case Skill.LengXue:
+return e.Type===Ev.Skill?this.FxCold(e,who):null;
+case Skill.XiSheng:
+return this.FxCandle(e,who);
+case Skill.JiaMi:
+return this.FxCipher(e,who);
+case Skill.TanPai:
+return at?this.FxShowdown(e,who):null;
+case Skill.TangLang:
+return at?this.FxMantis(e,who):null;
+case Skill.ChouHen:
+return at?this.FxWine(e,who):null;
+case Skill.ChuMai:
+return at?this.FxTorn(e,who):null;
+case Skill.ZaoBi:
+return this.FxWall(e,who);
+case Skill.QingDi:
+return at?this.FxCape(e,who):null;
+case Skill.BianZhuang:
+return at?this.FxMask(e,who):null;
+case Skill.ShaYi:
+return at?this.FxSlash(e,who):null;
+case Skill.YanXing:
+return at?this.FxLamp(e,who):null;
+case Skill.ShaShen:
+return this.FxGuns(e,who);
+case Skill.GuiJi:
+return this.FxTrick(e,who);
+case Skill.NiZhuan:
+return at?this.FxClock(e,who):null;
+case Skill.HeJin:
+return this.FxArmor(e,who);
+case Skill.MouLiMou:
+return this.FxBoard(e,who);
+case Skill.TianYi:
+return this.FxSeam(e,who);
+case Skill.BuShu:
+return this.FxWater(e,who);
+case Skill.DuoDuo:
+return at?this.FxPress(e,who):null;
+case Skill.XiJie:
+return this.FxClues(e,who);
+case Skill.JiZhi:
+return this.FxScent(e,who);
+case Skill.FanJi:
+return this.FxFist(e,who);
+default:
+return null;
+}
+}
+ Bits(n,r,make){
+return $L.ToArray($L.Select($L.Range(0,n),((i)=>{
+let s=this.Put(make(i),GamePage.Mid);
+s.Fade(0);
+return $init(new GamePage_Bit(),$o1=>{$o1.S=s;$o1.A=r.NextDouble()*3.1415926535897931*2;$o1.R=r.NextDouble();$o1.V=0.6+r.NextDouble()*0.8;$o1.W=r.NextDouble()*6.28;$o1.P=r.NextDouble();});
+})));
+}
+ Hid(e,p,k=1){
+let s=this.Put(e,p,k);
+s.Fade(0);
+return s;
+}
+ static Arc(a,b,x,lift){
+return new Point(a.X+(b.X-a.X)*x,a.Y+(b.Y-a.Y)*x-Math.sin(x*3.1415926535897931)*lift);
+}
+ static Vec(s,q){
+let g=$init(new Grid(),$o1=>{$o1.Width=s;$o1.Height=s;});
+for(let x of $it(q)){
+let k=$T.String_Split(x,["|"]);
+g.Children.Add(CardArt.Shape(k[0],k[1]==="-"?Brushes.Transparent:Theme.B(k[1]),k.length<3||k[2]==="-"?null:Theme.B(k[2]),k.length<4?0:$T.Double_Parse(k[3],CultureInfo.InvariantCulture),s));
+}
+return g;
+}
+ static Smoke(s,o=1){
+let i=CardArt.Art("特效_煙",s,s);
+if(i==null){return $init(new Canvas(),$o1=>{$o1.Width=s;$o1.Height=s;});}
+i.Opacity=o;
+return $init(new Grid(),$o1=>{$o1.Width=s;$o1.Height=s;{let $p2=$o1.Children;$p2.Add(i);}});
+}
+ Prey(seat,w){
+let r=this.v.Seats[seat].Role;
+if(r!==Role.None){return CardArt.RoleCard(r,w);}
+let h=w*1.5;
+let g=$init(new Canvas(),$o1=>{$o1.Width=w;$o1.Height=h;});
+g.Children.Add(CardArt.Back(w));
+Theme.At($init(new Rectangle(),$o1=>{$o1.Width=w-8;$o1.Height=h*0.15;$o1.Fill=Theme.B("#D8080C10");}),4,h*0.8,g);
+let n=Theme.Center(Theme.Text(this.NameOf(seat),w*0.11,Theme.Paper,true),w);
+Theme.At(n,0,h*0.82,g);
+return g;
+}
+ static Sized(w,h,p){
+let c=$init(new Canvas(),$o1=>{$o1.Width=w;$o1.Height=h;});
+c.Children.Add(p);
+return c;
+}
+ Full(name){
+let i=(CardArt.Art(name,1140,860)??$init(new Image(),$o1=>{$o1.Width=1140;$o1.Height=860;}));
+i.Opacity=0;
+this.fx.Children.Add(i);
+return i;
+}
+ static Hex(s){
+return ColorConverter.ConvertFromString(s);
+}
+ static CageH=1.88;
+ keep=null;
+ night=null;
+ Begin(c0,c1){
+this.keep=new Set([]);
+for(let u of $it(this.fx.Children)){$C.setAdd(this.keep,u);}
+this.night=this.Cover(new RadialGradientBrush(GamePage.Hex(c0),GamePage.Hex(c1)));
+}
+ async Go(e,who,ms,title,cues,draw,ty=0){
+let p=new Point(GamePage.Mid.X,GamePage.Mid.Y+ty);
+let band=this.Put($init(new Rectangle(),$o1=>{$o1.Width=1140;$o1.Height=380;$o1.Fill=new LinearGradientBrush($init(new GradientStopCollection(),$o2=>{$o2.Add(new GradientStop(Color.FromArgb(0,6,10,14),0));$o2.Add(new GradientStop(Color.FromArgb(175,6,10,14),0.3));$o2.Add(new GradientStop(Color.FromArgb(175,6,10,14),0.7));$o2.Add(new GradientStop(Color.FromArgb(0,6,10,14),1));}),new Point(0,0),new Point(0,1));}),p);
+band.Fade(0);
+let role=e.Role!==Role.None?e.Role:this.v.Seats[e.Seat].Role;
+let name=this.Put(this.Card3(role,e.Skill,who,176,78),p,0.95);
+name.Fade(0);
+let cue=$L.ToList($L.Select($L.Where($T.String_Split(cues,[" "]),((x)=>x.length>0)),((x)=>$T.String_Split(x,[":"]))));
+let next=0;
+Sound.Play("技能_限定");
+let k0=this.keep;
+let nt=this.night;
+this.fx.ClipToBounds=true;
+(await Anim.Run(ms,((x)=>{
+let m=x*ms;
+while(next<cue.length&&m>=$T.Double_Parse(cue[next][0])){Sound.Play(cue[next++][1]);}
+nt.Opacity=GamePage.Part(m,0,280)*(1-GamePage.Part(m,ms-360,ms));
+let f=GamePage.Ease(GamePage.Part(m,120,380))*(1-GamePage.Ease(GamePage.Part(m,title-220,title)));
+name.Fade(f);
+band.Fade(f);
+name.Scale(0.95+0.05*GamePage.Part(m,120,title));
+draw(m);
+}),false));
+this.fx.RenderTransform=null;
+this.fx.ClipToBounds=false;
+for(let u of $it($L.ToList($L.Where($L.Cast(this.fx.Children),((q)=>!k0.has(q)))))){this.fx.Children.Remove(u);}
+}
+ static Hold(m,a,b,c,d){
+return GamePage.Ease(GamePage.Part(m,a,b))*(1-GamePage.Ease(GamePage.Part(m,c,d)));
+}
+ Quake(move,m,at,ms,power){
+let x=GamePage.Part(m,at,at+ms);
+move(x<=0||x>=1?0:Math.sin(x*38)*power*(1-x));
+}
+ FxCandle(e,who){
+this.Begin("#D0201408","#F8050303");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat),c=new Point(GamePage.Mid.X,640);
+let glow=this.Hid(this.Glow(Theme.B("#FFB65A"),620),new Point(c.X,c.Y-60));
+let wax=this.Hid(GamePage.Vec(230,["M37,100 L37,42 C40,38 60,38 63,42 L63,100Z|#D9CBA8","M37,42 C40,38 60,38 63,42 C60,47 40,47 37,42Z|#F4E8C8","M37,46 C35,60 39,64 38,76 C40,70 41,60 42,48Z|#F1E5C6","M58,46 C59,56 62,60 61,68 C64,62 63,52 63,46Z|#F1E5C6","M50,42 L50,33|-|#2A1B10|2"]),c);
+let flame=this.Hid(GamePage.Vec(130,["M50,4 C64,34 74,52 70,70 C66,90 34,90 30,70 C27,52 42,36 50,4Z|#FF9A2E","M50,30 C58,50 64,60 61,72 C58,86 42,86 39,72 C37,60 45,50 50,30Z|#FFE08A","M50,58 C54,66 56,72 54,78 C52,83 48,83 46,78 C45,72 47,66 50,58Z|#8FC7FF"]),new Point(c.X,c.Y-92));
+let smoke=this.Bits(6,rnd,((i)=>GamePage.Smoke(120)));
+let black=this.Cover(Theme.B("#020203"));
+let card=this.Hid(CardArt.Back(120),c,0.9);
+let burst=this.Hid(this.Glow(Theme.B("#FFC870"),760),me);
+let re=this.Hid(GamePage.Vec(150,["M50,4 C64,34 74,52 70,70 C66,90 34,90 30,70 C27,52 42,36 50,4Z|#FFB347","M50,30 C58,50 64,60 61,72 C58,86 42,86 39,72 C37,60 45,50 50,30Z|#FFF3C4"]),me);
+return this.Go(e,who,3100,1350,"1450:特效_煙霧 1750:傳出直達 2250:特效_點燃",((m)=>{
+let w=Math.sin(m/47)*0.06+Math.sin(m/91)*0.07,die=GamePage.Part(m,1380,1560),on=GamePage.Part(m,150,500)*(1-GamePage.Part(m,2050,2300));
+wax.Fade(on);
+flame.Fade(on*(1-die));
+flame.ScaleX((1+w*0.5)*(1-0.7*die),(1+w)*(1-0.8*die));
+flame.Rot(w*40);
+glow.Fade(on*(0.5+w)*(1-die));
+glow.Scale(0.9+w);
+black.Opacity=0.82*GamePage.Ease(GamePage.Part(m,1380,1700))*(1-GamePage.Ease(GamePage.Part(m,2250,2600)));
+for(let i=0;i<6;i++){
+let x=GamePage.Part(m,1450+i*70,2250+i*70);
+smoke[i].S.At(new Point(c.X+Math.sin(x*5+i)*26,c.Y-110-x*210));
+smoke[i].S.Scale(0.3+x*0.9);
+smoke[i].S.Fade(0.5*Math.sin(x*3.1415926535897931));
+}
+let f=GamePage.Ease(GamePage.Part(m,1700,2230));
+card.At(GamePage.Arc(c,me,f,130));
+card.Scale(0.9-0.35*f);
+card.Rot((-360)*f);
+card.Fade(GamePage.Part(m,1700,1800)*(1-GamePage.Part(m,2250,2420)));
+let b=GamePage.Part(m,2250,2900);
+burst.Fade(Math.sin(3.1415926535897931*Math.min(1,b*1.1))*0.9);
+burst.Scale(0.3+b);
+re.Fade(GamePage.Hold(m,2240,2340,2700,2950));
+re.ScaleX(1+w,0.5+0.7*GamePage.Ease(GamePage.Part(m,2240,2480))+w);
+}));
+}
+ FxCipher(e,who){
+this.Begin("#D8061A18","#F4020A0A");
+let rnd=new Random();
+let set="0123456789ABCDEF#*+-=/:?ZQXWN";
+let cols=23,rows=24;
+let last=(-1);
+let line=$L.ToArray($L.Select($L.Range(0,cols),((i)=>{
+let t=Theme.Text("",21,Theme.B(i%4===0?"#9FF5D8":i%2===0?"#3FB894":"#237A66"),i%4===0);
+t.FontFamily=Theme.Mono;
+t.TextWrapping=TextWrapping.NoWrap;
+t.LineHeight=36;
+t.Opacity=0;
+Theme.At(t,12+i*49,0,this.fx);
+return t;
+})));
+let ch=$L.ToArray($L.Select(line,((x)=>$L.ToArray($L.Select($L.Range(0,rows),((i)=>"0123456789ABCDEF#*+-=/:?ZQXWN"[rnd.Next("0123456789ABCDEF#*+-=/:?ZQXWN".length)]))))));
+let card=this.Hid(CardArt.Back(190),GamePage.Mid);
+let halo=this.Hid(this.Glow(Theme.B("#4FE0B4"),520),GamePage.Mid);
+let body=this.Hid(GamePage.Vec(220,["M22,46 H78 V92 C78,95 76,97 73,97 H27 C24,97 22,95 22,92Z|#D3A94F|#FFF0C4|2","M50,62 a7,7 0 0 1 4,13 L56,86 H44 L46,75 a7,7 0 0 1 4,-13Z|#2A1E0A"]),GamePage.Mid);
+let bow=this.Hid(GamePage.Vec(220,["M32,48 V30 C32,6 68,6 68,30 V48|-|#E8D9B0|8"]),GamePage.Mid);
+let ring=this.Hid($init(new Ellipse(),$o1=>{$o1.Width=260;$o1.Height=260;$o1.Stroke=Theme.B("#9FF5D8");$o1.StrokeThickness=5;}),GamePage.Mid);
+return this.Go(e,who,3000,1350,"200:特效_加密",((m)=>{
+let frz=GamePage.Part(m,1900,1960);
+if(m-last>62&&frz<1){
+last=m;
+for(let i=0;i<cols;i++){
+for(let k=0;k<6;k++){ch[i][rnd.Next(rows)]="0123456789ABCDEF#*+-=/:?ZQXWN"[rnd.Next("0123456789ABCDEF#*+-=/:?ZQXWN".length)];}
+line[i].Text=$T.String_Join("\n",ch[i]);
+}
+}
+for(let i=0;i<cols;i++){line[i].Opacity=Math.min(1,GamePage.Part(m,60+i*23%400,420+i*23%400))*(0.55+0.25*Math.sin(m/120+i*1.7))*(1-GamePage.Ease(GamePage.Part(m,2250+Math.abs(i-11)*22,2600+Math.abs(i-11)*22)));}
+let k1=GamePage.Hold(m,1250,1480,2500,2850);
+card.Fade(k1);
+halo.Fade(0.5*k1);
+let d=GamePage.Part(m,1620,1900);
+d=d*d;
+body.Fade(GamePage.Part(m,1620,1700)*k1);
+bow.Fade(GamePage.Part(m,1620,1700)*k1);
+body.At(new Point(GamePage.Mid.X,GamePage.Mid.Y-260*(1-d)+20));
+bow.At(new Point(GamePage.Mid.X,GamePage.Mid.Y-260*(1-d)+20-26*(1-GamePage.Part(m,1900,1960))));
+let r=GamePage.Part(m,1930,2400);
+ring.Fade(r>0?1-r:0);
+ring.Scale(0.5+1.5*r);
+this.Quake(((o)=>card.At(new Point(GamePage.Mid.X+o,GamePage.Mid.Y))),m,1930,300,9);
+}));
+}
+ FxShowdown(e,who){
+this.Begin("#C0241A10","#F00A0705");
+let rnd=new Random();
+let a=this.SeatPos(e.Seat),b=this.SeatPos(e.Target),ca=new Point(GamePage.Mid.X-130,GamePage.Mid.Y),cb=new Point(GamePage.Mid.X+130,GamePage.Mid.Y);
+let desk=this.Hid(this.Glow(Theme.B("#8A5C34"),1500),GamePage.Mid);
+let crack=this.Hid((CardArt.Art("特效_震裂",1420,1079)??new Canvas()),GamePage.Mid);
+let dust=this.Bits(14,rnd,((i)=>GamePage.Smoke(200)));
+let l=this.Hid(CardArt.Back(210),a);
+let r=this.Hid(CardArt.Back(210),b);
+let chips=this.Bits(22,rnd,((i)=>$init(new Rectangle(),$o1=>{$o1.Width=5+i%4*3;$o1.Height=3+i%3;$o1.Fill=Theme.B(i%2===0?"#B98A55":"#6E4B2A");})));
+let flash=this.Cover(Theme.B("#FFE9C0"));
+return this.Go(e,who,2700,1300,"1250:特效_披風 1680:特效_拍桌",((m)=>{
+let f=GamePage.Ease(GamePage.Part(m,1200,1500)),d=GamePage.Part(m,1500,1690),hit=GamePage.Part(m,1690,2500);
+d=d*d*d;
+let k=(0.4+1.15*f)*(1-0.36*d);
+for(let q of $it([({S:l,P:a,C:ca,R:(-9)}),({S:r,P:b,C:cb,R:8})])){
+let q1=q;
+q1.S.Fade(GamePage.Part(m,1200,1280)*(1-GamePage.Part(m,2400,2680)));
+q1.S.Scale(k*0.88);
+let p=GamePage.Arc(q1.P,q1.C,f,90);
+this.Quake(((o)=>q1.S.At(new Point(p.X,p.Y+o))),m,1690,380,12);
+q1.S.Rot(q1.R*f+20*(1-f)*Math.sign(q1.R));
+}
+desk.Fade(0.8*GamePage.Ease(GamePage.Part(m,1150,1450))*(1-GamePage.Part(m,2350,2680)));
+crack.Fade(hit>0?1*(1-GamePage.Part(m,2250,2650)):0);
+crack.Scale(0.55+0.45*GamePage.Ease(hit*6));
+flash.Opacity=hit>0?0.3*(1-GamePage.Part(m,1690,1830)):0;
+for(let i=0;i<dust.length;i++){
+let q=dust[i];
+let g=i*3.1415926535897931*2/dust.length,z=1-Math.pow(1-hit,3);
+q.S.At(new Point(GamePage.Mid.X+Math.cos(g)*(150+300*z),GamePage.Mid.Y+Math.sin(g)*(110+170*z)));
+q.S.Scale(0.4+1.2*z);
+q.S.Fade(hit>0?0.62*(1-hit):0);
+q.S.Rot(q.W*50+hit*30);
+}
+for(let q of $it(chips)){
+q.S.At(new Point(GamePage.Mid.X+Math.cos(q.A)*(120+330*hit*q.V),GamePage.Mid.Y+Math.sin(q.A)*90-210*hit*q.V+420*hit*hit));
+q.S.Rot(900*hit*q.V);
+q.S.Fade(hit>0?1-hit:0);
+}
+}));
+}
+ FxMantis(e,who){
+this.Begin("#F40A0B0E","#FF030304");
+let t=this.SeatPos(e.Target),mid=new Point(GamePage.Mid.X,430),eye=new Point(218,642),man=new Point(GamePage.Mid.X+6,592);
+let Pull=1760,Gaze=2420,Lock=3460,Away=4020;
+let art=((n,w,h)=>(CardArt.Art(n,w,h)??$init(new Canvas(),$o1=>{$o1.Width=w;$o1.Height=h;})));
+let bird=this.Hid(art("特效_黃雀現身",1140,1368),mid);
+let look=this.Hid(art("特效_黃雀眼神",1140,1368),mid);
+let shade=this.Hid(this.Glow(Theme.B("#FF000000"),900),man);
+let lamp=this.Hid(this.Glow(Theme.B("#9FB8C8"),620),man);
+let prey=this.Hid(this.Prey(e.Target,200),man);
+let halo=this.Hid(this.Glow(Theme.B("#BFD6E4"),560),mid);
+let mail=this.Hid(CardArt.Back(190),mid);
+let cold=this.Hid(art("特效_鏡圈冷",640,640),mid);
+let gold=this.Hid(art("特效_鏡圈金",640,640),man);
+let red=this.Hid(this.Glow(Theme.B("#FF3A20"),520),man);
+let flash=this.Cover(Theme.B("#FFE8B0"));
+return this.Go(e,who,4620,1150,"1130:特效_對焦 1740:特效_對焦 2300:特效_窺視 3415:特效_鎖鏡 4020:特效_披風",((m)=>{
+let away=GamePage.Ease(GamePage.Part(m,4020,4440)),end=1-GamePage.Part(m,4380,4580),dark=1-GamePage.Part(m,3980,4320);
+let on=GamePage.Part(m,1080,1260),hunt=1-GamePage.Ease(GamePage.Part(m,1120,1560)),pull=GamePage.Ease(GamePage.Part(m,1760,2320)),far=1-0.03*GamePage.Part(m,2320,4020),k=(1.22-0.86*pull)*far;
+let p=new Point(mid.X+(eye.X-mid.X)*pull+70*hunt*Math.cos(m/130),mid.Y+(eye.Y-mid.Y)*pull+42*hunt*Math.sin(m/95));
+let dim=on*dark*(1-0.55*GamePage.Part(m,3460,3720));
+cold.Fade(dim);
+cold.Scale(k);
+cold.At(p);
+cold.Rot((-70)*hunt-24*pull);
+mail.Fade(dim);
+mail.Scale(k*(1.12-0.12*(1-hunt)));
+mail.At(new Point(mid.X+(eye.X-mid.X)*pull,mid.Y+(eye.Y-mid.Y)*pull));
+halo.Fade(0.5*dim);
+halo.Scale(k);
+halo.At(p);
+let see=GamePage.Ease(GamePage.Part(m,1820,2380)),thump=m>=3460&&m<3840?Math.sin((m-3460)/11)*9*(1-(m-3460)/380):0,size=(1+1.7*(1-see))*far*(1-0.62*away);
+let q=GamePage.Arc(man,t,away,30);
+prey.Fade(see*see*end);
+prey.Scale(size);
+prey.At(new Point(q.X+thump,q.Y+150*(1-see)));
+lamp.Fade(0.42*see*dark);
+shade.Fade(0.85*see*dark);
+let stare=GamePage.Ease(GamePage.Part(m,2420,2720)),come=GamePage.Ease(GamePage.Part(m,2760,3180)),bk=0.82*(1.1-0.1*GamePage.Ease(GamePage.Part(m,2420,4020)));
+let b=new Point(570+95*bk,172+224*bk);
+look.Fade(stare*(1-0.6*come)*dark);
+bird.Fade(come*dark*(0.94+0.06*Math.sin(m/210)));
+for(let s of $it([look,bird])){
+s.Scale(bk);
+s.At(b);
+}
+let grab=GamePage.Part(m,3200,3460);
+grab=grab*grab*grab;
+gold.Fade(GamePage.Part(m,3200,3340)*end);
+gold.Scale((1.95-1.27*grab)*(1-0.6*away));
+gold.At(new Point(q.X-thump,q.Y));
+gold.Rot(120*(1-grab)+8*Math.sin(GamePage.Part(m,3460,3960)*9)*(1-GamePage.Part(m,3460,3960)));
+red.Fade(0.6*GamePage.Hold(m,3420,3500,3880,4220));
+flash.Opacity=m>=3460?0.34*(1-GamePage.Part(m,3460,3630)):0;
+}));
+}
+ FxWine(e,who){
+this.Begin("#CC2A0A12","#F4080204");
+let rnd=new Random();
+let t=this.SeatPos(e.Target),c=new Point(GamePage.Mid.X,GamePage.Mid.Y+20);
+let glass=this.Hid($init(new Grid(),$o1=>{{let $p2=$o1.Children;$p2.Add(GamePage.Vec(300,["M31,24 C40,28 60,28 69,24 C70,42 64,51 50,53 C36,51 30,42 31,24Z|#A3142C","M31,24 C40,20 60,20 69,24 C60,28 40,28 31,24Z|#D2344C","M30,5 C40,2 60,2 70,5 C73,34 66,52 53,55 L52,86 C60,88 67,90 68,94 L32,94 C33,90 40,88 48,86 L47,55 C34,52 27,34 30,5Z|#26E8F4FF|#B0FFFFFF|1.6","M36,10 C34,26 36,38 42,46|-|#90FFFFFF|2.4"]));}}),c);
+let shard=this.Bits(24,rnd,((i)=>{
+let z=62+rnd.Next(74);
+return (CardArt.Art("特效_玻璃片"+(i%6+1),z,z)??$init(new Canvas(),$o1=>{$o1.Width=z;$o1.Height=z;}));
+}));
+let drop=this.Bits(54,rnd,((i)=>$init(new Ellipse(),$o1=>{$o1.Width=7+i%6*3;$o1.Height=7+i%6*3;$o1.Fill=Theme.B(i%3===0?"#C0213A":"#8C1026");})));
+let ink=this.Bits(54,rnd,((i)=>$init(new Ellipse(),$o1=>{$o1.Width=7+i%6*3;$o1.Height=7+i%6*3;$o1.Fill=Theme.B(i%4===0?"#3A0A16":"#0C0407");})));
+let blob="M50,10 C60,2 66,18 76,16 C90,14 84,32 94,40 C100,50 86,56 88,68 C90,82 74,78 66,88 C58,98 50,84 40,90 C28,96 28,80 16,76 C2,72 14,58 6,48 C2,34 18,36 20,24 C24,10 40,20 50,10Z";
+let splat=this.Hid(GamePage.Vec(300,[$s(blob)+"|#F0090306","M34,30 C42,24 54,26 58,32|-|#50C0213A|3"]),t);
+let floor=c.Y+30;
+return this.Go(e,who,3100,1300,"1560:勝利_碎裂 2250:特效_水滴",((m)=>{
+let fall=GamePage.Part(m,1180,1560),hit=GamePage.Part(m,1560,2050),go=GamePage.Part(m,2000,2480);
+glass.At(new Point(c.X+20*(1-fall),floor-620*(1-fall*fall)));
+glass.Rot((-28)+46*fall);
+glass.Fade(m>1180&&m<1565?1:0);
+let y=1-Math.pow(1-hit,2.4);
+for(let q of $it(shard)){
+q.S.At(new Point(c.X+Math.cos(q.A)*380*q.V*y,floor+Math.sin(q.A)*210*y-90*Math.sin(hit*3.1)+220*hit*hit));
+q.S.Rot(q.W*57+540*hit*q.V);
+q.S.Fade(hit>0?1-GamePage.Part(m,1850,2200):0);
+}
+for(let i=0;i<drop.length;i++){
+let q=drop[i];
+let x=GamePage.Ease(Math.max(0,Math.min(1,go*1.5-q.P*0.5))),px=c.X+Math.cos(q.A)*(40+260*q.R)*y,py=floor+Math.sin(q.A)*(26+120*q.R)*y-70*q.V*Math.sin(hit*3.14);
+let p=GamePage.Arc(new Point(px,py),new Point(t.X+Math.cos(q.A)*30,t.Y+Math.sin(q.A)*20),x,110*q.V);
+let dye=GamePage.Part(m,1750,2050),on=hit>0?1-GamePage.Part(x,0.9,1):0;
+q.S.At(p);
+ink[i].S.At(p);
+q.S.Fade(on*(1-dye));
+ink[i].S.Fade(on*dye);
+ink[i].S.Scale(1.15);
+}
+splat.Fade(GamePage.Hold(m,2260,2420,2700,3000));
+splat.Scale(0.35+0.65*GamePage.Ease(GamePage.Part(m,2260,2520)));
+splat.Rot(12);
+}));
+}
+ FxTorn(e,who){
+this.Begin("#C41E1A16","#F2080706");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat),t=this.SeatPos(e.Target);
+let cut="188,0 L200,22 L178,48 L196,76 L172,104 L192,132 L176,160 L194,188 L180,214 L188,240";
+let photo=((clip)=>{
+let g=$init(new Canvas(),$o1=>{$o1.Width=370;$o1.Height=250;$o1.Clip=Geometry.Parse(clip);});
+g.Children.Add($init(new Rectangle(),$o1=>{$o1.Width=370;$o1.Height=240;$o1.Fill=Theme.B("#F3EAD6");}));
+Theme.At($init(new Rectangle(),$o1=>{$o1.Width=342;$o1.Height=196;$o1.Fill=new LinearGradientBrush(GamePage.Hex("#A58B66"),GamePage.Hex("#5B4830"),new Point(0,0),new Point(0,1));}),14,14,g);
+for(let k of $it([({X:62,B:GamePage.SeatTint(e.Seat)}),({X:196,B:GamePage.SeatTint(e.Target)})])){Theme.At(CardArt.Avatar(k.B,118),k.X,62,g);}
+Theme.At($init(new Rectangle(),$o1=>{$o1.Width=342;$o1.Height=196;$o1.Fill=Theme.B("#5A7A5A34");}),14,14,g);
+return g;
+});
+let glow=this.Hid(this.Glow(Theme.B("#FFE2A8"),420),GamePage.Mid);
+let card=this.Hid(CardArt.Back(130),GamePage.Mid);
+let l=this.Hid(photo("M0,0 L"+$s("188,0 L200,22 L178,48 L196,76 L172,104 L192,132 L176,160 L194,188 L180,214 L188,240")+" L0,240Z"),GamePage.Mid);
+let r=this.Hid(photo("M370,0 L"+$s("188,0 L200,22 L178,48 L196,76 L172,104 L192,132 L176,160 L194,188 L180,214 L188,240")+" L370,240Z"),GamePage.Mid);
+let bit=this.Bits(18,rnd,((i)=>$init(new Rectangle(),$o1=>{$o1.Width=4+i%4*2;$o1.Height=3+i%3*2;$o1.Fill=Theme.B(i%2===0?"#F3EAD6":"#A58B66");})));
+let tail=this.Bits(5,rnd,((i)=>CardArt.Back(130)));
+return this.Go(e,who,3000,1250,"1180:檔案滑入 1620:特效_撕裂 2150:交牌",((m)=>{
+let s=GamePage.Ease(GamePage.Part(m,1150,1400)),x=GamePage.Ease(GamePage.Part(m,1620,2050)),o=GamePage.Part(m,1150,1300)*(1-GamePage.Part(m,2250,2600)),shake=m>1480&&m<1620?Math.sin(m/7)*4:0;
+l.Fade(o);
+r.Fade(o);
+l.Scale(0.8+0.3*s);
+r.Scale(0.8+0.3*s);
+l.At(new Point(GamePage.Mid.X-150*x+shake,GamePage.Mid.Y+40*x));
+r.At(new Point(GamePage.Mid.X+150*x+shake,GamePage.Mid.Y+60*x));
+l.Rot((-4)-16*x);
+r.Rot((-4)+24*x);
+for(let q of $it(bit)){
+q.S.At(new Point(GamePage.Mid.X+Math.cos(q.A)*130*x*q.V,GamePage.Mid.Y-110+q.R*220+130*x*x));
+q.S.Rot(600*x*q.V);
+q.S.Fade(x>0?1-x:0);
+}
+glow.Fade(0.8*GamePage.Hold(m,1700,1950,2200,2600));
+let go=GamePage.Part(m,2100,2650);
+card.Fade(GamePage.Part(m,1680,1800)*(1-GamePage.Part(m,2650,2850)));
+card.At(GamePage.Arc(GamePage.Mid,me,GamePage.Ease(go),120));
+card.Scale(1.1-0.5*go);
+card.Rot(360*GamePage.Ease(go));
+for(let i=0;i<5;i++){
+let g=GamePage.Ease(Math.max(0,go-0.05*(i+1)));
+tail[i].S.At(GamePage.Arc(GamePage.Mid,me,g,120));
+tail[i].S.Scale(1.1-0.5*g);
+tail[i].S.Rot(360*g);
+tail[i].S.Fade(go>0&&go<1?0.3-0.05*i:0);
+}
+}));
+}
+ FxWall(e,who){
+this.Begin("#F0140E0C","#FF080505");
+let rnd=new Random();
+let wall=this.Full("特效_磚牆");
+let h=new Point(GamePage.Mid.X-250,250);
+let c=new Point(GamePage.Mid.X+110,560);
+let rough="M48,6 L62,12 L74,8 L82,26 L95,38 L88,54 L94,72 L76,80 L64,95 L48,88 L32,94 L22,78 L6,66 L12,48 L5,32 L24,22 L30,8Z";
+let beam=this.Hid(GamePage.Sized(760,560,$init(new Path(),$o1=>{$o1.Data=Geometry.Parse("M50,0 L760,270 L330,560 L0,60Z");$o1.Fill=new LinearGradientBrush(Color.FromArgb(200,255,232,170),Color.FromArgb(0,255,226,150),new Point(0.02,0.05),new Point(0.64,0.68));})),new Point(h.X+360,h.Y+256));
+let pool=this.Hid(this.Glow(Theme.B("#FFE2A0"),760),c);
+let cards=$L.ToArray($L.Select($L.Range(0,5),((i)=>this.Hid(CardArt.Back(118),new Point(c.X+(i-2)*138,c.Y)))));
+let hole=this.Hid(GamePage.Vec(170,[$s("M48,6 L62,12 L74,8 L82,26 L95,38 L88,54 L94,72 L76,80 L64,95 L48,88 L32,94 L22,78 L6,66 L12,48 L5,32 L24,22 L30,8Z")+"|#FFF3CC|#6A4A34|6"]),h);
+let halo=this.Hid(this.Glow(Theme.B("#FFE9B0"),420),h);
+let chip=this.Bits(20,rnd,((i)=>GamePage.Vec(12+rnd.Next(20),["M10,20 L80,4 L96,60 L50,96 L4,70Z|"+$s((i%3===0?"#8C5646":i%3===1?"#5E3A30":"#3A2822"))])));
+let dust=this.Bits(6,rnd,((i)=>GamePage.Smoke(160)));
+let mote=this.Bits(22,rnd,((i)=>$init(new Ellipse(),$o1=>{$o1.Width=3;$o1.Height=3;$o1.Fill=Theme.B("#FFF3CC");})));
+return this.Go(e,who,3300,1300,"900:特效_腳步 1120:特效_腳步 1380:特效_拍桌 2350:抽牌",((m)=>{
+let end=1-GamePage.Part(m,2950,3280),open=GamePage.Ease(GamePage.Part(m,1390,1560)),x=GamePage.Part(m,1390,2100);
+wall.Opacity=GamePage.Part(m,0,320)*end;
+for(let k of $it([900,1120,1390])){this.Quake(((o)=>{
+if(o!==0){Canvas.SetTop(wall,o*0.6);}
+}),m,k,160,7);}
+hole.Fade(open*end);
+hole.Scale(open);
+halo.Fade(0.85*open*end);
+beam.Fade(GamePage.Ease(GamePage.Part(m,1480,1900))*end*(0.92+0.08*Math.sin(m/90)));
+pool.Fade(0.5*GamePage.Ease(GamePage.Part(m,1600,2000))*end);
+for(let q of $it(chip)){
+q.S.At(new Point(h.X+Math.cos(q.A)*190*x*q.V,h.Y+Math.sin(q.A)*80*x+560*x*x));
+q.S.Rot(700*x*q.V);
+q.S.Fade(x>0?1-x:0);
+}
+for(let q of $it(dust)){
+q.S.At(new Point(h.X+Math.cos(q.A)*110*x,h.Y+Math.sin(q.A)*80*x+40*x));
+q.S.Scale(0.5+1.1*x);
+q.S.Fade(x>0?0.5*(1-x):0);
+}
+for(let q of $it(mote)){
+let z=(m/2400*q.V+q.P)%1;
+q.S.At(new Point(h.X+60+z*460+Math.sin(z*8+q.W)*24,h.Y+40+z*(120+260*q.R)));
+q.S.Fade(0.8*Math.sin(z*3.1415926535897931)*GamePage.Part(m,1700,2000)*end);
+}
+for(let i=0;i<5;i++){
+let k=GamePage.Ease(GamePage.Part(m,1620+i*70,1900+i*70)),up=i===2?GamePage.Ease(GamePage.Part(m,2350,2650)):0;
+cards[i].Fade(k*end);
+cards[i].At(new Point(c.X+(i-2)*138,c.Y+60*(1-k)-74*up));
+cards[i].Scale(1+0.28*up);
+cards[i].Rot((i-2)*3*(1-up));
+}
+}),60);
+}
+ FxCape(e,who){
+this.Begin("#C81A0E26","#F4060309");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat),t=this.SeatPos(e.Target);
+let cards=$L.ToArray($L.Select($L.Range(0,6),((i)=>this.Hid(CardArt.Back(96),t))));
+let rose=this.Bits(20,rnd,((i)=>GamePage.Petal(Theme.B(i%3===0?"#B01A34":"#6E0E22"),24+rnd.Next(18))));
+let cape=this.Hid(GamePage.Vec(1500,["M6,20 C26,6 48,14 66,8 C78,4 90,10 95,22 C88,34 96,46 88,58 C94,70 84,80 88,92 C70,84 56,96 42,88 C30,94 18,86 4,92 C12,76 2,62 10,48 C2,38 10,30 6,20Z|#F20C0710|#3A1E52|0.6","M88,58 C72,50 60,62 44,54 C30,48 20,56 10,48 C2,62 12,76 4,92 C18,86 30,94 42,88 C56,96 70,84 88,92 C84,80 94,70 88,58Z|#F05C0F26","M24,14 C20,36 30,60 22,88 M46,12 C40,40 52,60 44,88 M70,8 C64,34 76,58 68,88|-|#40A070C8|0.8"]),GamePage.Mid);
+return this.Go(e,who,3000,1300,"1350:特效_披風 1750:特效_散牌 2250:救援",((m)=>{
+let s=GamePage.Part(m,1300,2300),x=(-900)+3000*GamePage.Ease(s);
+cape.Fade(s>0&&s<1?1:0);
+cape.At(new Point(x,430+Math.sin(m/130)*26));
+cape.Rot((-8)+16*s+Math.sin(m/160)*3);
+cape.ScaleX(0.75+0.06*Math.sin(m/120),0.95);
+let gone=x>t.X-120;
+let go=GamePage.Part(m,2150,2700);
+for(let i=0;i<6;i++){
+let a=(i-2.5)*15,g=GamePage.Ease(Math.max(0,Math.min(1,go*1.6-i*0.12)));
+if(go<=0){
+cards[i].Fade(gone?0:GamePage.Part(m,1200,1340));
+cards[i].At(new Point(t.X+(i-2.5)*26,t.Y+Math.abs(i-2.5)*6));
+cards[i].Rot(a);
+cards[i].Scale(1);
+}
+else {
+cards[i].Fade(1-GamePage.Part(m,2750,2950));
+let p=GamePage.Arc(new Point(GamePage.Mid.X+(i-2.5)*80,GamePage.Mid.Y-60),me,g,150);
+cards[i].At(p);
+cards[i].Rot(a+720*g);
+cards[i].Scale(1.15-0.55*g);
+}
+}
+for(let q of $it(rose)){
+let z=GamePage.Part(m,1700+q.P*300,2700+q.P*200);
+q.S.At(new Point((-40)+1220*q.R+160*z,200*q.V+560*z));
+q.S.Rot(q.W*57+400*z);
+q.S.ScaleX(0.3+0.7*Math.abs(Math.cos(z*9+q.W)),1);
+q.S.Fade(Math.sin(z*3.1415926535897931));
+}
+}));
+}
+ FxMask(e,who){
+this.Begin("#CC10202E","#F404080C");
+let rnd=new Random();
+let t=this.SeatPos(e.Target);
+let all=$L.ToList($L.Take($L.OrderBy($L.Where($L.Select(Roles.All,((r)=>r.Id)),((r)=>r!==Role.QiBai)),((r)=>rnd.Next())),7));
+all.push(Role.QiBai);
+let face=$L.ToArray($L.Select(all,((r)=>this.Hid(CardArt.RoleCard(r,230),GamePage.Mid))));
+let halo=this.Hid(this.Glow(Theme.B("#7DB8FF"),560),GamePage.Mid);
+let half="M50,20 C34,10 14,12 6,26 C4,48 14,70 34,76 C42,78 47,66 50,60Z|#F2ECE0|#8A7A5A|1.5";
+let ml=this.Hid(GamePage.Vec(300,[half,"M18,38 C26,30 38,34 42,42 C34,48 24,48 18,38Z|#0E141A"]),GamePage.Mid);
+let mr=this.Hid(GamePage.Vec(300,[half,"M18,38 C26,30 38,34 42,42 C34,48 24,48 18,38Z|#0E141A"]),GamePage.Mid);
+let lk=this.Hid(CardArt.Icon(Func.Lock,Theme.B("#7DB8FF"),150),t);
+let ring=this.Hid($init(new Ellipse(),$o1=>{$o1.Width=240;$o1.Height=240;$o1.Stroke=Theme.B("#7DB8FF");$o1.StrokeThickness=6;}),t);
+return this.Go(e,who,2900,1200,"1180:換牌 1420:換牌 1660:換牌 1960:翻開角色 2320:鎖定",((m)=>{
+let k=GamePage.Part(m,1120,1960)*7;
+let now=Math.min(7,Math.trunc(k));
+let fr=k-now,sx=now===7?GamePage.Ease(GamePage.Part(m,1960,2040)):Math.abs(Math.cos(fr*3.1415926535897931));
+for(let i=0;i<8;i++){
+face[i].Fade(m>1120&&i===(fr>0.5?Math.min(7,now+1):now)?1-GamePage.Part(m,2250,2450):0);
+face[i].ScaleX(Math.max(0.04,now===7?1:sx),1);
+}
+halo.Fade(0.45*GamePage.Hold(m,1120,1300,2250,2500));
+let drop=GamePage.Part(m,1960,2420),o=GamePage.Hold(m,1120,1240,2150,2420);
+ml.Fade(o);
+mr.Fade(o);
+ml.At(new Point(GamePage.Mid.X-190*drop,GamePage.Mid.Y-40+240*drop*drop));
+mr.At(new Point(GamePage.Mid.X+190*drop,GamePage.Mid.Y-40+240*drop*drop));
+ml.ScaleX(0.86,0.86);
+mr.ScaleX((-0.86),0.86);
+ml.Rot((-50)*drop);
+mr.Rot(50*drop);
+let z=GamePage.Part(m,2300,2800);
+lk.Fade(GamePage.Hold(m,2280,2360,2600,2850));
+lk.Scale(1.9-0.9*GamePage.Ease(GamePage.Part(m,2280,2420)));
+ring.Fade(z>0?1-z:0);
+ring.Scale(1.6-0.7*GamePage.Ease(z));
+}));
+}
+ FxSlash(e,who){
+this.Begin("#D0220A0C","#FA060203");
+let rnd=new Random();
+let t=this.SeatPos(e.Target),c=new Point(GamePage.Mid.X,430);
+let W=340,H=510,Hit=1960,Ang=(-24);
+let tan=Math.tan((-0.41887902047863906));
+let inv=CultureInfo.InvariantCulture;
+let n=((x)=>$T.Double_ToString(x,"0.0",inv));
+let yl=255-tan*340/2,yr=255+tan*340/2;
+let half=((d)=>{
+let g=$init(new Canvas(),$o1=>{$o1.Width=340;$o1.Height=510;$o1.Clip=Geometry.Parse(d);});
+g.Children.Add(this.Prey(e.Target,340));
+return g;
+});
+let glow=this.Hid(this.Glow(Theme.B("#D01828"),1150),c);
+let whole=this.Hid(this.Prey(e.Target,340),t);
+let up=this.Hid(half("M-10,-10 L"+$s(n(350))+",-10 L"+$s(n(350))+","+$s(n(yr+tan*10))+" L-10,"+$s(n(yl-tan*10))+"Z"),c);
+let low=this.Hid(half("M-10,"+$s(n(yl-tan*10))+" L"+$s(n(350))+","+$s(n(yr+tan*10))+" L"+$s(n(350))+","+$s(n(520))+" L-10,"+$s(n(520))+"Z"),c);
+let dark=this.Cover(Theme.B("#FF040203"));
+let edge=this.Hid($init(new Rectangle(),$o1=>{$o1.Width=620;$o1.Height=3;$o1.Fill=new LinearGradientBrush($init(new GradientStopCollection(),$o2=>{$o2.Add(new GradientStop(Color.FromArgb(0,255,90,90),0));$o2.Add(new GradientStop(Color.FromArgb(255,255,236,226),0.5));$o2.Add(new GradientStop(Color.FromArgb(0,255,90,90),1));}),new Point(0,0),new Point(1,0));}),c);
+let cut=this.Hid((CardArt.Art("特效_刀光",1620,346)??$init(new Canvas(),$o1=>{$o1.Width=1620;$o1.Height=346;})),c);
+let red=this.Bits(64,rnd,((i)=>$init(new Ellipse(),$o1=>{$o1.Width=3+i%6*2;$o1.Height=3+i%6*2;$o1.Fill=Theme.B(i%4===0?"#FFE0CC":i%4===1?"#FF5040":"#B01020");})));
+let flash=this.Cover(Theme.B("#FFFFFF"));
+let cos=Math.cos((-0.41887902047863906)),sin=Math.sin((-0.41887902047863906));
+let lastX=0;
+return this.Go(e,who,3300,1120,"1930:特效_殺意",((m)=>{
+let come=GamePage.Ease(GamePage.Part(m,1060,1480)),creep=GamePage.Part(m,1480,1960),a=GamePage.Part(m,1960,2020),gone=GamePage.Part(m,2780,3160);
+let done=m>=1990;
+whole.Fade(done?0:GamePage.Part(m,1060,1160));
+whole.At(GamePage.Arc(t,c,come,50));
+whole.Scale(0.24+0.76*come+0.05*creep);
+glow.Fade(0.5*come*(1-gone));
+dark.Opacity=done?0:0.62*GamePage.Ease(GamePage.Part(m,1640,1900));
+let gl=GamePage.Part(m,1700,1960);
+edge.Fade(done?0:0.9*gl);
+edge.Rot((-24));
+edge.ScaleX(gl*gl,1);
+let wipe=GamePage.Ease(a),fade=1-GamePage.Part(m,2150,2480);
+cut.Fade(m>=1960?fade:0);
+cut.Rot((-24));
+cut.ScaleX(0.12+0.88*wipe,(0.75+0.5*wipe)*(0.25+0.75*fade));
+cut.At(new Point(c.X-cos*560*(1-wipe),c.Y-sin*560*(1-wipe)));
+flash.Opacity=m>=1960?0.75*(1-GamePage.Part(m,1960,2090)):0;
+let slip=GamePage.Ease(GamePage.Part(m,2190,2780)),far=slip*78+46*gone,sep=5*GamePage.Part(m,1960,2020)+26*slip;
+lastX=m>=1960&&m<2380?Math.sin((m-1960)/11)*13*(1-(m-1960)/420):0;
+for(let q of $it([({S:up,D:(-1)}),({S:low,D:1})])){
+q.S.Fade(done?1-gone:0);
+q.S.Scale(1.05);
+q.S.At(new Point(c.X+q.D*(-(cos)*far*0.9-sin*sep)+lastX,c.Y+q.D*(-(sin)*far*0.9+cos*sep)+lastX*0.4+(q.D>0?60*gone:0)));
+q.S.Rot(q.D*(-3.5)*slip);
+}
+let y=GamePage.Part(m,1980,2860),z=1-Math.pow(1-y,2.6);
+for(let q of $it(red)){
+let along=(q.P-0.5)*520,side=(q.R-0.5)*2;
+q.S.At(new Point(c.X+cos*(along+260*z*q.V)-sin*side*190*z,c.Y+sin*(along+260*z*q.V)+cos*side*190*z+170*y*y));
+q.S.ScaleX(1+2.2*(1-z),1);
+q.S.Rot((-24));
+q.S.Fade(y>0?1-y:0);
+}
+}));
+}
+ FxLamp(e,who){
+this.Begin("#F4060606","#FD020202");
+let rnd=new Random();
+let t=this.SeatPos(e.Target),top=new Point((GamePage.Mid.X+t.X)/2,t.Y>500?60:(-60));
+let aim=-(Math.atan2(t.X-top.X,t.Y-top.Y))*180/3.1415926535897931,len=Math.max(420,Math.sqrt((t.X-top.X)*(t.X-top.X)+(t.Y-top.Y)*(t.Y-top.Y))+90);
+let g=$init(new Canvas(),$o1=>{$o1.Width=1000;$o1.Height=2000;});
+g.Children.Add($init(new Path(),$o1=>{$o1.Data=Geometry.Parse("M460,1150 L540,1150 L840,1960 L160,1960Z");$o1.Fill=new LinearGradientBrush(Color.FromArgb(150,255,236,180),Color.FromArgb(0,255,228,160),new Point(0,0),new Point(0,1));}));
+g.Children.Add($init(new Line(),$o1=>{$o1.X1=500;$o1.Y1=1000;$o1.X2=500;$o1.Y2=1110;$o1.Stroke=Theme.B("#1A1A1A");$o1.StrokeThickness=5;}));
+Theme.At(GamePage.Vec(120,["M42,14 H58 V34 H42Z|#3A3A3A","M40,32 C22,40 8,58 4,78 H96 C92,58 78,40 60,32Z|#2E3A3A|#5A6A6A|2","M30,78 H70 C68,94 32,94 30,78Z|#FFF6D8"]),440,1085,g);
+let lamp=this.Hid(g,top);
+let bulb=this.Hid(this.Glow(Theme.B("#FFF0C0"),260),top);
+let spot=this.Hid(this.Glow(Theme.B("#FFE9B0"),460),t);
+let cards=this.Bits(6,rnd,((i)=>CardArt.Back(80)));
+let shade=this.Hid(GamePage.Vec(420,["M50,8 C62,8 68,18 66,30 C65,38 61,42 60,46 C78,50 90,62 94,100 H6 C10,62 22,50 40,46 C39,42 35,38 34,30 C32,18 38,8 50,8Z|#D0020202"]),new Point(t.X,t.Y));
+return this.Go(e,who,3200,1400,"150:特效_吊燈 1900:特效_拍桌 2000:特效_散牌",((m)=>{
+let set=GamePage.Ease(GamePage.Part(m,1250,1900)),sw=Math.sin(m/290)*34*(1-set),a=sw+aim*set,o=GamePage.Part(m,60,320)*(1-GamePage.Part(m,2850,3150))*(m>1880&&m<1960?0.35:1);
+lamp.Fade(o);
+lamp.Rot(a);
+let r=a*3.1415926535897931/180;
+bulb.At(new Point(top.X-Math.sin(r)*178,top.Y+Math.cos(r)*178));
+bulb.Fade(0.8*o);
+spot.Fade(0.55*set*o);
+let s=GamePage.Ease(GamePage.Part(m,1500,1950));
+shade.Fade(0.85*s*(1-GamePage.Part(m,2150,2450)));
+shade.At(new Point(t.X,t.Y+30));
+shade.Scale(0.3+0.42*s);
+let f=GamePage.Part(m,1960,2800);
+for(let i=0;i<6;i++){
+let q=cards[i];
+let x=Math.max(0,Math.min(1,f*1.3-i*0.05));
+q.S.At(new Point(t.X+(i-2.5)*34+Math.sin(x*7+q.W)*40*x+Math.cos(q.A)*90*x,t.Y-50*Math.sin(x*3.1)+330*x*x));
+q.S.Rot((q.P-0.5)*620*x);
+q.S.ScaleX(0.35+0.65*Math.abs(Math.cos(x*7+q.W)),1);
+q.S.Fade(f>0?1-GamePage.Part(x,0.7,1):0);
+}
+}));
+}
+ FxGuns(e,who){
+this.Begin("#C02A1408","#F2080402");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat);
+let note=this.Bits(26,rnd,((i)=>{
+let g=$init(new Grid(),$o1=>{$o1.Width=74;$o1.Height=34;});
+g.Children.Add($init(new Border(),$o1=>{$o1.Background=Theme.B(i%3===0?"#8FA77C":"#A9B98E");$o1.BorderBrush=Theme.B("#4E6244");$o1.BorderThickness=new Thickness(2);}));
+g.Children.Add($init(new Ellipse(),$o1=>{$o1.Width=22;$o1.Height=22;$o1.Stroke=Theme.B("#4E6244");$o1.StrokeThickness=2;$o1.HorizontalAlignment=HorizontalAlignment.Center;$o1.VerticalAlignment=VerticalAlignment.Center;}));
+return g;
+}));
+let spots=$L.ToArray($L.Select($L.Range(0,8),((i)=>new Point(i%2===0?90+rnd.Next(300):760+rnd.Next(300),90+(Math.trunc(i/2))*170+rnd.Next(70)))));
+let hole=$L.ToArray($L.Select(spots,((p)=>this.Hid(GamePage.BulletHole(rnd),p))));
+let fire=$L.ToArray($L.Select(spots,((p)=>this.Hid(this.Glow(Theme.B("#FFD27A"),340),p))));
+let gl=this.Hid(GamePage.Vec(230,["M2,50 L16,43 L10,28 L26,38 L38,16 L42,37 L68,27 L60,43 L99,50 L60,57 L68,73 L42,63 L38,84 L26,62 L10,72 L16,57Z|#C8FFA63A","M8,50 L24,45 L30,34 L38,44 L72,50 L38,56 L30,66 L24,55Z|#FFF6D8"]),new Point(112,430));
+let gr=this.Hid(GamePage.Vec(230,["M2,50 L16,43 L10,28 L26,38 L38,16 L42,37 L68,27 L60,43 L99,50 L60,57 L68,73 L42,63 L38,84 L26,62 L10,72 L16,57Z|#C8FFA63A","M8,50 L24,45 L30,34 L38,44 L72,50 L38,56 L30,66 L24,55Z|#FFF6D8"]),new Point(1028,430));
+let shell=this.Bits(16,rnd,((i)=>$init(new Border(),$o1=>{$o1.Width=26;$o1.Height=9;$o1.CornerRadius=new CornerRadius(2,4,4,2);$o1.Background=new LinearGradientBrush(GamePage.Hex("#FFE7A0"),GamePage.Hex("#9A6A20"),new Point(0,0),new Point(0,1));})));
+let halo=this.Hid(this.Glow(Theme.B("#FFB14A"),700),me);
+let cue=$T.String_Join(" ",$L.Select($L.Range(0,8),((i)=>(1300+i*120)+":勝利_槍響")));
+return this.Go(e,who,3100,1300,$s(cue)+" 2500:技能_英雄本色",((m)=>{
+for(let q of $it(note)){
+let z=GamePage.Part(m,200+q.P*900,2100+q.P*900);
+q.S.At(new Point(1140*q.R+Math.sin(z*7+q.W)*70,(-50)+960*z));
+q.S.Rot(q.W*57+300*z*(q.V-1));
+q.S.ScaleX(0.25+0.75*Math.abs(Math.cos(z*8+q.W)),1);
+q.S.Fade(z>0&&z<1?0.95*(1-GamePage.Part(m,2700,3000)):0);
+}
+let l=0,r=0;
+for(let i=0;i<8;i++){
+let x=m-1300-i*120,o=x<0?0:1-GamePage.Part(x,0,130);
+hole[i].Fade(x<0?0:1-GamePage.Part(m,2600,2950));
+hole[i].Scale(0.6+0.4*GamePage.Part(x,0,60));
+fire[i].Fade(o);
+if(i%2===0){l=Math.max(l,o);}
+else {r=Math.max(r,o);}
+}
+gl.Fade(l);
+gr.Fade(r);
+gl.ScaleX(0.7+0.5*l,0.8+0.3*l);
+gr.ScaleX((-0.7)-0.5*r,0.8+0.3*r);
+for(let i=0;i<16;i++){
+let q=shell[i];
+let z=GamePage.Part(m,1310+i*60,2250+i*60);
+let left=i%2===0;
+q.S.At(new Point((left?130:1010)+(left?1:(-1))*230*z*q.V,430-260*z*q.V+640*z*z));
+q.S.Rot(1100*z*q.V);
+q.S.Fade(z>0&&z<1?1:0);
+}
+let b=GamePage.Part(m,2450,3050);
+halo.Fade(0.9*Math.sin(b*3.1415926535897931));
+halo.Scale(0.4+0.8*b);
+}));
+}
+ FxTrick(e,who){
+this.Begin("#C8241034","#F4080310");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat);
+let gold=this.Bits(34,rnd,((i)=>GamePage.Vec(12+i%3*6,["M50,2 L60,40 L98,50 L60,60 L50,98 L40,60 L2,50 L40,40Z|"+$s((i%3===0?"#FFF3C4":i%3===1?"#E0B0FF":"#FFD27A"))])));
+let lt=$init(new Canvas(),$o1=>{$o1.Width=330;$o1.Height=200;});
+lt.Children.Add($init(new Border(),$o1=>{$o1.Width=330;$o1.Height=200;$o1.Background=Theme.B("#F5EEDD");$o1.BorderBrush=Theme.B("#8A6A2C");$o1.BorderThickness=new Thickness(4);$o1.CornerRadius=new CornerRadius(6);}));
+let a1=Theme.Text("預告信",40,Theme.B("#3A1552"),true);
+Theme.At(a1,126,40,lt);
+Theme.At(Theme.Text("這份情報，我就收下了",18,Theme.B("#5A3A20"),true),126,104,lt);
+Theme.At(GamePage.Vec(96,["M22,70 H78 L74,18 C60,24 40,24 26,18Z|#2A1040","M6,70 C30,82 70,82 94,70 C80,92 20,92 6,70Z|#2A1040","M24,58 H76 L77,68 H23Z|#B01A34"]),20,50,lt);
+let card=this.Hid(CardArt.Back(130),me);
+let letter=this.Hid(lt,GamePage.Mid);
+let puff=this.Bits(16,rnd,((i)=>GamePage.Smoke(230)));
+let flash=this.Hid(this.Glow(Theme.B("#F0D0FF"),620),me);
+return this.Go(e,who,3000,1200,"1180:特效_披風 1900:特效_煙霧 2250:特效_時鐘",((m)=>{
+let s=GamePage.Part(m,1120,1500),z=GamePage.Ease(s);
+letter.Fade(GamePage.Part(m,1120,1200)*(1-GamePage.Part(m,1900,2000)));
+letter.At(new Point((-220)+(GamePage.Mid.X+220)*z,GamePage.Mid.Y-170*Math.sin(z*3.14)));
+letter.Rot((-720)*(1-z)-6);
+let g=GamePage.Ease(GamePage.Part(m,1680,1920));
+if(g>0){
+letter.At(GamePage.Arc(GamePage.Mid,me,g,80));
+letter.Scale(1-0.72*g);
+letter.Rot((-6)+380*g);
+}
+else {letter.Scale(1);}
+let p=GamePage.Part(m,1900,2750),y=1-Math.pow(1-p,3);
+for(let q of $it(puff)){
+q.S.At(new Point(me.X+Math.cos(q.A)*190*q.V*y,me.Y+Math.sin(q.A)*110*q.V*y-70*p));
+q.S.Scale(0.35+1.1*y);
+q.S.Rot(q.W*57+60*p);
+q.S.Fade(p>0?0.85*(1-p):0);
+}
+flash.Fade(p>0?1-GamePage.Part(m,1900,2150):0);
+let c=GamePage.Part(m,2050,2700);
+card.Fade(GamePage.Hold(m,2050,2200,2500,2700));
+card.At(new Point(me.X,me.Y-90*GamePage.Ease(c)));
+card.ScaleX(Math.cos(c*3.1415926535897931*3),1);
+card.Rot(8);
+for(let q of $it(gold)){
+let k=GamePage.Part(m,2250+q.P*250,2800+q.P*200);
+q.S.At(new Point(me.X+Math.cos(q.A)*210*k*q.V,me.Y-90+Math.sin(q.A)*150*k*q.V));
+q.S.Scale(Math.sin(k*3.1415926535897931));
+q.S.Fade(Math.sin(k*3.1415926535897931));
+}
+}));
+}
+ FxClock(e,who){
+this.Begin("#CC0E1E2C","#F404080D");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat),t=this.SeatPos(e.Target);
+let D=560;
+let f=$init(new Canvas(),$o1=>{$o1.Width=560;$o1.Height=560;});
+Theme.At($init(new Ellipse(),$o1=>{$o1.Width=560;$o1.Height=560;$o1.Stroke=Theme.B("#D3A94F");$o1.StrokeThickness=9;$o1.Fill=Theme.B("#500E1A26");}),0,0,f);
+Theme.At($init(new Ellipse(),$o1=>{$o1.Width=510;$o1.Height=510;$o1.Stroke=Theme.B("#80D3A94F");$o1.StrokeThickness=2;}),25,25,f);
+let rom=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+for(let i=0;i<60;i++){
+let a=i*3.1415926535897931/30,r0=i%5===0?234:244;
+f.Children.Add($init(new Line(),$o1=>{$o1.X1=280+Math.sin(a)*r0;$o1.Y1=280-Math.cos(a)*r0;$o1.X2=280+Math.sin(a)*(253);$o1.Y2=280-Math.cos(a)*(253);$o1.Stroke=Theme.B("#D3A94F");$o1.StrokeThickness=i%5===0?5:2;}));
+if(i%5===0){
+let n=Theme.Center(Theme.Text(rom[Math.trunc(i/5)],30,Theme.B("#F0DDAE"),true),80);
+Theme.At(n,280+Math.sin(a)*(204)-40,280-Math.cos(a)*(204)-20,f);
+}
+}
+let dial=this.Hid(f,GamePage.Mid);
+let hand=((l,w,c)=>{
+let k=$init(new Canvas(),$o1=>{$o1.Width=560;$o1.Height=560;});
+k.Children.Add($init(new Line(),$o1=>{$o1.X1=280;$o1.Y1=316;$o1.X2=280;$o1.Y2=280-l;$o1.Stroke=Theme.B(c);$o1.StrokeThickness=w;$o1.StrokeStartLineCap=PenLineCap.Round;$o1.StrokeEndLineCap=PenLineCap.Round;}));
+return k;
+});
+let ghost=$L.ToArray($L.Select($L.Range(0,7),((i)=>this.Hid(hand(215,9-i,"#7DB8FF"),GamePage.Mid))));
+let h1=this.Hid(hand(140,14,"#F0DDAE"),GamePage.Mid);
+let h2=this.Hid(hand(215,9,"#FFF3DC"),GamePage.Mid);
+let tail=$L.ToArray($L.Select($L.Range(0,7),((i)=>this.Hid(CardArt.Back(104),t))));
+let halo=this.Hid(this.Glow(Theme.B("#7DB8FF"),380),me);
+return this.Go(e,who,3100,1300,"250:特效_時鐘 1500:特效_時鐘 2100:交牌",((m)=>{
+let o=GamePage.Part(m,100,500)*(1-GamePage.Part(m,2250,2700))*(m<1300?0.55+0.45*GamePage.Part(m,1080,1300):1),turn=(-40)*GamePage.Part(m,200,1300)-1500*Math.pow(GamePage.Part(m,1000,2350),2);
+dial.Fade(o);
+dial.Scale(0.9+0.12*GamePage.Part(m,100,2400));
+h1.Fade(o);
+h2.Fade(o);
+h2.Rot(turn);
+h1.Rot(turn/12+60);
+let fast=GamePage.Part(m,1400,1900);
+for(let i=0;i<7;i++){
+ghost[i].Rot(turn+(i+1)*9*fast);
+ghost[i].Fade(o*fast*(0.5-0.06*i));
+}
+let go=GamePage.Part(m,1950,2600);
+for(let i=0;i<7;i++){
+let x=GamePage.Ease(Math.max(0,go-i*0.045));
+tail[i].At(GamePage.Arc(t,me,x,170));
+tail[i].Rot((-540)*x);
+tail[i].Scale(1+0.3*Math.sin(x*3.1415926535897931));
+tail[i].Fade(m>1900?(i===0?1:0.42-0.055*i)*(1-GamePage.Part(m,2700,2950)):0);
+}
+halo.Fade(0.9*GamePage.Hold(m,2500,2620,2700,3000));
+}));
+}
+ FxArmor(e,who){
+this.Begin("#CC0C201A","#F4030807");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat);
+let core=this.Hid(CardArt.RoleCard(Role.Viper,250),GamePage.Mid);
+let plates=[];
+for(let r=0;r<7;r++){for(let i=0;i<(r%2===0?6:5);i++){
+let x=GamePage.Mid.X+(i-(r%2===0?2.5:2))*74,y=GamePage.Mid.Y-190+r*62;
+let im=CardArt.Art("特效_鱗甲",92,108);
+if(im==null){continue;}
+let a=Math.atan2(y-GamePage.Mid.Y,x-GamePage.Mid.X)+(rnd.NextDouble()-0.5)*0.8;
+plates.push(({Key:this.Hid($init(new Grid(),$o1=>{$o1.Width=92;$o1.Height=108;{let $p2=$o1.Children;$p2.Add(im);}}),GamePage.Mid),Value:[x,y,a,1260+r*105+rnd.Next(90),(rnd.NextDouble()-0.5)*540]}));
+}}
+let shine=this.Hid(GamePage.Sized(150,520,$init(new Path(),$o1=>{$o1.Data=Geometry.Parse("M70,0 L150,0 L80,520 L0,520Z");$o1.Fill=Theme.B("#60F0FFF4");})),GamePage.Mid);
+let pulse=this.Hid($init(new Ellipse(),$o1=>{$o1.Width=420;$o1.Height=420;$o1.Stroke=Theme.B("#8FE0B8");$o1.StrokeThickness=7;}),me);
+let eyes=this.Hid(this.Glow(Theme.B("#9CFF9A"),300),GamePage.Mid);
+return this.Go(e,who,3200,1250,"1180:特效_金屬 2480:鎖定",((m)=>{
+core.Fade(GamePage.Hold(m,1080,1250,2300,2400));
+let go=GamePage.Ease(GamePage.Part(m,2420,2760)),end=1-GamePage.Part(m,2800,3050);
+for(let q of $it(plates)){
+let d=q.Value;
+let x=GamePage.Part(m,d[3]-210,d[3]),y=x*x*x,far=560*(1-y);
+let px=d[0]+Math.cos(d[2])*far,py=d[1]+Math.sin(d[2])*far,hit=GamePage.Part(m,d[3],d[3]+120),s=(1.5-0.5*y)*(1+0.1*Math.sin(hit*3.1415926535897931));
+q.Key.At(new Point(px+(me.X+(px-GamePage.Mid.X)*0.42-px)*go,py+(me.Y+(py-GamePage.Mid.Y)*0.42-py)*go));
+q.Key.Scale(s*(1-0.58*go));
+q.Key.Rot(d[4]*(1-y));
+q.Key.Fade(GamePage.Part(x,0,0.3)*end);
+}
+let z=GamePage.Part(m,2120,2400);
+shine.At(new Point(GamePage.Mid.X-300+600*z,GamePage.Mid.Y));
+shine.Fade(z>0&&z<1?Math.sin(z*3.1415926535897931):0);
+eyes.Fade(0.6*GamePage.Hold(m,2100,2200,2350,2500));
+let p=GamePage.Part(m,2740,3180);
+pulse.Fade(p>0?1-p:0);
+pulse.Scale(0.4+0.8*p);
+}));
+}
+ FxBoard(e,who){
+this.Begin("#D0241A0E","#F60A0704");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat);
+let N=13;
+let G0=46;
+let g=$init(new Canvas(),$o1=>{$o1.Width=644;$o1.Height=644;});
+g.Children.Add($init(new Border(),$o1=>{$o1.Width=644;$o1.Height=644;$o1.Background=new LinearGradientBrush(GamePage.Hex("#B98A4E"),GamePage.Hex("#7A5426"),new Point(0,0),new Point(1,1));$o1.BorderBrush=Theme.B("#3A2610");$o1.BorderThickness=new Thickness(7);$o1.CornerRadius=new CornerRadius(6);}));
+for(let i=1;i<=13;i++){
+g.Children.Add($init(new Line(),$o1=>{$o1.X1=46;$o1.Y1=46*i;$o1.X2=598;$o1.Y2=46*i;$o1.Stroke=Theme.B("#B02A1A08");$o1.StrokeThickness=1.6;}));
+g.Children.Add($init(new Line(),$o1=>{$o1.X1=46*i;$o1.Y1=46;$o1.X2=46*i;$o1.Y2=598;$o1.Stroke=Theme.B("#B02A1A08");$o1.StrokeThickness=1.6;}));
+}
+let c=new Point(GamePage.Mid.X,410);
+let board=this.Hid(g,c);
+let pos=[[(-4),(-3)],[3,(-4)],[(-3),4],[4,3],[(-5),0],[5,(-1)],[1,5],[(-1),(-5)],[(-4),3],[4,(-2)],[2,4],[(-2),(-4)],[(-2),2],[2,(-2)],[(-1),1],[1,(-1)]];
+let stone=((b,d)=>$init(new Grid(),$o1=>{$o1.Width=d;$o1.Height=d;{let $p2=$o1.Children;$p2.Add($init(new Ellipse(),$o3=>{$o3.Width=d;$o3.Height=d;$o3.Fill=new RadialGradientBrush(GamePage.Hex(b?"#5A6068":"#FFFFFF"),GamePage.Hex(b?"#08090B":"#B9B2A2"));}));}}));
+let st=$L.ToArray($L.Select($L.Range(0,16),((i)=>this.Hid(stone(i%2===0,41),new Point(c.X+pos[i][0]*46,c.Y+pos[i][1]*46)))));
+let last=this.Hid(stone(false,120),c);
+let card=this.Hid(CardArt.Back(130),c);
+let halo=this.Hid(this.Glow(Theme.B("#FFE2A0"),480),c);
+return this.Go(e,who,3200,1400,"300:特效_落子 1500:特效_落子 2150:翻開身份 2450:交牌",((m)=>{
+let end=1-GamePage.Part(m,2750,3050);
+board.Fade(GamePage.Part(m,80,420)*end);
+board.Scale(0.96+0.04*GamePage.Ease(GamePage.Part(m,80,600)));
+for(let i=0;i<16;i++){
+let a=320+i*102,d=GamePage.Part(m,a,a+110);
+st[i].Fade(d*end);
+st[i].Scale(1.7-0.7*d*d);
+}
+let f=GamePage.Part(m,1900,2080),flip=GamePage.Part(m,2120,2360),go=GamePage.Ease(GamePage.Part(m,2430,2850));
+last.Fade(f*(flip<0.5?1:0));
+last.ScaleX((1.8-0.8*f*f)*Math.cos(Math.min(0.5,flip)*3.1415926535897931),1.8-0.8*f*f);
+card.Fade(flip>=0.5?1-GamePage.Part(m,2880,3080):0);
+card.At(GamePage.Arc(c,me,go,130));
+card.ScaleX(Math.max(0.02,Math.sin((flip-0.5)*3.1415926535897931))*(1.15-0.5*go),1.15-0.5*go);
+card.Rot(360*go);
+halo.Fade(0.7*GamePage.Hold(m,2100,2260,2430,2650));
+}));
+}
+ FxSeam(e,who){
+this.Begin("#E0180C10","#FF0A0507");
+let x0=GamePage.Mid.X;
+let l=(CardArt.Art("特效_布料",590,860)??new Image());
+let r=(CardArt.Art("特效_布料",590,860)??new Image());
+let lh=this.Hid($init(new Grid(),$o1=>{$o1.Width=590;$o1.Height=860;{let $p2=$o1.Children;$p2.Add(l);}}),GamePage.Mid);
+let rh=this.Hid($init(new Grid(),$o1=>{$o1.Width=590;$o1.Height=860;{let $p2=$o1.Children;$p2.Add(r);}}),GamePage.Mid);
+let hem=this.Hid($init(new Rectangle(),$o1=>{$o1.Width=14;$o1.Height=860;$o1.Fill=new LinearGradientBrush($init(new GradientStopCollection(),$o2=>{$o2.Add(new GradientStop(Color.FromArgb(0,0,0,0),0));$o2.Add(new GradientStop(Color.FromArgb(210,0,0,0),0.5));$o2.Add(new GradientStop(Color.FromArgb(0,0,0,0),1));}),new Point(0,0),new Point(1,0));}),new Point(x0,430));
+let n=19;
+let s1=$L.ToArray($L.Select($L.Range(0,n),((i)=>{
+let q=this.Hid(GamePage.Vec(50,["M8,18 L92,82 M92,18 L8,82|-|#F6D98C|9"]),new Point(x0,24+i*45.5));
+return q;
+})));
+let thread=$init(new Path(),$o1=>{$o1.Stroke=Theme.B("#F6D98C");$o1.StrokeThickness=3;$o1.StrokeLineJoin=PenLineJoin.Round;$o1.Opacity=0;});
+this.fx.Children.Add(thread);
+let needle=this.Hid(GamePage.Vec(120,["M50,2 C54,20 54,70 52,98 L48,98 C46,70 46,20 50,2Z|#F2F6FA|#8A97A3|1","M50,10 C51,14 51,20 50,24 C49,20 49,14 50,10Z|#3A444C"]),GamePage.Mid);
+let shine=this.Hid(this.Glow(Theme.B("#FFE9A8"),300),GamePage.Mid);
+let line=this.Hid($init(new Rectangle(),$o1=>{$o1.Width=5;$o1.Height=860;$o1.Fill=Theme.B("#FFF3C4");}),new Point(x0,430));
+let inv=CultureInfo.InvariantCulture;
+return this.Go(e,who,3100,1350,"150:特效_披風 1350:特效_縫線",((m)=>{
+let z=GamePage.Ease(GamePage.Part(m,60,620)),end=1-GamePage.Ease(GamePage.Part(m,2550,3000));
+lh.Fade(z*end);
+rh.Fade(z*end);
+let gap=60*(1-GamePage.Ease(GamePage.Part(m,1300,2150)))+480*(1-z);
+lh.At(new Point(x0-295-gap/2,430));
+rh.At(new Point(x0+295+gap/2,430));
+rh.ScaleX((-1),1);
+hem.Fade(z*(1-GamePage.Part(m,2150,2400)));
+let y=GamePage.Part(m,1300,2200),ny=30+830*y;
+needle.Fade(m>1280&&y<1?1:0);
+let side=Math.sin(y*3.1415926535897931*n);
+needle.At(new Point(x0+side*46,ny));
+needle.Rot(180+side*55);
+shine.At(new Point(x0,ny));
+shine.Fade(y>0&&y<1?0.5:0);
+for(let i=0;i<n;i++){
+let k=GamePage.Part(ny,24+i*45.5,60+i*45.5);
+s1[i].Fade(k*(1-GamePage.Ease(GamePage.Part(m,2250+i*10,2450+i*10))));
+s1[i].Scale(1.2-0.3*k);
+}
+if(y>0&&y<1){
+thread.Data=Geometry.Parse("M"+$s($T.Double_ToString(x0,"0",inv))+","+$s($T.Double_ToString(Math.max(0,ny-60),"0",inv))+" Q"+$s($T.Double_ToString((x0-side*60),"0",inv))+","+$s($T.Double_ToString((ny-20),"0",inv))+" "+$s($T.Double_ToString((x0+side*46),"0",inv))+","+$s($T.Double_ToString(ny,"0",inv)));
+thread.Opacity=1;
+}
+else {thread.Opacity=0;}
+line.Fade(GamePage.Hold(m,2180,2300,2380,2620));
+line.ScaleX(1+3*GamePage.Part(m,2180,2380),1);
+}));
+}
+ FxWater(e,who){
+this.Begin("#D00A2230","#F6030A10");
+let rnd=new Random();
+let c=new Point(GamePage.Mid.X,560),me=this.SeatPos(e.Seat);
+let lily=this.Bits(9,rnd,((i)=>GamePage.Vec(60+rnd.Next(50),["M50,50 L96,38 C98,70 78,96 48,96 C18,94 2,70 4,46 C8,20 30,4 54,4 C76,6 90,18 94,28Z|#2E6B4A|#6FB58A|2","M50,50 L14,30 M50,50 L40,92 M50,50 L78,82 M50,50 L48,8|-|#5A9E78|1.5"])));
+let wave=$L.ToArray($L.Select($L.Range(0,9),((i)=>this.Hid($init(new Ellipse(),$o1=>{$o1.Width=760;$o1.Height=760;$o1.Stroke=Theme.B(i%2===0?"#9FDCF0":"#5FA9C4");$o1.StrokeThickness=4;}),c))));
+let drop=this.Hid(GamePage.Vec(46,["M50,2 C66,34 84,52 84,68 C84,88 68,98 50,98 C32,98 16,88 16,68 C16,52 34,34 50,2Z|#BFEAF8"]),c);
+let shine=this.Hid(this.Glow(Theme.B("#7FD0EC"),760),c);
+let man="M50,6 C60,6 66,14 65,25 C64,33 60,37 59,41 C76,46 86,58 88,100 H12 C14,58 24,46 41,41 C40,37 36,33 35,25 C34,14 40,6 50,6Z";
+let men=$L.ToArray($L.Select([(-190),190,0],((x)=>({X:x,S:this.Hid(GamePage.Vec(x===0?300:240,[$s(man)+"|#F2081218|#5FA9C4|0.8","M42,26 H47 M53,26 H58|-|#9FF0FF|2.4"]),c),R:this.Hid(GamePage.Vec(x===0?300:240,[$s(man)+"|#70081218"]),c)}))));
+let eye=this.Hid(GamePage.Vec(170,["M4,50 C26,18 74,18 96,50 C74,82 26,82 4,50Z|#E6F8FF|#5FA9C4|2","M50,28 a22,22 0 1 1 -0.1,0Z|#17607C","M50,39 a11,11 0 1 1 -0.1,0Z|#04141C"]),new Point(GamePage.Mid.X,210));
+return this.Go(e,who,3200,1400,"260:特效_水滴 1500:特效_水滴 2150:檔案打開",((m)=>{
+let end=1-GamePage.Part(m,2850,3150);
+drop.At(new Point(c.X,(-40)+600*Math.pow(GamePage.Part(m,60,330),2)));
+drop.Fade(m<330?1:0);
+shine.Fade(0.35*GamePage.Part(m,300,700)*end);
+shine.ScaleX(1.4,0.45);
+for(let i=0;i<9;i++){
+let a=i<4?330+i*190:1450+(i-4)*210,x=GamePage.Part(m,a,a+1250);
+wave[i].ScaleX(0.05+1.35*x,(0.05+1.35*x)*0.34);
+wave[i].Fade(x>0?0.85*(1-x):0);
+}
+for(let i=0;i<lily.length;i++){
+let q=lily[i];
+q.S.At(new Point(60+i*130+Math.sin(m/700+q.W)*16,690+q.R*120+Math.cos(m/520+q.W)*6));
+q.S.ScaleX(1,0.5);
+q.S.Rot(0);
+q.S.Fade(0.9*GamePage.Part(m,150,600)*end);
+}
+for(let q of $it(men)){
+let a=q.X===0?1700:1480,u=GamePage.Ease(GamePage.Part(m,a,a+520));
+let h=q.X===0?300:240;
+q.S.Fade(u*end);
+q.S.At(new Point(c.X+q.X,c.Y-h/2+34+130*(1-u)));
+q.R.Fade(0.6*u*end);
+q.R.At(new Point(c.X+q.X+Math.sin(m/130)*3,c.Y+h*0.22+40));
+q.R.ScaleX(1,(-0.45));
+}
+eye.Fade(GamePage.Hold(m,2080,2200,2750,3050));
+eye.ScaleX(1,Math.max(0.04,GamePage.Ease(GamePage.Part(m,2100,2320))));
+}),(-40));
+}
+ FxPress(e,who){
+this.Begin("#D0101214","#F8040405");
+let rnd=new Random();
+let t=this.SeatPos(e.Target);
+let cut=[({W:1240,X:0.47,Y:0.36,Bar:70,At:1150}),({W:2050,X:0.42,Y:0.285,Bar:170,At:1560}),({W:3500,X:0.405,Y:0.262,Bar:300,At:1930})];
+let Shut=2420;
+let face=$L.ToArray($L.Select(cut,((q)=>this.Hid((CardArt.Art("角色_戴笠",q.W,q.W*1.5)??new Canvas()),GamePage.Mid))));
+let edge=this.Cover($init(new RadialGradientBrush(),$o1=>{{let $p2=$o1.GradientStops;$p2.Add(new GradientStop(Color.FromArgb(40,8,0,0),0));$p2.Add(new GradientStop(Color.FromArgb(70,14,0,0),0.45));$p2.Add(new GradientStop(Color.FromArgb(235,4,0,0),1));}}));
+let red=this.Cover(Theme.B("#B01018"));
+let top=this.Hid($init(new Rectangle(),$o1=>{$o1.Width=1160;$o1.Height=460;$o1.Fill=Brushes.Black;}),new Point(570,(-230)));
+let low=this.Hid($init(new Rectangle(),$o1=>{$o1.Width=1160;$o1.Height=460;$o1.Fill=Brushes.Black;}),new Point(570,1090));
+let file=(()=>{
+let g=$init(new Canvas(),$o1=>{$o1.Width=190;$o1.Height=236;});
+g.Children.Add($init(new Border(),$o1=>{$o1.Width=190;$o1.Height=236;$o1.Background=new LinearGradientBrush(GamePage.Hex("#2A2D33"),GamePage.Hex("#0C0D10"),new Point(0,0),new Point(1,1));$o1.BorderBrush=Theme.B("#5A6068");$o1.BorderThickness=new Thickness(2);$o1.CornerRadius=new CornerRadius(5);}));
+Theme.At($init(new Border(),$o1=>{$o1.Width=70;$o1.Height=16;$o1.Background=Theme.B("#3A3E46");$o1.CornerRadius=new CornerRadius(5,5,0,0);}),14,(-14),g);
+let s=$init(new Border(),$o1=>{$o1.Child=Theme.Text("極密",38,Theme.B("#D8383F"),true);$o1.BorderBrush=Theme.B("#D8383F");$o1.BorderThickness=new Thickness(4);$o1.Padding=new Thickness(12,0,12,3);$o1.RenderTransformOrigin=new Point(0.5,0.5);$o1.RenderTransform=new RotateTransform((-12));});
+Theme.At(s,36,84,g);
+return g;
+});
+let glow=this.Hid(this.Glow(Theme.B("#FF2A2A"),460),t);
+let f1=this.Hid(file(),t);
+let f2=this.Hid(file(),t);
+let dust=this.Bits(12,rnd,((i)=>GamePage.Smoke(150)));
+return this.Go(e,who,3650,1100,"1130:特效_心跳 1540:特效_心跳 1910:特效_心跳重 2720:特效_拍桌 2980:特效_拍桌",((m)=>{
+let bar=0,pulse=0,on=0;
+for(let i=0;i<3;i++){
+let q=cut[i];
+let end=i<2?cut[i+1].At:2530,x=GamePage.Part(m,q.At,end);
+let show=m>=q.At&&m<end;
+face[i].Fade(show?1:0);
+if(!show){continue;}
+let k=0.965+0.05*x+0.05*Math.pow(1-Math.min(1,x*5),3),jolt=Math.sin(x*60)*9*Math.max(0,1-x*5);
+on=1;
+pulse=Math.pow(1-x,2);
+bar=q.Bar*(0.92+0.08*GamePage.Ease(Math.min(1,x*4)));
+face[i].Scale(k);
+face[i].At(new Point(570+(0.5-q.X)*q.W*k+jolt,430+(0.5-q.Y)*q.W*1.5*k));
+}
+let shut=GamePage.Part(m,2420,2520),open=GamePage.Part(m,2540,2700);
+bar+=(432-bar)*shut*shut;
+if(m>=2530){bar=432*(1-GamePage.Ease(open));}
+let lid=m>=1150&&open<1?1:0;
+edge.Opacity=on*(0.9+0.1*pulse);
+red.Opacity=on*(0.03+0.13*pulse);
+top.Fade(lid);
+low.Fade(lid);
+top.At(new Point(570,bar-230));
+low.At(new Point(570,1090-bar));
+glow.Fade(0.45*GamePage.Hold(m,2560,2740,3150,3500));
+let j=0;
+for(let q of $it([({S:f1,A:2590,X:(-44),R:(-9)}),({S:f2,A:2850,X:42,R:7})])){
+let q1=q;
+let x=GamePage.Part(m,q1.A,q1.A+130);
+x=x*x;
+q1.S.Fade(GamePage.Part(m,q1.A,q1.A+40)*(1-GamePage.Part(m,3250,3550)));
+q1.S.Scale(2.4-1.5*x);
+this.Quake(((o)=>q1.S.At(new Point(t.X+q1.X,t.Y+8+o))),m,q1.A+130,260,9);
+q1.S.Rot(q1.R*(3-2*x));
+for(let i=0;i<6;i++){
+let b=dust[j*6+i];
+let y=GamePage.Part(m,q1.A+130,q1.A+800),z=1-Math.pow(1-y,3),g=i*1.047;
+b.S.At(new Point(t.X+q1.X+Math.cos(g)*(90+130*z),t.Y+Math.sin(g)*(70+80*z)));
+b.S.Scale(0.5+z);
+b.S.Fade(y>0?0.55*(1-y):0);
+}
+j++;
+}
+}));
+}
+ FxClues(e,who){
+this.Begin("#F0140E08","#FF080503");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat);
+let cork=this.Full("特效_軟木板");
+let fs=$L.ToArray($L.OrderBy([Func.Lock,Func.Decode,Func.Intercept,Func.Probe,Func.Burn,Func.Transfer,Func.Doc],((x)=>rnd.Next())));
+let ps=[new Point(150,150),new Point(420,110),new Point(720,130),new Point(1000,170),new Point(190,690),new Point(560,720),new Point(960,680)];
+let pin=[];
+for(let i=0;i<7;i++){
+let g=$init(new Canvas(),$o1=>{$o1.Width=130;$o1.Height=200;});
+g.Children.Add($init(new Border(),$o1=>{$o1.Width=130;$o1.Height=200;$o1.Background=Theme.B("#F1E8D4");}));
+Theme.At(CardArt.Plain(fs[i],112),9,9,g);
+Theme.At(GamePage.Vec(26,["M50,6 a40,40 0 1 1 -0.1,0Z|#C8202C","M38,18 a12,12 0 1 1 -0.1,0Z|#80FFFFFF"]),52,(-8),g);
+let s=this.Hid(g,ps[i]);
+s.Rot(rnd.Next((-9),10));
+pin.push(s);
+}
+let way=[0,1,5,2,3,6,4,0];
+let str=$L.ToArray($L.Select($L.Range(0,7),((i)=>{
+let l=$init(new Line(),$o1=>{$o1.X1=ps[way[i]].X;$o1.Y1=ps[way[i]].Y-92;$o1.X2=ps[way[i]].X;$o1.Y2=ps[way[i]].Y-92;$o1.Stroke=Theme.B("#E0303A");$o1.StrokeThickness=3.5;$o1.Opacity=0;});
+this.fx.Children.Add(l);
+return l;
+})));
+let key=this.Hid(CardArt.Back(130),GamePage.Mid);
+let halo=this.Hid(this.Glow(Theme.B("#FFE2A0"),420),GamePage.Mid);
+let mag=this.Hid(GamePage.Vec(330,["M68,68 L95,95|-|#5A3A1C|9","M68,68 L95,95|-|#8A5A2C|4","M42,6 a36,36 0 1 1 -0.1,0Z|#22D8F0FF|#D3A94F|5","M20,30 C24,18 34,12 46,12|-|#B0FFFFFF|3"]),GamePage.Mid);
+return this.Go(e,who,3300,1400,"150:檔案滑入 1400:技能_揭露 2350:抽牌",((m)=>{
+let end=1-GamePage.Part(m,2950,3260);
+cork.Opacity=GamePage.Part(m,0,320)*end;
+for(let i=0;i<7;i++){
+let x=GamePage.Ease(GamePage.Part(m,120+i*90,330+i*90));
+pin[i].Fade(x*end);
+pin[i].Scale(1.4-0.4*x);
+let y=GamePage.Ease(GamePage.Part(m,1300+i*110,1480+i*110));
+let p=ps[way[i]],q=ps[way[i+1]];
+str[i].X2=p.X+(q.X-p.X)*y;
+str[i].Y2=p.Y-92+(q.Y-p.Y)*y;
+str[i].Opacity=(y>0?0.95:0)*end;
+}
+let w=GamePage.Part(m,1250,2300)*6.999;
+let a=Math.trunc(w);
+let s=ps[way[a]],t=ps[way[a+1]];
+let z=GamePage.Ease(w-a);
+let at=new Point(s.X+(t.X-s.X)*z+26,s.Y+(t.Y-s.Y)*z+20);
+let to=GamePage.Ease(GamePage.Part(m,2250,2480));
+mag.At(GamePage.Lerp(at,new Point(GamePage.Mid.X+28,GamePage.Mid.Y+28),to));
+mag.Fade(GamePage.Part(m,1250,1400)*(1-GamePage.Part(m,2750,2950)));
+mag.Scale(0.9+0.35*to);
+let f=GamePage.Ease(GamePage.Part(m,2650,3050));
+key.Fade(GamePage.Part(m,2330,2480)*(1-GamePage.Part(m,3050,3250)));
+key.At(GamePage.Arc(GamePage.Mid,me,f,110));
+key.Scale(1.25-0.6*f);
+halo.Fade(0.7*GamePage.Hold(m,2330,2500,2650,2900));
+}));
+}
+ FxScent(e,who){
+this.Begin("#C8301030","#F40B030C");
+let rnd=new Random();
+let b=new Point(GamePage.Mid.X-330,610),me=this.SeatPos(e.Seat);
+let end0=e.Func!==Func.None&&e.Func!==Func.Return?e.Func:Func.Intercept;
+let list=$L.ToList($L.Take($L.Where([Func.Burn,Func.Lock,Func.Decode,Func.Lure,Func.Expose,Func.Transfer],((f)=>f!==end0)),5));
+list.push(end0);
+let cards=$L.ToArray($L.Select(list,((f)=>this.Hid(CardArt.Plain(f,210),GamePage.Mid))));
+let halo=this.Hid(this.Glow(Theme.B("#F0A0E0"),700),GamePage.Mid);
+let bottle=this.Hid(GamePage.Vec(270,["M24,42 C24,36 30,34 36,34 H64 C70,34 76,36 76,42 L82,88 C82,95 76,97 70,97 H30 C24,97 18,95 18,88Z|#66F6D8F0|#D0FFFFFF|1.6","M21,62 H79 L82,88 C82,94 76,96 70,96 H30 C24,96 18,94 18,88Z|#C8D0489C","M42,22 H58 V34 H42Z|#D3A94F","M38,10 H62 V22 H38Z|#F0DDAE|#8A6A2C|1.5","M62,14 C76,10 90,14 92,24 C90,32 78,30 66,20Z|#B8862E","M28,46 C26,60 26,74 28,86|-|#A0FFFFFF|3"]),b);
+let mist=this.Bits(20,rnd,((i)=>{
+let g=$init(new Grid(),$o1=>{$o1.Width=260;$o1.Height=260;});
+g.Children.Add($init(new Ellipse(),$o1=>{$o1.Width=210;$o1.Height=210;$o1.Fill=new RadialGradientBrush(GamePage.Hex(i%2===0?"#70F08CD0":"#70B07CF0"),GamePage.Hex("#00F08CD0"));$o1.HorizontalAlignment=HorizontalAlignment.Center;$o1.VerticalAlignment=VerticalAlignment.Center;}));
+g.Children.Add(GamePage.Smoke(250,0.6));
+return g;
+}));
+let dew=this.Bits(30,rnd,((i)=>$init(new Ellipse(),$o1=>{$o1.Width=3+i%3*2;$o1.Height=3+i%3*2;$o1.Fill=Theme.B("#FFE6FA");})));
+return this.Go(e,who,3000,1300,"300:特效_噴霧 1300:特效_噴霧 2150:翻開角色",((m)=>{
+let end=1-GamePage.Part(m,2650,2950);
+bottle.Fade(GamePage.Part(m,80,320)*(1-GamePage.Part(m,1900,2200)));
+bottle.Rot((-6)-5*Math.sin(3.1415926535897931*GamePage.Part(m,300,480))-5*Math.sin(3.1415926535897931*GamePage.Part(m,1300,1480)));
+let noz=new Point(b.X+70,b.Y-108);
+for(let i=0;i<20;i++){
+let q=mist[i];
+let a=(i<8?320:1310)+q.P*260,x=GamePage.Part(m,a,a+1500),y=1-Math.pow(1-x,2.4);
+q.S.At(new Point(noz.X+(GamePage.Mid.X-noz.X+Math.cos(q.A)*260)*y,noz.Y+(GamePage.Mid.Y-noz.Y+Math.sin(q.A)*170)*y));
+q.S.Scale(0.15+1.25*y);
+q.S.Rot(q.W*57+x*50);
+q.S.Fade(x>0?0.8*Math.sin(3.1415926535897931*Math.min(1,x*1.02))*end:0);
+}
+for(let q of $it(dew)){
+let a=(q.P<0.4?300:1300)+q.P*120,x=GamePage.Part(m,a,a+620);
+q.S.At(new Point(noz.X+420*x*q.V,noz.Y+(q.R-0.6)*300*x+110*x*x));
+q.S.Fade(x>0?1-x:0);
+}
+let k=GamePage.Part(m,1350,2150)*5;
+let now=Math.min(5,Math.trunc(k));
+let fr=k-now;
+let show=fr>0.5?Math.min(5,now+1):now;
+for(let i=0;i<6;i++){
+cards[i].Fade(m>1300&&i===show?GamePage.Part(m,1300,1500)*end:0);
+cards[i].ScaleX(now===5?1:Math.max(0.04,Math.abs(Math.cos(fr*3.1415926535897931))),1);
+}
+halo.Fade(0.6*GamePage.Hold(m,2100,2260,2500,2850));
+if(now===5){cards[5].Scale(1+0.1*Math.sin(3.1415926535897931*GamePage.Part(m,2150,2450)));}
+}));
+}
+ FxFist(e,who){
+this.Begin("#C0201812","#F4070504");
+let rnd=new Random();
+let me=this.SeatPos(e.Seat),c=new Point(GamePage.Mid.X,520);
+let H1=1660,H2=2240,FW=430,FH=842,Lift=2760;
+let desk=this.Hid(this.Glow(Theme.B("#8A5C34"),1600),c);
+let crack=this.Hid((CardArt.Art("特效_震裂",1420,1079)??new Canvas()),c);
+let heat=this.Hid(this.Glow(Theme.B("#FF7A1E"),620),c);
+let card=this.Hid(CardArt.Plain(Func.Expose,190),c);
+let shade=this.Hid(this.Glow(Theme.B("#FF000000"),760),c);
+let ring=$L.ToArray($L.Select([0,1],((i)=>this.Hid($init(new Ellipse(),$o1=>{$o1.Width=900;$o1.Height=420;$o1.Stroke=Theme.B("#FFE2B8");$o1.StrokeThickness=9;}),c))));
+let dust=this.Bits(22,rnd,((i)=>GamePage.Smoke(230)));
+let chunk=this.Bits(34,rnd,((i)=>GamePage.Vec(14+rnd.Next(30),["M14,30 L46,6 L88,24 L94,62 L58,94 L18,78Z|"+$s((i%3===0?"#5A3C22":i%3===1?"#3A2614":"#24180D")),"M14,30 L46,6 L88,24 L52,40Z|#7E5A36"])));
+let ghost=$L.ToArray($L.Select($L.Range(0,3),((i)=>this.Hid((CardArt.Art("特效_鐵拳",430,842)??new Canvas()),c))));
+let fist=this.Hid((CardArt.Art("特效_鐵拳",430,842)??$init(new Canvas(),$o1=>{$o1.Width=430;$o1.Height=842;})),c);
+let spark=this.Bits(60,rnd,((i)=>$init(new Ellipse(),$o1=>{$o1.Width=3+i%4;$o1.Height=3+i%4;$o1.Fill=Theme.B(i%3===0?"#FFFFFF":"#FFB84A");})));
+let flash=this.Cover(Theme.B("#FFE6C0"));
+let shake=new TranslateTransform();
+let zoom=new ScaleTransform(1,1,570,430);
+this.fx.RenderTransform=$init(new TransformGroup(),$o1=>{{let $p2=$o1.Children;$p2.Add(zoom);$p2.Add(shake);}});
+let high=((m)=>m<1550?760-330*GamePage.Ease(GamePage.Part(m,1080,1330))+120*GamePage.Ease(GamePage.Part(m,1330,1550)):m<1660?550*(1-Math.pow(GamePage.Part(m,1550,1660),2.6)):m<1790?0:m<2120?610*GamePage.Ease(GamePage.Part(m,1790,2120)):m<2240?610*(1-Math.pow(GamePage.Part(m,2120,2240),2.8)):980*Math.pow(GamePage.Part(m,2760,3090),1.7));
+return this.Go(e,who,3750,1100,"1000:特效_蓄力 1645:特效_鐵拳 2225:特效_鐵拳重 3080:交牌",((m)=>{
+let end=1-GamePage.Part(m,3400,3700),a=GamePage.Part(m,1660,2180),b=GamePage.Part(m,2240,2940),up=high(m),go=GamePage.Ease(GamePage.Part(m,3060,3480));
+desk.Fade(0.85*GamePage.Ease(GamePage.Part(m,950,1200))*end);
+let q1=a>0&&a<1?Math.sin(a*46)*13*Math.pow(1-a,2):0,q2=b>0&&b<1?Math.sin(b*58)*24*Math.pow(1-b,2):0;
+shake.Y=q1+q2;
+shake.X=(q1+q2)*0.45;
+zoom.ScaleX=zoom.ScaleY=1+Math.max(a>0?0.035*Math.pow(1-a,2):0,b>0?0.06*Math.pow(1-b,2):0);
+fist.Fade(m>1080&&up<960?1:0);
+fist.At(new Point(c.X+6,c.Y-421+142-up));
+fist.Rot((-3)+3*Math.min(1,up/400));
+let fast=m>1570&&m<1660||m>2140&&m<2240?1:0;
+for(let i=0;i<3;i++){
+ghost[i].Fade(fast*(0.34-0.09*i));
+ghost[i].At(new Point(c.X+6,c.Y-421+142-up-70*(i+1)));
+}
+shade.Fade(m>1080?0.75*Math.max(0,1-up/620)*end:0);
+shade.ScaleX(0.55+up/1100,0.34+up/1900);
+crack.Fade(a>0?end:0);
+crack.Scale(b>0?0.74+0.3*GamePage.Ease(Math.min(1,b*9)):0.42+0.32*GamePage.Ease(Math.min(1,a*8)));
+heat.Fade(b>0?0.75*Math.pow(1-b,1.4)+0.22*end:0.5*(a>0?1-a:0));
+let fall=GamePage.Part(m,1120,1300);
+card.Fade(GamePage.Part(m,1120,1190)*(1-GamePage.Part(m,3440,3640)));
+card.Scale((1.7-0.7*fall*fall)*(1-0.14*GamePage.Ease(Math.min(1,b*9)))*(1-0.4*go));
+card.At(GamePage.Arc(c,me,go,120));
+card.Rot(7-4*(b>0?1:0)-360*go);
+flash.Opacity=Math.max(a>0?0.28*(1-GamePage.Part(m,1660,1770)):0,b>0?0.55*(1-GamePage.Part(m,2240,2410)):0);
+for(let i=0;i<2;i++){
+let y=i===0?GamePage.Part(m,1660,2020):GamePage.Part(m,2240,2720),z=1-(1-y)*(1-y);
+ring[i].Fade(y>0?0.8*(1-y):0);
+ring[i].Scale(0.15+(i===0?0.75:1.35)*z);
+}
+for(let i=0;i<dust.length;i++){
+let s=i<8;
+let y=s?a:GamePage.Part(m,2240,3240),z=1-Math.pow(1-y,3),g=i*2.4;
+let q=dust[i];
+q.S.At(new Point(c.X+Math.cos(g)*(110+(s?220:420)*z),c.Y+30+Math.sin(g)*(50+(s?90:170)*z)-60*y));
+q.S.Scale(0.4+(s?0.8:1.5)*z);
+q.S.Rot(q.W*57+y*40);
+q.S.Fade(y>0?(s?0.5:0.7)*Math.pow(1-y,1.3):0);
+}
+for(let i=0;i<chunk.length;i++){
+let s=i<10;
+let y=s?GamePage.Part(m,1660,2220):GamePage.Part(m,2240,3190);
+let q=chunk[i];
+let dx=Math.cos(q.A)*(s?300:560)*q.V,h=(s?260:470)*q.V;
+q.S.At(new Point(c.X+Math.sign(dx)*90+dx*y,c.Y+20-h*4*y*(1-y)*0.9+190*y*y*(0.4+q.R)));
+q.S.Rot(q.W*57+900*y*(q.V-0.9));
+q.S.Scale(1+0.5*Math.sin(y*3.14));
+q.S.Fade(y>0&&y<1?Math.min(1,(1-y)*4):0);
+}
+for(let i=0;i<spark.length;i++){
+let s=i<20;
+let y=s?GamePage.Part(m,1660,2020):GamePage.Part(m,2240,2800),z=1-(1-y)*(1-y);
+let q=spark[i];
+q.S.At(new Point(c.X+Math.cos(q.A)*(s?300:520)*z*q.V,c.Y+30-Math.abs(Math.sin(q.A))*(s?200:360)*z*q.V+260*y*y));
+q.S.Fade(y>0?1-y:0);
+}
+}));
 }
  static VX=570;
  static Tint(r){
@@ -7676,12 +9416,12 @@ if(tt!=null){tt.X=Math.sin(x*30)*10*(1-x);}
 }),false));
 flash.Kill();
 for(let k of $it(sparks)){k.S.Kill();}
-this.Smoke(p,rnd);
+this.Smoke$1(p,rnd);
 (await Anim.Wait(70+rnd.Next(90)));
 }
 return (await this.Curtain());
 }
- async Smoke(p,rnd){
+ async Smoke$1(p,rnd){
 let b=new RadialGradientBrush(Color.FromArgb(90,200,205,210),Color.FromArgb(0,200,205,210));
 let s=this.Put($init(new Ellipse(),$o1=>{$o1.Width=90;$o1.Height=90;$o1.Fill=b;$o1.Tag="shot";}),p,0.4);
 let dx=rnd.Next((-20),21);
@@ -7694,30 +9434,20 @@ s.Kill();
 }
  static BulletHole(rnd){
 let g=$init(new Canvas(),$o1=>{$o1.Width=260;$o1.Height=260;$o1.Tag="shot";});
-let c=130;
-let at=((a,r)=>new Point(130+Math.cos(a)*r,130+Math.sin(a)*r));
-let fade=((alpha,r)=>$init(new RadialGradientBrush(),$o1=>{$o1.MappingMode=BrushMappingMode.Absolute;$o1.Center=new Point(130,130);$o1.GradientOrigin=new Point(130,130);$o1.RadiusX=r;$o1.RadiusY=r;{let $p2=$o1.GradientStops;$p2.Add(new GradientStop(Color.FromArgb(alpha,238,245,248),0.1));$p2.Add(new GradientStop(Color.FromArgb(Math.trunc((alpha*0.55)),225,235,240),0.5));$p2.Add(new GradientStop(Color.FromArgb(0,215,228,234),1));}}));
-g.Children.Add($init(new Ellipse(),$o1=>{$o1.Width=74;$o1.Height=74;$o1.Fill=new RadialGradientBrush(Color.FromArgb(120,226,234,238),Color.FromArgb(0,226,234,238));}));
-Canvas.SetLeft(g.Children[0],93);
-Canvas.SetTop(g.Children[0],93);
-let n=30+rnd.Next(7);
-for(let i=0;i<n;i++){
-let major=rnd.Next(4)===0;
-let a=(i+rnd.NextDouble()*0.9)*3.1415926535897931*2/n,len=major?72+rnd.NextDouble()*50:22+rnd.NextDouble()*32,half=(major?1.25:0.8)/9,bend=(rnd.NextDouble()-0.5)*0.05;
-g.Children.Add($init(new Polygon(),$o1=>{$o1.Points=$init(new PointCollection(),$o2=>{$o2.Add(at(a-half,9));$o2.Add(at(a+bend,len));$o2.Add(at(a+half,9));});$o1.Fill=fade(major?235:190,len*1.05);}));
-if(!major||rnd.Next(2)===0){continue;}
-let r0=len*(0.35+rnd.NextDouble()*0.2),a1=a+(rnd.Next(2)===0?0.2:(-0.2));
-g.Children.Add($init(new Line(),$o1=>{$o1.X1=at(a,r0).X;$o1.Y1=at(a,r0).Y;$o1.X2=at(a1,len*0.86).X;$o1.Y2=at(a1,len*0.86).Y;$o1.Stroke=fade(150,len);$o1.StrokeThickness=0.8;}));
+let s=350+rnd.Next(90);
+let i=CardArt.Art("特效_彈孔"+(1+rnd.Next(3)),s,s);
+if(i==null){
+let o=$init(new Ellipse(),$o1=>{$o1.Width=20;$o1.Height=20;$o1.Fill=Brushes.Black;});
+Canvas.SetLeft(o,120);
+Canvas.SetTop(o,120);
+g.Children.Add(o);
+return g;
 }
-for(let i=0;i<34;i++){
-let a=rnd.NextDouble()*3.1415926535897931*2,r=9+Math.pow(rnd.NextDouble(),1.6)*15,s=2+rnd.NextDouble()*3.6;
-let q=at(a,r);
-let v=(150+rnd.Next(100));
-g.Children.Add($init(new Polygon(),$o1=>{$o1.Points=$init(new PointCollection(),$o2=>{$o2.Add(new Point(q.X+Math.cos(a)*s,q.Y+Math.sin(a)*s));$o2.Add(new Point(q.X+Math.cos(a+2)*s*0.7,q.Y+Math.sin(a+2)*s*0.7));$o2.Add(new Point(q.X+Math.cos(a+4)*s*0.8,q.Y+Math.sin(a+4)*s*0.8));});$o1.Fill=new SolidColorBrush(Color.FromArgb(Math.trunc((200-(r-9)*8)),v,Math.min(255,v+6),Math.min(255,v+9)));}));
-}
-let pts=new PointCollection();
-for(let i=0;i<18;i++){pts.Add(at(i*3.1415926535897931*2/18,8.6+rnd.NextDouble()*2.4));}
-g.Children.Add($init(new Polygon(),$o1=>{$o1.Points=pts;$o1.Fill=Brushes.Black;$o1.Stroke=Theme.B("#B0F4F8FA");$o1.StrokeThickness=0.9;}));
+i.RenderTransformOrigin=new Point(0.5,0.5);
+i.RenderTransform=new RotateTransform(rnd.Next(360));
+Canvas.SetLeft(i,130-s/2);
+Canvas.SetTop(i,130-s/2);
+g.Children.Add(i);
 return g;
 }
  async FxWipe(seats,e,nv){
@@ -7893,6 +9623,8 @@ $lazy(GamePage,{
  TurnText:()=>Theme.B("#7FB2F5"),
  DeckPos:()=>new Point(445,455),
  DiscardPos:()=>new Point(685,455),
+ iceCut:()=>["M637,362 611,362 604,365 596,374 589,374 585,371 596,392 597,433 603,426 609,411 623,400 628,386 635,375Z","M565,341 562,354 550,361 546,366 545,413 554,420 567,425 576,436 591,442 597,434 595,390 590,384 581,364Z","M502,334 499,344 502,355 508,362 517,382 528,394 535,408 539,412 545,413 543,401 546,386 545,366 550,360 561,355 565,339 556,336 543,340 511,341Z","M568,287 524,290 513,299 497,306 493,310 501,332 513,341 540,340 552,336 562,336 565,338 568,331 569,316Z","M573,270 568,286 570,301 569,330 565,340 588,373 594,374 609,362 639,361 646,358 647,356 635,343 636,324 633,310 628,303 615,293 612,288 612,279 602,273 582,269Z","M556,185 545,192 536,193 527,199 512,202 497,217 472,222 457,237 455,251 471,275 467,286 472,293 489,307 494,308 513,298 524,289 563,288 568,285 571,274 568,245 574,234 571,224 573,213Z","M572,220 574,236 568,248 572,270 580,268 608,274 612,278 613,289 626,302 629,301 627,285 631,281 644,289 653,290 664,282 674,281 689,273 698,273 704,268 704,254 695,252 687,246 675,244 651,229 639,227 631,222 621,223 613,220 596,222 580,218Z","M707,257 705,257 705,267 700,273 688,274 673,282 663,283 655,290 642,289 633,282 628,284 629,303 633,308 636,319 636,344 648,357 675,364 689,364 699,367 716,358 742,330 746,319 746,312 737,296 727,288Z","M638,362 635,376 624,399 627,409 648,423 667,427 676,435 690,430 700,436 708,437 712,441 711,455 715,454 720,448 721,415 726,401 724,396 711,387 708,379 700,373 699,368 690,365 676,365 649,357Z","M591,443 592,452 598,464 602,481 611,476 624,479 639,477 663,478 683,471 693,470 704,464 712,464 710,454 712,444 708,438 698,436 692,431 687,431 677,436 666,427 649,424 629,412 625,407 624,400 610,411 603,427Z","M537,411 537,419 528,432 526,445 515,454 511,462 499,475 500,483 513,503 532,509 542,521 557,531 562,532 566,521 591,500 602,482 592,454 591,443 576,437 564,424Z","M499,345 485,351 471,369 445,384 432,396 422,399 427,413 419,432 419,442 431,467 431,477 434,482 438,482 445,476 453,477 464,483 478,478 492,479 510,462 514,454 526,444 528,430 536,420 536,410 527,394 518,385 509,365 500,353Z","M467,287 449,288 447,290 447,299 443,306 428,320 407,334 401,347 393,353 408,382 420,392 422,397 432,395 444,384 471,368 485,350 499,344 501,331 493,310 472,294Z","M366,177 353,186 342,187 328,197 305,205 293,218 299,233 300,244 318,279 320,299 314,303 314,310 317,311 329,305 341,307 348,317 365,331 385,338 393,352 401,346 405,336 410,331 427,320 443,305 446,300 447,289 452,286 466,286 470,280 470,275 454,250 457,227 455,216 443,207 392,190Z","M367,174 367,177 377,180 394,190 423,201 433,202 449,210 458,219 457,236 471,222 498,216 512,201 525,199 534,193 546,191 555,185 564,154 556,149 545,146 533,135 522,140 510,125 496,114 490,113 477,118 454,116 435,104 429,103 423,107 416,107 412,111 409,120 401,129 401,143 386,158 379,160Z","M626,66 615,92 590,117 579,137 564,154 556,184 573,211 572,218 592,221 612,219 619,222 633,222 641,227 650,228 677,244 686,245 704,254 720,238 727,223 726,209 728,198 722,186 722,180 739,151 736,132 723,122 711,120 703,114 685,112 666,96 655,82Z","M740,149 723,179 723,187 728,196 727,225 718,242 705,254 711,260 727,287 737,295 746,310 746,322 743,329 756,329 764,333 775,322 792,324 805,308 818,298 829,294 834,294 843,299 852,299 861,294 877,294 888,290 895,291 897,286 894,281 875,264 859,242 837,225 826,211 809,196 791,186 775,185 765,176 760,164 751,155Z","M902,309 894,291 886,291 880,294 863,294 851,300 828,295 816,300 806,308 792,325 774,323 765,333 754,329 743,330 716,359 704,364 699,370 709,379 711,386 720,391 726,400 732,403 737,403 754,393 766,392 777,387 792,390 800,396 810,396 823,388 836,386 850,377 863,374 904,356 907,353 894,339 894,326 902,313Z","M907,354 900,359 865,374 851,377 838,386 825,388 812,396 801,397 790,390 776,388 768,392 753,394 739,403 726,402 722,413 720,450 712,457 712,462 725,477 742,490 751,504 756,520 755,543 765,545 771,542 781,532 783,520 791,515 811,515 823,525 829,522 844,522 854,515 872,519 885,498 881,491 886,475 883,454 896,436 895,418 886,403 886,399 900,377 901,367Z","M752,508 742,491 711,464 703,465 695,470 682,472 668,478 621,479 610,477 601,484 592,500 565,524 562,533 562,546 566,576 570,583 624,582 636,575 648,574 666,584 676,584 709,569 721,570 729,566 738,566 744,569 746,556 755,543 756,522Z","M562,534 542,522 531,509 513,504 503,491 499,476 491,480 477,479 470,483 462,483 454,478 444,477 435,483 443,487 446,492 445,497 437,506 435,520 422,535 411,536 405,542 400,556 400,566 394,574 396,589 382,608 378,617 378,623 386,633 424,622 455,627 477,625 488,618 513,620 525,625 549,629 569,590 569,582 563,565Z","M275,437 269,443 276,448 296,500 312,520 316,537 324,547 329,559 340,568 343,575 355,586 358,599 377,622 382,607 396,587 393,576 399,566 400,553 406,539 412,535 421,535 433,522 437,505 445,495 444,489 432,481 430,466 421,449 397,451 386,456 374,456 353,448 326,446 302,434Z","M288,337 283,349 283,366 274,387 275,401 273,412 276,419 276,436 300,433 328,446 355,448 377,456 384,456 399,450 410,451 420,448 418,434 426,415 426,408 420,393 408,383 391,352 390,345 385,339 364,331 337,306 328,306 315,312Z","M1134,482 1127,474 1124,463 1106,437 1088,419 1085,412 1084,398 1069,382 1061,379 1046,364 1042,356 1024,340 1012,338 998,346 985,350 942,346 931,347 907,355 902,366 901,376 887,398 887,403 893,411 896,420 896,439 883,456 886,477 882,485 882,492 885,500 872,521 876,531 887,535 913,527 920,527 929,531 955,530 964,520 980,510 1003,507 1011,511 1025,511 1042,506 1055,494 1073,487 1091,486 1097,489 1104,489 1114,486 1125,486Z","M796,515 787,517 783,521 781,533 771,543 767,545 755,544 746,558 745,569 755,589 756,598 747,622 728,635 724,641 727,690 720,715 724,733 719,744 725,753 725,765 743,781 762,790 766,795 769,806 773,810 785,815 801,826 807,842 817,853 816,858 809,859 841,859 845,853 852,851 867,832 874,798 873,788 875,782 895,763 894,731 896,720 907,700 908,666 923,630 920,615 921,590 909,573 889,560 882,542 873,528 872,520 861,516 853,516 844,523 831,522 821,525 812,516Z","M744,569 736,566 723,570 711,569 688,581 674,585 664,584 645,574 638,575 622,583 596,584 585,582 570,584 569,592 551,629 556,631 564,641 571,677 580,687 588,691 594,699 594,711 600,721 603,738 625,762 641,756 664,757 676,763 696,756 717,758 724,761 724,752 718,744 723,734 723,725 719,716 727,686 723,643 728,634 747,621 755,600 754,588Z","M562,638 550,629 527,626 515,621 487,619 475,626 466,625 459,627 443,627 431,623 422,623 407,629 389,632 373,645 360,665 360,688 353,706 319,738 319,749 307,759 305,764 311,772 322,772 326,775 324,790 327,797 356,825 368,831 405,831 417,828 462,824 486,828 500,836 511,835 519,842 527,838 541,840 558,831 580,804 594,797 615,778 625,763 603,739 599,720 594,713 594,703 591,695 579,687 571,678Z","M257,443 251,447 245,460 234,466 213,472 187,497 173,502 159,503 150,510 145,532 139,542 139,553 120,575 117,587 133,591 148,599 170,604 188,625 202,622 207,626 219,629 224,634 235,657 237,680 242,684 261,684 274,689 281,697 290,715 304,728 319,737 352,706 359,689 358,672 360,663 373,644 385,633 358,600 355,587 343,576 339,568 328,559 322,545 314,534 309,516 299,507 275,448 268,443Z","M284,342 274,343 245,329 222,323 201,325 182,337 160,342 154,341 146,332 146,342 153,356 157,372 154,379 139,395 137,413 144,431 144,441 152,450 152,460 158,473 160,484 159,503 175,501 187,496 210,473 235,465 245,459 253,444 268,442 274,438 276,421 272,411 274,402 273,388 282,367Z","M119,139 112,150 95,165 91,191 96,199 97,207 108,232 109,248 126,280 132,287 136,300 144,313 146,331 154,340 161,341 183,336 199,325 225,323 244,328 273,342 284,342 314,312 313,303 319,299 318,281 299,243 299,235 293,218 283,213 260,216 245,205 208,193 197,178 175,168 168,157 158,151 156,141 148,136 136,133Z","M161,0 161,14 154,24 156,66 143,88 145,101 138,114 137,132 154,138 158,143 159,151 168,156 175,167 194,175 211,194 247,205 262,216 268,216 276,212 293,216 304,205 326,197 341,187 358,183 378,160 388,156 400,143 400,129 416,107 416,99 409,88 409,72 399,53 389,45 390,29 396,16 397,0Z","M398,0 396,19 391,27 389,43 399,52 410,73 410,89 417,100 418,107 431,102 456,116 479,117 487,113 495,113 504,118 521,139 529,135 535,135 546,146 564,153 578,137 589,117 606,102 621,80 625,66 607,41 606,13 602,0Z","M602,0 606,10 607,39 626,66 655,81 666,95 685,111 702,113 713,120 726,123 735,130 750,121 754,111 765,99 778,96 801,85 810,72 819,71 830,56 840,55 852,45 871,42 885,30 886,10 882,0Z","M886,30 870,43 851,46 842,55 830,57 820,71 808,74 801,86 777,97 766,99 754,112 751,121 736,130 740,148 752,155 760,163 765,175 776,185 791,185 809,195 830,214 838,225 854,236 876,264 899,285 908,277 926,253 930,242 935,236 937,229 936,197 941,182 984,145 990,129 990,119 986,109 980,102 982,84 977,79 983,71 983,64 975,62 955,72 938,55 934,46 918,35Z","M1129,235 1108,212 1080,205 1070,197 1056,192 1049,187 1043,170 1019,159 1013,152 998,150 987,142 971,159 948,175 940,185 936,201 938,220 936,235 924,257 908,278 896,289 896,294 902,307 902,315 895,325 895,340 907,353 933,346 988,349 1014,337 1022,338 1032,345 1039,338 1050,335 1054,331 1063,310 1079,291 1095,284 1120,258 1129,241Z","M862,838 886,828 894,828 910,834 924,833 950,815 966,810 979,810 988,806 1012,786 1022,785 1047,776 1065,760 1101,757 1116,752 1127,744 1137,741 1139,739 1139,660 1105,647 1083,648 1064,642 1053,630 1046,627 1019,629 1009,632 990,618 983,616 969,619 958,618 941,613 922,603 920,613 923,622 923,633 909,665 909,679 906,687 908,699 897,719 895,729 896,763 878,779 874,786 874,802 870,815 869,830Z","M517,859 815,858 817,855 806,842 804,833 797,823 772,810 768,806 765,794 761,790 742,781 722,761 699,756 680,763 674,763 666,758 643,756 626,762 624,768 615,779 595,797 581,804 570,815 558,832 543,840 523,840 520,843 520,852Z","M352,822 352,835 357,853 355,859 517,859 519,854 519,843 509,835 497,836 483,828 454,825 403,832 388,830 372,832 366,831Z","M318,738 290,716 279,695 274,690 264,685 240,684 236,680 237,665 225,637 218,629 208,627 201,622 191,626 186,625 177,612 167,603 149,600 131,591 114,588 102,595 62,591 46,595 32,603 0,605 0,859 137,859 155,827 160,822 185,811 192,804 207,795 218,791 228,791 250,801 286,782 303,767 306,759 317,751 319,747Z","M0,377 0,605 33,602 47,594 58,591 103,594 117,587 119,575 138,554 138,543 145,530 147,514 158,503 160,487 157,471 152,462 151,449 144,442 143,431 129,420 103,412 88,413 76,404 52,401 19,385 11,379Z","M0,196 0,377 10,378 51,400 75,403 91,413 102,411 128,419 142,428 137,417 138,397 140,391 154,378 156,367 145,341 144,315 136,302 132,288 125,280 109,249 107,231 90,190 94,167 80,174 68,177 33,201 25,199 11,200 7,196Z","M161,0 0,0 0,196 7,195 13,200 18,198 34,200 65,178 93,167 100,158 111,150 119,138 137,132 138,111 144,103 143,86 155,67 153,26 161,12Z","M882,0 887,11 885,19 886,29 917,34 932,43 938,54 954,71 961,70 976,61 984,63 991,52 1009,47 1013,38 1024,30 1035,17 1043,14 1052,14 1060,0Z","M1061,0 1052,15 1036,17 1024,31 1014,38 1007,49 993,52 987,57 984,63 984,70 978,77 983,84 980,100 988,111 991,121 987,141 993,147 1012,151 1022,160 1043,169 1046,172 1047,181 1051,188 1068,195 1082,205 1109,212 1131,237 1139,240 1139,0Z","M1131,237 1121,258 1096,284 1075,296 1064,310 1055,331 1050,336 1039,339 1032,346 1061,378 1069,381 1084,397 1087,416 1106,436 1125,463 1128,474 1139,484 1139,241Z","M1139,659 1139,485 1136,483 1102,490 1088,486 1072,488 1056,494 1046,505 1028,511 1012,512 998,507 979,511 969,517 954,531 927,531 921,528 912,528 891,535 884,535 875,531 881,539 889,559 914,577 922,591 922,602 943,613 961,618 989,617 997,621 1008,631 1044,626 1054,630 1069,644 1079,647 1108,647Z","M356,851 352,838 350,819 332,804 325,795 325,775 323,773 312,773 305,765 287,782 253,801 246,801 233,793 224,791 210,794 186,811 161,822 154,830 138,859 355,859Z","M1139,740 1125,746 1118,752 1100,758 1067,760 1060,764 1050,775 1040,780 1010,788 986,808 977,811 964,811 949,816 923,834 912,835 896,829 880,830 863,838 852,852 845,854 842,859 1139,859Z"],
+ Mid:()=>new Point(570,330),
  RoleTints:()=>["#A8463F","#3F8FA8","#7A5C3A","#C9A227","#8E7CC3","#C2577A","#7FA6A0","#5B6F8C","#8B1E2D","#4A4E69","#B5762A","#5E7F9B","#B0406A","#A67C37","#6A4C93","#7B4B3A","#3E8E5A","#7D1D3F","#4F9D9D","#C49A2C","#5C9E8B","#4B6584","#A9713C","#B565A7","#6C7A89"]});
 class GamePage_Sprite{
  E=null;
@@ -8116,7 +9848,7 @@ Theme.At(Theme.Text("結算方向",15,Theme.Brass,true),1046,296,this.body);
 this.Points(22,136,760,20,["牌桌上會標示每張牌是第幾張打出的，最後一張標著「先生效」。","例子：識破最後打出，所以先生效，把中間那張識破取消；鎖定沒有被擋下，仍然成功。"]);
 Theme.At(HelpPage.Box(666,270),0,362,this.body);
 this.Head("好幾個人都想回應",22,378);
-this.Points(22,426,620,20,["大家同時決定要不要出牌，一次只會打出一張。","同時有人要出牌時，從上一位出牌者的右手邊開始算，先輪到的人先出。","連線時，每次回應有 10 秒可以考慮。"]);
+this.Points(22,426,620,20,["大家同時決定要不要出牌，一次只會打出一張。","同時有人要出牌時，從上一位出牌者的右手邊開始算，先輪到的人先出。","連線時，每次回應的時間由房主設定，時間到當作不回應。"]);
 Theme.At(HelpPage.Box(688,270),688,362,this.body);
 this.Head("功能卡和角色技能",710,378);
 this.Points(710,426,640,20,["角色技能的優先權比功能卡高，不能用【識破】擋下。","例外：鋼鐵特工K的「警覺」可以擋下把牌「當作」其他卡使用的技能，例如預謀、換日、聲東擊西。","截上截發動後，別人再打出的【截獲】搶不走。"]);
@@ -8156,7 +9888,7 @@ Theme.At(HelpPage.Chip($s(k.S)+" "+k.N,Theme.Of$2(k.F),14.5),q,y,this.body);
 q+=52;
 }}
 }
-let n=[["簡易","沒有打醬油的，可以選擇要不要使用角色牌與技能。適合第一次玩。"],["混色牌模式","加入紅黑、藍黑的牌，同時算兩種顏色：既能幫忙湊滿 3 張，也算 1 張黑色情報。"],["專長補給","技能需要特定功能卡的角色，保證抽得到那種牌。開局 3 張一定有 1 張，之後每兩次回合抽牌至少進 1 張。"],["出牌時間（連線）","不限時：只有回應和發動技能限 10 秒。\n標準：每次行動 60 秒。快速：30 秒。\n時間到由電腦代為決定那一次。"],["全玩家自選（連線）","房主可以開放每個人秘密選擇想要的陣營或角色。太多人選同一個時抽籤決定。"],["斷線（連線）","有人斷線時全場暫停並等他回來，房主可以讓電腦暫時接手。用同樣的名字重新加入就能回到座位。"]];
+let n=[["簡易","沒有打醬油的，可以選擇要不要使用角色牌與技能。適合第一次玩。"],["混色牌模式","加入紅黑、藍黑的牌，同時算兩種顏色：既能幫忙湊滿 3 張，也算 1 張黑色情報。"],["專長補給","技能需要特定功能卡的角色，保證抽得到那種牌。開局 3 張一定有 1 張，之後每兩次回合抽牌至少進 1 張。"],["時間（連線）","出牌時間是每回合合計，用完後剩下的動作由電腦完成。回應時間是每次回應別人的時間。兩個都可以選無限制。"],["全玩家自選（連線）","房主可以開放每個人秘密選擇想要的陣營或角色。太多人選同一個時抽籤決定。"],["斷線（連線）","有人斷線時全場暫停並等他回來，房主可以讓電腦暫時接手。用同樣的名字重新加入就能回到座位。"]];
 for(let i=0;i<6;i++){this.Note(i%3*458,218+Math.trunc(i/3)*184,436+(i%3===2?24:0),166,n[i][0],n[i][1]);}
 Theme.At(HelpPage.Box(1376,124),0,588,this.body);
 this.Head("電腦難度",22,600);
@@ -8542,6 +10274,22 @@ class HelpPage_Shot{
  constructor(text,draw){this.Text=text;
 this.Draw=draw;}
 }
+class GamePage_Shard{
+ E=null;
+ Move=new TranslateTransform();
+ Turn=new RotateTransform();
+ C=new Point(0,0);
+ Far=0;
+ Seed=0;
+}
+class GamePage_Bit{
+ S=null;
+ A=0;
+ R=0;
+ V=0;
+ W=0;
+ P=0;
+}
 class Session{
  static room=null;
  static link=null;
@@ -8558,7 +10306,7 @@ return Deck.Load(IOPath.Combine(AppDomain.CurrentDomain.BaseDirectory,"Data",fil
 Session.Leave();
 let r=$init(new Room(single,(()=>Session.LoadDeck("cards.csv"))),$o1=>{$o1.LoadMixed=(()=>Session.LoadDeck("cards_混色.csv"));});
 let o=Settings.Lobby;
-r.Preset(o[0],o[1]===1,o[2]===1,o[3]===1,o[4],o[5]===1,o[6]===1);
+r.Preset(o[0],o[1]===1,o[2]===1,o[3]===1,o[4],o[5]===1,o[6]===1,o[7]);
 let l=r.AddHost(Settings.Name);
 if(!single){r.Listen(port);}
 Session.room=r;
@@ -8642,11 +10390,6 @@ class MenuPage extends Canvas{
  static Box(s,w){
 return $init(new TextBox(),$o1=>{$o1.Text=s;$o1.Width=w;$o1.Height=40;$o1.FontSize=19;$o1.MaxLength=60;$o1.VerticalContentAlignment=VerticalAlignment.Center;$o1.Background=Theme.Ink;$o1.Foreground=Theme.Paper;$o1.CaretBrush=Theme.Paper;$o1.BorderBrush=Theme.Line;$o1.Padding=new Thickness(8,0,8,0);$o1.FontFamily=Theme.Font;});
 }
- Fan(i,x,y,angle){
-i.RenderTransformOrigin=new Point(0.5,0.5);
-i.RenderTransform=new RotateTransform(angle);
-Theme.At(i,x,y,this);
-}
  static Gap(e,top){
 e.Margin=new Thickness(0,top,0,0);
 return e;
@@ -8720,31 +10463,150 @@ Session.Join(h,p,((err)=>{
 if(err!=null){this.status.Text="無法加入房間 "+$s(h)+"\n"+$s(err);}
 }));
 }
+ alive=true;
+ Dispose(){
+this.alive=false;
+}
+ static PickThree(){
+let pool=$L.ToList($L.OrderBy($L.Where([...MenuPage.Looks.keys()],((r)=>!$C.has(MenuPage.last,r))),((r)=>MenuPage.dice.Next())));
+let take=((ok)=>{
+let r=$L.First(pool,((q)=>ok($dg(MenuPage.Looks,q))));
+$C.remove(pool,r);
+return r;
+});
+let l=take(((k)=>k.Face>=0||k.Turn));
+let b=take(((k)=>k.Face<=0||k.Turn));
+let m=take(((k)=>true));
+MenuPage.last=[l,m,b];
+return MenuPage.last;
+}
+ Standoff(){
+let who=MenuPage.PickThree();
+let side=[Faction.Lurker,Faction.Bystander,Faction.Bureau];
+let hue=["#C8202C","#B98A2E","#1E62C0"],glow=["#FF5A5F","#FFD27A","#6FB1FF"];
+let art=$init(new Canvas(),$o1=>{$o1.Width=1440;$o1.Height=860;$o1.IsHitTestVisible=false;});
+this.Children.Add(art);
+let slide=$arr(3,null);
+let zoom=$arr(3,null);
+let seams=[];
+let inv=CultureInfo.InvariantCulture;
+let pt=((x,y)=>$s($T.Double_ToString(x,"0",inv))+","+$s($T.Double_ToString(y,"0",inv)));
+for(let i=0;i<3;i++){
+let k=$dg(MenuPage.Looks,who[i]);
+let a0=MenuPage.SeamT[i],a1=MenuPage.SeamT[i+1],b0=MenuPage.SeamB[i],b1=MenuPage.SeamB[i+1],faceY=268,mid=(a0+a1)/2-(a0-b0)*faceY/860+(i===0?16:i===2?(-24):0),s=Math.max(0.81,Math.min(1.4,288/(k.H*1080))),w=720*s,h=1080*s;
+let flip=k.Turn&&(i===0&&k.Face<0||i===2&&k.Face>0);
+let fx=flip?1-k.X:k.X,x=mid-fx*w,y=Math.min(0,faceY-k.Y*h);
+x=Math.min(x,Math.min(a0,b0));
+x=Math.max(x,Math.max(a1,b1)-w);
+let cell=$init(new Canvas(),$o1=>{$o1.Width=1440;$o1.Height=860;$o1.Clip=Geometry.Parse("M"+$s(pt(a0,0))+" L"+$s(pt(a1,0))+" L"+$s(pt(b1,860))+" L"+$s(pt(b0,860))+"Z");});
+let im=CardArt.Art("角色_"+$s(Names.Of$6(who[i])),w,h);
+if(im==null){continue;}
+zoom[i]=new ScaleTransform(1,1);
+im.RenderTransformOrigin=new Point(fx,k.Y);
+im.RenderTransform=zoom[i];
+let hold=$init(new Canvas(),$o1=>{$o1.Width=w;$o1.Height=h;});
+hold.Children.Add(im);
+if(flip){
+hold.RenderTransformOrigin=new Point(0.5,0.5);
+hold.RenderTransform=new ScaleTransform((-1),1);
+im.RenderTransformOrigin=new Point(k.X,k.Y);
+}
+Theme.At(hold,x,y,cell);
+let tone=ColorConverter.ConvertFromString(hue[i]);
+cell.Children.Add($init(new Rectangle(),$o1=>{$o1.Width=1440;$o1.Height=860;$o1.Fill=new SolidColorBrush(Color.FromArgb(58,tone.R,tone.G,tone.B));}));
+cell.Children.Add($init(new Rectangle(),$o1=>{$o1.Width=1440;$o1.Height=860;$o1.Fill=new LinearGradientBrush($init(new GradientStopCollection(),$o2=>{$o2.Add(new GradientStop(Color.FromArgb(70,6,10,14),0));$o2.Add(new GradientStop(Color.FromArgb(0,6,10,14),0.2));$o2.Add(new GradientStop(Color.FromArgb(0,6,10,14),0.44));$o2.Add(new GradientStop(Color.FromArgb(238,8,13,17),0.68));$o2.Add(new GradientStop(Color.FromArgb(255,8,13,17),0.76));}),new Point(0,0),new Point(0,1));}));
+cell.Children.Add($init(new Rectangle(),$o1=>{$o1.Width=1440;$o1.Height=860;$o1.Fill=new LinearGradientBrush($init(new GradientStopCollection(),$o2=>{$o2.Add(new GradientStop(Color.FromArgb(0,tone.R,tone.G,tone.B),0.6));$o2.Add(new GradientStop(Color.FromArgb(120,tone.R,tone.G,tone.B),1));}),new Point(0,0),new Point(0,1));}));
+slide[i]=new TranslateTransform();
+cell.RenderTransform=slide[i];
+art.Children.Add(cell);
+let tx=(Math.max(0,b0)+b1-(i===2?46:0))/2+9;
+let sp=$init(new StackPanel(),$o1=>{$o1.Width=250;});
+let t1=Theme.Text(Names.Of$3(side[i]),25,Theme.B(glow[i]),true);
+t1.HorizontalAlignment=HorizontalAlignment.Center;
+let t2=Theme.Text(Names.Of$6(who[i]),18,Theme.Paper);
+t2.HorizontalAlignment=HorizontalAlignment.Center;
+sp.Children.Add(t1);
+sp.Children.Add(t2);
+sp.Children.Insert(0,$init(new Border(),$o1=>{$o1.Width=54;$o1.Height=3;$o1.Background=Theme.B(glow[i]);$o1.Margin=new Thickness(0,0,0,8);$o1.HorizontalAlignment=HorizontalAlignment.Center;}));
+Theme.At(sp,tx-125,762,cell);
+}
+for(let i=1;i<3;i++){for(let q of $it([({T:16,A:48,R:255,G:217,B:160}),({T:7,A:112,R:255,G:201,B:138}),({T:2.5,A:255,R:255,G:243,B:220})])){
+let cl=((o)=>Color.FromArgb(Math.trunc((q.A*o)),q.R,q.G,q.B));
+let l=$init(new Line(),$o1=>{$o1.X1=MenuPage.SeamT[i]+2;$o1.Y1=(-4);$o1.X2=MenuPage.SeamB[i]-2;$o1.Y2=864;$o1.StrokeThickness=q.T;$o1.Opacity=0;});
+l.Stroke=new LinearGradientBrush($init(new GradientStopCollection(),$o1=>{$o1.Add(new GradientStop(cl(1),0));$o1.Add(new GradientStop(cl(1),0.6));$o1.Add(new GradientStop(cl(0.12),0.69));$o1.Add(new GradientStop(cl(0.12),0.82));$o1.Add(new GradientStop(cl(0.8),0.92));$o1.Add(new GradientStop(cl(0.8),1));}),new Point(0,0),new Point(0,1));
+art.Children.Add(l);
+seams.push(l);
+}}
+let edge=Color.FromArgb(255,14,22,28);
+this.Children.Add($init(new Path(),$o1=>{$o1.Data=Geometry.Parse("M"+$s(pt(MenuPage.SeamT[3]-46,0))+" L1440,0 L1440,860 L"+$s(pt(MenuPage.SeamB[3]-46,860))+"Z");$o1.Fill=new SolidColorBrush(edge);$o1.IsHitTestVisible=false;}));
+this.Children.Add($init(new Line(),$o1=>{$o1.X1=MenuPage.SeamT[3]-46;$o1.Y1=(-4);$o1.X2=MenuPage.SeamB[3]-46;$o1.Y2=864;$o1.Stroke=Theme.Brass;$o1.StrokeThickness=2.5;$o1.IsHitTestVisible=false;}));
+let white=$init(new Rectangle(),$o1=>{$o1.Width=1440;$o1.Height=860;$o1.Fill=Theme.B("#FFF6E4");$o1.Opacity=0;$o1.IsHitTestVisible=false;});
+art.Children.Add(white);
+this.Enter(art,slide,zoom,seams,white);
+}
+ async Enter(art,slide,zoom,seams,white){
+let from=[(-860),860,(-860)];
+for(let s of $it(slide)){if(s==null){return;}}
+(await Anim.Run(520,((x)=>{
+for(let i=0;i<3;i++){
+let k=1-Math.pow(1-Math.min(1,Math.max(0,x*1.25-i*0.12)),3);
+slide[i].Y=from[i]*(1-k);
+}
+}),false));
+(await Anim.Run(420,((x)=>{
+white.Opacity=0.38*Math.max(0,1-x*3);
+let k=Math.sin(x*34)*9*(1-x)*(1-x);
+for(let i=0;i<3;i++){slide[i].X=k*(i===1?(-1):1);}
+for(let s of $it(seams)){s.Opacity=Math.min(1,x*4);}
+}),false));
+let sparks=$L.ToList($L.Select($L.Range(0,26),((i)=>{
+let q=$init(new Ellipse(),$o1=>{$o1.Width=2+i%3;$o1.Height=2+i%3;$o1.Fill=Theme.B(i%3===0?"#FFF3C4":"#FFB347");$o1.Opacity=0;});
+art.Children.Add(q);
+return ({E:q,L:1+i%2,P:MenuPage.dice.NextDouble(),D:MenuPage.dice.NextDouble()*80-40,V:0.7+MenuPage.dice.NextDouble()*0.6,W:MenuPage.dice.NextDouble()*6});
+})));
+let turn=0;
+while(this.alive){
+let at=turn;
+(await Anim.Run(12000,((x)=>{
+if(!this.alive){return;}
+let z=1+0.05*(0.5-0.5*Math.cos((at+x)*3.1415926535897931));
+for(let q of $it(zoom)){q.ScaleX=q.ScaleY=z;}
+for(let k of $it(sparks)){
+let p=((at+x)*3*k.V+k.P)%1,y=860-900*p,sx=MenuPage.SeamB[k.L]+(MenuPage.SeamT[k.L]-MenuPage.SeamB[k.L])*(1-y/860);
+Canvas.SetLeft(k.E,sx+k.D*p+Math.sin(p*9+k.W)*9);
+Canvas.SetTop(k.E,y);
+k.E.Opacity=Math.sin(p*3.1415926535897931)*0.85;
+}
+}),false));
+turn++;
+}
+}
  constructor(message){super();this.Background=Theme.Felt;
+this.Standoff();
 let t=Theme.Text("諜戰情報",104,Theme.Paper,true);
 t.FontFamily=Theme.Kai;
-Theme.At(t,92,78,this);
-Theme.At(Theme.Text("潛伏戰線與軍情局的情報攻防",26,Theme.Brass),104,214,this);
-let ver=$init(new Border(),$o1=>{$o1.Child=Theme.Text("版本 "+$s(GameVersion.Text)+"　"+$s("2027-01-01"),20,Theme.InkText,true);$o1.Background=Theme.Brass;$o1.CornerRadius=new CornerRadius(6);$o1.Padding=new Thickness(12,3,12,5);});
-Theme.At(ver,104,258,this);
-this.Fan(CardArt.RoleCard(Role.LaoQiang,230),110,334,(-11));
-this.Fan(CardArt.RoleCard(Role.LaoGui,230),270,306,(-2));
-this.Fan(CardArt.Front($init(new Card(),$o1=>{$o1.Func=Func.Decode;$o1.Color=CardColor.Blue;$o1.Trans=Trans.Cipher;}),230),430,322,8);
-let box=$init(new StackPanel(),$o1=>{$o1.Width=520;});
-Theme.At(box,820,84,this);
+t.IsHitTestVisible=false;
+Theme.At(t,202,560,this);
+let tag=Theme.Text("潛伏戰線與軍情局的情報攻防",24,Theme.B("#F5DCA2"),true);
+tag.IsHitTestVisible=false;
+Theme.At(tag,250,690,this);
+let ver=$init(new Border(),$o1=>{$o1.Child=Theme.Text("版本 "+$s(GameVersion.Text)+"　"+$s("2027-01-01"),16,Theme.InkText,true);$o1.Background=Theme.Brass;$o1.CornerRadius=new CornerRadius(5);$o1.Padding=new Thickness(10,2,10,4);});
+Theme.At(ver,1212,20,this);
+let box=$init(new StackPanel(),$o1=>{$o1.Width=480;});
+Theme.At(box,924,84,this);
 box.Children.Add(MenuPage.Row("你的名字",this.name));
-box.Children.Add(MenuPage.Gap(Theme.Button("單機對戰",(()=>this.Host(true)),Theme.Red,24,520,62),26));
-box.Children.Add(MenuPage.Gap(Theme.Button("建立線上房間",(()=>this.Host(false)),Theme.Blue,24,520,62),14));
+box.Children.Add(MenuPage.Gap(Theme.Button("單機對戰",(()=>this.Host(true)),Theme.Red,24,480,62),26));
+box.Children.Add(MenuPage.Gap(Theme.Button("建立線上房間",(()=>this.Host(false)),Theme.Blue,24,480,62),14));
 box.Children.Add(MenuPage.Gap(MenuPage.Row("房號",this.ip),26));
 
-box.Children.Add(MenuPage.Gap(Theme.Button("加入房間",$m(this,"Join"),Theme.PanelHi,24,520,62),14));
+box.Children.Add(MenuPage.Gap(Theme.Button("加入房間",$m(this,"Join"),Theme.PanelHi,24,480,62),14));
 let books=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
 let menu=(()=>App.Win.Show(new MenuPage(null)));
 box.Children.Add(MenuPage.Gap(books,14));
-let help=Theme.Button("遊戲說明",(()=>App.Win.Show(new HelpPage(menu))),Theme.BrassDark,22,253,52);
+let help=Theme.Button("遊戲說明",(()=>App.Win.Show(new HelpPage(menu))),Theme.BrassDark,22,233,52);
 help.Margin=new Thickness(0,0,14,0);
 books.Children.Add(help);
-books.Children.Add(Theme.Button("角色圖鑑",(()=>App.Win.Show(new CodexPage(menu))),Theme.BrassDark,22,253,52));
+books.Children.Add(Theme.Button("角色圖鑑",(()=>App.Win.Show(new CodexPage(menu))),Theme.BrassDark,22,233,52));
 this.status.Text=(message??"");
 this.status.Height=52;
 box.Children.Add(MenuPage.Gap(this.status,12));
@@ -8753,6 +10615,12 @@ $ev(this.name,"TextChanged",((s,e)=>{
 Settings.Name=$T.String_Trim(this.name.Text);
 }));}
 }
+$lazy(MenuPage,{
+ Looks:()=>new Map([[Role.LiuJie,$init(new MenuPage_Look(),$o1=>{$o1.X=0.5;$o1.Y=0.22;$o1.H=0.27;$o1.Turn=false;})],[Role.DaoFeng,$init(new MenuPage_Look(),$o1=>{$o1.X=0.63;$o1.Y=0.26;$o1.H=0.29;$o1.Face=(-1);})],[Role.Beauty,$init(new MenuPage_Look(),$o1=>{$o1.X=0.53;$o1.Y=0.26;$o1.H=0.3;})],[Role.XiaoBai,$init(new MenuPage_Look(),$o1=>{$o1.X=0.53;$o1.Y=0.28;$o1.H=0.4;})],[Role.XiaoMaGe,$init(new MenuPage_Look(),$o1=>{$o1.X=0.46;$o1.Y=0.15;$o1.H=0.22;})],[Role.EMei,$init(new MenuPage_Look(),$o1=>{$o1.X=0.44;$o1.Y=0.28;$o1.H=0.36;$o1.Face=(-1);})],[Role.JiuJiu,$init(new MenuPage_Look(),$o1=>{$o1.X=0.42;$o1.Y=0.24;$o1.H=0.36;$o1.Face=(-1);})],[Role.Chief,$init(new MenuPage_Look(),$o1=>{$o1.X=0.48;$o1.Y=0.25;$o1.H=0.32;$o1.Face=1;})],[Role.DaiLi,$init(new MenuPage_Look(),$o1=>{$o1.X=0.5;$o1.Y=0.27;$o1.H=0.36;$o1.Face=1;})],[Role.QiBai,$init(new MenuPage_Look(),$o1=>{$o1.X=0.55;$o1.Y=0.27;$o1.H=0.32;$o1.Face=(-1);})],[Role.FuPing,$init(new MenuPage_Look(),$o1=>{$o1.X=0.55;$o1.Y=0.3;$o1.H=0.32;$o1.Face=1;})],[Role.Holmes,$init(new MenuPage_Look(),$o1=>{$o1.X=0.46;$o1.Y=0.2;$o1.H=0.28;$o1.Face=1;})],[Role.Tuxedo,$init(new MenuPage_Look(),$o1=>{$o1.X=0.46;$o1.Y=0.27;$o1.H=0.36;})],[Role.LaoQiang,$init(new MenuPage_Look(),$o1=>{$o1.X=0.51;$o1.Y=0.28;$o1.H=0.36;$o1.Face=(-1);})],[Role.LaoJin,$init(new MenuPage_Look(),$o1=>{$o1.X=0.47;$o1.Y=0.28;$o1.H=0.32;$o1.Face=1;})],[Role.LaoGui,$init(new MenuPage_Look(),$o1=>{$o1.X=0.47;$o1.Y=0.28;$o1.H=0.32;$o1.Face=1;})],[Role.Killer,$init(new MenuPage_Look(),$o1=>{$o1.X=0.48;$o1.Y=0.14;$o1.H=0.2;})],[Role.Perfume,$init(new MenuPage_Look(),$o1=>{$o1.X=0.56;$o1.Y=0.2;$o1.H=0.28;$o1.Face=(-1);})],[Role.Viper,$init(new MenuPage_Look(),$o1=>{$o1.X=0.55;$o1.Y=0.26;$o1.H=0.38;$o1.Face=1;})],[Role.Coder,$init(new MenuPage_Look(),$o1=>{$o1.X=0.5;$o1.Y=0.26;$o1.H=0.28;$o1.Face=1;})],[Role.Beret,$init(new MenuPage_Look(),$o1=>{$o1.X=0.43;$o1.Y=0.22;$o1.H=0.3;$o1.Face=(-1);$o1.Turn=false;})],[Role.SteelK,$init(new MenuPage_Look(),$o1=>{$o1.X=0.45;$o1.Y=0.25;$o1.H=0.32;$o1.Face=(-1);$o1.Turn=false;})],[Role.ShanLing,$init(new MenuPage_Look(),$o1=>{$o1.X=0.36;$o1.Y=0.24;$o1.H=0.3;$o1.Face=1;})],[Role.HuangQue,$init(new MenuPage_Look(),$o1=>{$o1.X=0.44;$o1.Y=0.28;$o1.H=0.36;$o1.Face=(-1);})],[Role.BlackRose,$init(new MenuPage_Look(),$o1=>{$o1.X=0.54;$o1.Y=0.2;$o1.H=0.3;})]]),
+ dice:()=>new Random(),
+ last:()=>[],
+ SeamT:()=>[(-40),327,606,930],
+ SeamB:()=>[(-40),229,508,832]});
 class LobbyPage extends Canvas{
  rows=$init(new StackPanel(),$o1=>{$o1.Width=760;});
  right=$init(new StackPanel(),$o1=>{$o1.Width=400;});
@@ -8770,7 +10638,7 @@ this.$last=m;let host=m.Lobby[m.Seat].Host;
 let now=Variant.All[m.Value];
 let useRoles=!now.Simple||m.Value2===1,mine=!Session.Single&&(m.PickFaction||m.PickRole);
 if(mine&&(m.WantFaction!==Session.WantFaction||m.WantRole!==Session.WantRole)){LobbyPage.SendWant();}
-if(host){Settings.KeepLobby([m.Value,m.Value2,m.Mixed?1:0,m.Supply?1:0,m.Time,m.PickFaction?1:0,m.PickRole?1:0]);}
+if(host){Settings.KeepLobby([m.Value,m.Value2,m.Mixed?1:0,m.Supply?1:0,m.Time,m.PickFaction?1:0,m.PickRole?1:0,m.Reply]);}
 this.rows.Children.Clear();
 this.right.Children.Clear();
 for(let i=0;i<m.Lobby.length;i++){this.rows.Children.Add(this.SeatRow(i,m.Lobby[i],host,i===m.Seat,Math.min(82,(mine?548:640)/m.Lobby.length-8)));}
@@ -8811,26 +10679,28 @@ let su=$init(new CheckBox(),$o1=>{$o1.IsChecked=m.Supply&&useRoles;$o1.IsEnabled
 $ev(su,"Click",((o,e)=>Session.Send($init(new Msg(),$o1=>{$o1.Kind="supply";$o1.Value=su.IsChecked===true?1:0;}))));
 right2.Children.Add(su);
 if(!Session.Single){
-let tm=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.Margin=new Thickness(0,10,0,0);});
+let pick=((word,kind,sec,now2,tip)=>{
+let tm=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.Margin=new Thickness(0,9,0,0);});
 right2.Children.Add(tm);
-let tl=Theme.Text("出牌時間",18,Theme.Dim);
+let tl=Theme.Text(word,16,Theme.Dim);
+tl.Width=72;
 tl.VerticalAlignment=VerticalAlignment.Center;
-tl.Margin=new Thickness(0,0,10,0);
 tm.Children.Add(tl);
-let tw=["不限時","標準","快速"];
-for(let i=0;i<tw.length;i++){
-let k=i;
-let on=m.Time===k;
-let t=Room.Times[k];
-let b=Theme.Button(tw[k],(()=>{
-if(host&&!on){Session.Send($init(new Msg(),$o1=>{$o1.Kind="time";$o1.Value=k;}));}
-}),on?Theme.BrassDark:Theme.PanelHi,16,84,34);
+for(let k of $it([1,2,3,0])){
+let v=k;
+let on=now2===v;
+let b=Theme.Button(sec[v]===0?"無限制":sec[v]+" 秒",(()=>{
+if(host&&!on){Session.Send($init(new Msg(),$o1=>{$o1.Kind=kind;$o1.Value=v;}));}
+}),on?Theme.BrassDark:Theme.PanelHi,15,v===0?68:66,32);
 b.Padding=new Thickness(2,0,2,0);
-b.Margin=new Thickness(0,0,8,0);
+b.Margin=new Thickness(0,0,6,0);
 if(!host){b.IsEnabled=false;}
-b.ToolTip=k===0?"只有回應和發動技能限 "+10+" 秒，其他不限時。":"每次行動 "+t[0]+" 秒，接收、選目標、選牌 "+t[1]+" 秒，選角色、換手牌 "+t[2]+" 秒。\n時間到由電腦代為決定那一次。";
+b.ToolTip=tip(v);
 tm.Children.Add(b);
 }
+});
+pick("出牌時間","time",Room.Turns,m.Time,((v)=>v===0?"自己的回合不倒數。":"每個回合合計 "+Room.Turns[v]+" 秒，等別人回應和播放動畫時不計時。\n時間用完，這回合剩下的動作由電腦完成。\n別人回合時的決定（例如收不收情報）每次 "+Room.Others[v]+" 秒，選角色、換手牌 "+Room.Starts[v]+" 秒。"));
+pick("回應時間","reply",Room.Replies,m.Reply,((v)=>v===0?"回應別人的牌或技能時不倒數。\n等太久時會顯示提示，房主可以請電腦代為決定。":"每次回應別人的牌或技能限 "+Room.Replies[v]+" 秒，時間到當作不回應。"));
 }
 if(!Session.Single){
 let pr=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.Margin=new Thickness(0,10,0,0);});
@@ -9055,6 +10925,7 @@ let l=$L.ToArray($L.Select($T.String_Split(s,[","]),((q)=>{
 let k;
 return $T.Int32_TryParse(q,{get v(){return k;},set v($){k=$;}})?k:0;
 })));
+if(l.length===7){l=$L.ToArray($L.Concat(l,[2]));}
 if(l.length===Settings.Lobby.length&&l[0]>=0&&l[0]<Variant.All.length){Settings.Lobby=l;}
 }
 }catch($e){{}}
@@ -9072,9 +10943,16 @@ $lazy(Settings,{
  Volume:()=>0.6,
  Speed:()=>1,
  TextScale:()=>1,
- Lobby:()=>[2,0,0,0,0,0,0],
+ Lobby:()=>[2,0,0,0,0,0,0,2],
  AutoSkip:()=>true,
  C:()=>CultureInfo.InvariantCulture});
+class MenuPage_Look{
+ X=0;
+ Y=0;
+ H=0;
+ Face=0;
+ Turn=true;
+}
 class Stats{
  static get FilePath(){
 return IOPath.Combine(Settings.Folder,"stats.txt");
@@ -9340,7 +11218,7 @@ class BrokenCard_Piece{
  Edge=[];
 }
 
-Object.assign($types,{AiBrain,Card,Names,Deck,Emotes,GameOverException,PlayerState,Engine,Engine_Item,Engine_Transit,GameVersion,ProbeRecord,GameEvent,Option,Ask,Answer,SeatView,TransitView,StackView,PlayerView,LobbySeat,Msg,Wire,LocalLink,RemoteLink,RoleInfo,Roles,Variant,Room,Room_Seat,Room_In,Room_Stopped,Room_Reply,Anim,Anim_T,App,MainWindow,CardArt,CodexPage,GamePage,GamePage_Sprite,UiExt,HelpPage,HelpPage_Info,HelpPage_Shot,Session,MenuPage,LobbyPage,Settings,Stats,Stats_Record1,Theme,GamePage_BrokenCard,BrokenCard_Piece});
+Object.assign($types,{AiBrain,Card,Names,Deck,Emotes,GameOverException,PlayerState,Engine,Engine_Item,Engine_Transit,GameVersion,ProbeRecord,GameEvent,Option,Ask,Answer,SeatView,TransitView,StackView,PlayerView,LobbySeat,Msg,Wire,LocalLink,RemoteLink,RoleInfo,Roles,Variant,Room,Room_Seat,Room_In,Room_Stopped,Room_Reply,Anim,Anim_T,App,MainWindow,CardArt,CodexPage,GamePage,GamePage_Sprite,UiExt,HelpPage,HelpPage_Info,HelpPage_Shot,GamePage_Shard,GamePage_Bit,Session,MenuPage,LobbyPage,Settings,MenuPage_Look,Stats,Stats_Record1,Theme,GamePage_BrokenCard,BrokenCard_Piece});
 // ---------- 網頁版專用的調整 ----------
 Wire.ToLine = m => JSON.stringify(m, (k, v) => k === 'Seen' ? undefined : v);      // Seen 只有房主端知道，不傳給玩家
 Wire.FromLine = s => $hydrate(Msg, JSON.parse(s));
