@@ -1,4 +1,4 @@
-// 諜戰情報 網頁版 v2.1
+// 諜戰情報 網頁版 v2.2
 (()=>{'use strict';
 const IMAGES=new Set(["情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏戰線,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,藍,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,黑,密電,1,潛伏戰線,抽2,我是臥底\r\n試探,紅,密電,1,軍情局,棄1,我是一個好人\r\n試探,藍,密電,1,軍情局,棄1,我是一個好人\r\n試探,黑,密電,1,軍情局,棄1,我是一個好人\r\n試探,紅,密電,1,軍情局,抽2,我是臥底\r\n試探,藍,密電,1,軍情局,抽2,我是臥底\r\n試探,黑,密電,1,軍情局,抽2,我是臥底\r\n試探,紅,密電,1,打醬油的,棄1,我是一個好人\r\n試探,藍,密電,1,打醬油的,棄1,我是一個好人\r\n試探,黑,密電,1,打醬油的,棄1,我是一個好人\r\n試探,紅,密電,1,打醬油的,抽2,我是臥底\r\n試探,藍,密電,1,打醬油的,抽2,我是臥底\r\n試探,黑,密電,1,打醬油的,抽2,我是臥底\r\n"},ASSETV={"Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"088e31","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
@@ -406,6 +406,8 @@ class AiBrain{
  static EasyMistake=0.4;
  static HardDrive=1.25;
  static HardRevenge=0.3;
+ static MadKill=2.5;
+ static MadReckless=0.6;
  static HardBluff=0.5;
  static NormalSlip=0.08;
  static NormalWit=0.6;
@@ -426,7 +428,10 @@ class AiBrain{
  exposed=false;
  sly=false;
  get Hard(){
-return this.lv===AiLevel.Hard;
+return this.lv>=AiLevel.Hard;
+}
+ get Mad(){
+return this.lv===AiLevel.Mad;
 }
  get Thinks(){
 return this.lv!==AiLevel.Easy;
@@ -614,8 +619,10 @@ return left<=1?t[2]:left===2?t[1]:left===3?t[0]:1;
 let k=this.Num(s,c);
 let b=Math.min(2,k);
 let angry=this.Hard&&s!==this.me&&c===CardColor.Black?0.3*AiBrain.Hurt[b]*Math.min(2,this.grudge[s])*(this.Neutral?0.5:1-this.Ally(s)):0;
-if(this.Neutral){return s===this.me?this.MyMission(c):this.OthersMission(s,c)+(this.RoleOf(this.me)===Role.Viper?0:angry);}
+if(this.Neutral&&s!==this.me&&c===CardColor.Black&&$L.Count(this.Living())===2){return AiBrain.Hurt[b];}
+if(this.Neutral){return s===this.me?this.MyMission(c):this.OthersMission(s,c)+(this.Mad&&c===CardColor.Black&&this.OthersMission(s,c)>=0?0.5*AiBrain.Hurt[b]:0)+(this.RoleOf(this.me)===Role.Viper?0:angry);}
 if(this.lv===AiLevel.Easy&&s!==this.me&&c===CardColor.Black&&k>=2&&!this.MustStop(s)){return (-15);}
+if(this.Mad&&s!==this.me&&c===CardColor.Black){return AiBrain.Hurt[b]*(2.5*this.Foe(s)-this.Ally(s)+0.6*(1-this.Foe(s)-this.Ally(s)))+angry;}
 if(c===CardColor.Black){return s===this.me?(-1.5)*AiBrain.Hurt[b]:AiBrain.Hurt[b]*(this.Foe(s)-this.Ally(s)+0.15*(1-this.Foe(s)-this.Ally(s)))+angry;}
 let mine=(c===CardColor.Red)===(this.v.Identity===Faction.Lurker);
 let x=mine?this.Ally(s)*AiBrain.Win[Math.min(2,k)]*(this.Hard?1.25:1):-(this.Foe(s))*AiBrain.Win[Math.min(2,k)];
@@ -905,7 +912,7 @@ return f===Func.Decode||f===Func.Transfer||f===Func.Swap;
 }
  Extra(plays,spare,hoard,q){
 let o=$L.FirstOrDefault(plays,((x)=>x.Func===Func.Reinforce&&x.Skill===Skill.None));
-if(o!=null&&!(this.lv===AiLevel.Easy&&this.rng.Next(3)===0)){return AiBrain.Use(o,(-1),q);}
+if(o!=null&&this.v.DeckCount+this.v.DiscardCount>=8&&!(this.lv===AiLevel.Easy&&this.rng.Next(3)===0)){return AiBrain.Use(o,(-1),q);}
 if(!spare){return null;}
 o=$L.FirstOrDefault(plays,((x)=>x.Func===Func.Weigh&&x.Skill===Skill.None));
 if(o!=null&&!hoard){
@@ -974,7 +981,7 @@ let b=this.Burn(plays,q);
 if(b!=null){return b;}
 if((x=has(Func.Expose))!=null&&this.v.Stack.length>0&&!(this.Neutral&&this.RoleOf(this.me)===Role.SteelK)){
 let top=this.v.Stack[this.v.Stack.length-1];
-if($C.has(x.Targets,top.Id)&&this.rng.NextDouble()<(this.Hard?0.95:0.7)&&this.Harm(top)>4){return AiBrain.Use(x,top.Id,q);}
+if($C.has(x.Targets,top.Id)&&this.rng.NextDouble()<(this.Mad?1:this.Hard?0.95:0.7)&&this.Harm(top)>4){return AiBrain.Use(x,top.Id,q);}
 }
 if(tr==null){return null;}
 if(q.AtMe){
@@ -995,7 +1002,11 @@ return null;
 }
 if(tr.Card!=null&&(x=has(Func.Swap))!=null){
 let old=this.Expect$1(tr.Card),now=this.Expect$1(this.CardOf(x));
-if(old<(-20)&&now-old>20){return AiBrain.Use(x,(-1),q);}
+if(old<(-20)&&now-old>20||this.Mad&&this.CardOf(x).Has(CardColor.Black)&&now>40&&now-old>40){return AiBrain.Use(x,(-1),q);}
+}
+if(this.Mad&&this.v.Turn===this.me&&tr.Card!=null&&tr.Card.Has(CardColor.Black)&&this.v.Stack.length===0&&(x=has(Func.Lock))!=null){
+let prey=tr.Trans===Trans.Direct?tr.Target:tr.At===tr.Sender?this.NextOf(tr.At,tr.Dir):tr.At;
+if(prey>=0&&$C.has(x.Targets,prey)&&!this.v.Seats[prey].Locked&&!this.v.Seats[prey].Lured&&this.Num(prey,CardColor.Black)>=2&&this.Value$1(prey,tr.Card)>60){return AiBrain.Use(x,prey,q);}
 }
 if(this.v.Stack.length>0&&this.v.Stack[this.v.Stack.length-1].Func===Func.Intercept&&tr.Card==null){return null;}
 if(tr.Card!=null){
@@ -3344,14 +3355,14 @@ class Engine_Transit{
  Known=new Set([]);
 }
 class GameVersion{
- static Number="2.1";
+ static Number="2.2";
  static Date="2027-01-01";
  static get Text(){
-return "v"+$s("2.1");
+return "v"+$s("2.2");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
-const AiLevel=$enum({Easy:0,Normal:1,Hard:2});
+const AiLevel=$enum({Easy:0,Normal:1,Hard:2,Mad:3});
 const Ev=$enum({GameStart:0,TurnStart:1,Draw:2,Reshuffle:3,PlayCard:4,Negated:5,Fizzle:6,Locked:7,Lured:8,Intercepted:9,Returned:10,Decoded:11,Burned:12,ProbeResult:13,ChaosStart:14,Declare:15,Move:16,Refuse:17,Receive:18,Death:19,OutOfIntel:20,GameOver:21,TurnEnd:22,Prepare:23,RoleSet:24,Mulligan:25,Skill:26,Shift:27,Flip:28,Unmask:29,Peek:30,Rescue:31,Reveal:32,Swap:33,Unveil:34,TakeId:35,Reroll:36,Replaced:37,Transferred:38,DocRead:39});
 const AskKind=$enum({Main:0,Respond:1,Receive:2,Discard:3,Role:4,Mulligan:5,Skill:6,Target:7,Pick:8,Choice:9});
 const OptKind=$enum({Play:0,Send:1,EndTurn:2,Yes:3,No:4,Pick:5,Skill:6});
@@ -3523,7 +3534,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="2.1";
+ static Version="2.2";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3582,7 +3593,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="2.1";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="2.2";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -3680,13 +3691,13 @@ return this.Bystander===0;
  static V(n,a,b,c){
 return $init(new Variant(),$o1=>{$o1.Name=n;$o1.Lurker=a;$o1.Bureau=b;$o1.Bystander=c;});
 }
- static Default=0;
+ static Default=2;
  Describe(){
 return "潛伏戰線 "+this.Lurker+"　軍情局 "+this.Bureau+$s((this.Bystander>0?"　打醬油的 "+this.Bystander:""));
 }
 }
 $lazy(Variant,{
- All:()=>[Variant.V("5 人",2,2,1),Variant.V("6 人",2,2,2),Variant.V("6 人簡易",3,3,0),Variant.V("7 人標準",3,3,1),Variant.V("7 人",2,2,3),Variant.V("8 人",3,3,2),Variant.V("9 人",3,3,3)]});
+ All:()=>[Variant.V("4 人",1,1,2),Variant.V("4 人簡易",2,2,0),Variant.V("5 人",2,2,1),Variant.V("6 人",2,2,2),Variant.V("6 人簡易",3,3,0),Variant.V("7 人標準",3,3,1),Variant.V("7 人",2,2,3),Variant.V("8 人",3,3,2),Variant.V("9 人",3,3,3)]});
 class Room{
  static DefaultPort=47800;
  static ResponseSeconds=10;
@@ -3702,7 +3713,7 @@ class Room{
  stop=false;
  seq=0;
  paused=false;
- variant=0;
+ variant=2;
  roles=false;
  mixed=false;
  supply=false;
@@ -3790,7 +3801,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="2.1"){
+if(x.M.Version!=="2.2"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -3848,7 +3859,7 @@ if(t.Kind===SeatKind.Human){
 this.Reject(t.Link,"你已被房主移出房間");
 t.Link=null;
 }
-if(x.M.Value===2||this.single){this.MakeAi(t,Math.max(0,Math.min(2,x.M.Value2)));}
+if(x.M.Value===2||this.single){this.MakeAi(t,Math.max(0,Math.min(3,x.M.Value2)));}
 else {
 t.Kind=SeatKind.Open;
 t.Name=null;
@@ -4168,7 +4179,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="2.1"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="2.2"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -6491,7 +6502,7 @@ let role=this.v.UseRoles?$s((s.Role===Role.None?"蓋伏":$s(Names.Of$6(s.Role))+
 let nm=Theme.Text($s(s.Name)+$s((me?"（你）":"")),18,Theme.Paper,true);
 nm.TextWrapping=TextWrapping.NoWrap;
 Theme.At(nm,tx,5,c);
-let kind=s.Auto?"電腦代打":s.Kind===SeatKind.Ai?"電腦"+$s((s.Level===AiLevel.Easy?"簡單":s.Level===AiLevel.Normal?"普通":"困難")):s.Connected?"":"斷線";
+let kind=s.Auto?"電腦代打":s.Kind===SeatKind.Ai?"電腦"+$s((s.Level===AiLevel.Easy?"簡單":s.Level===AiLevel.Normal?"普通":s.Level===AiLevel.Hard?"困難":"瘋狂")):s.Connected?"":"斷線";
 let kt=Theme.Text(kind,12,s.Connected?Theme.Dim:Theme.Bad);
 kt.TextWrapping=TextWrapping.NoWrap;
 kt.Measure(new Size(200,40));
@@ -8062,7 +8073,7 @@ let opt=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.
 DockPanel.SetDock(opt,Dock.Right);
 if(host&&!s.Host){
 if(!Session.Single){opt.Children.Add(LobbyPage.Pick(s.Kind===SeatKind.Human?"移出":"等待玩家",s.Kind===SeatKind.Open,i,SeatKind.Open,0));}
-for(let l=0;l<3;l++){opt.Children.Add(LobbyPage.Pick(Session.Single?LobbyPage.Levels[l]:"電腦"+$s(LobbyPage.Levels[l]),s.Kind===SeatKind.Ai&&s.Level===l,i,SeatKind.Ai,l));}
+for(let l=0;l<LobbyPage.Levels.length;l++){opt.Children.Add(LobbyPage.Pick(Session.Single?LobbyPage.Levels[l]:"電腦"+$s(LobbyPage.Levels[l]),s.Kind===SeatKind.Ai&&s.Level===l,i,SeatKind.Ai,l));}
 }
 else {opt.Children.Add(Theme.Text(s.Host?"房主":s.Kind===SeatKind.Ai?"電腦・"+$s(LobbyPage.Levels[s.Level]):s.Kind===SeatKind.Human?"玩家":"等待加入",18,Theme.Dim));}
 d.Children.Add(opt);
@@ -8085,7 +8096,7 @@ Theme.At(this.rows,80,160,this);
 Theme.At(this.right,910,160,this);}
 }
 $lazy(LobbyPage,{
- Levels:()=>["簡單","普通","困難"]});
+ Levels:()=>["簡單","普通","困難","瘋狂"]});
 class Settings{
  static TextChanged=null;
  static SetText(k){
