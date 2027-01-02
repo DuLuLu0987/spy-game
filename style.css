@@ -41,3 +41,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0E141A;color:#EFE6D2}
 
 #turn{display:none}
 @media (orientation:portrait) and (pointer:coarse) and (max-width:820px){#turn{position:fixed;inset:0;z-index:99;background:#17262Bf5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;font:17px/1.7 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:#9DB0B3}#turn b{font-size:28px;color:#EFE6D2}}
+
+#say { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 60; box-sizing: border-box; width: min(640px, 100vw); background: #16232a; border: 2px solid #d3a94f; border-top: 0; border-radius: 0 0 12px 12px; padding: 14px 18px 16px; display: flex; flex-wrap: wrap; gap: 10px; font: 18px "Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; }
+#say p { flex: 1 0 100%; margin: 0; color: #f1e8d2; font-weight: 700; }
+#say input { flex: 1 1 180px; min-width: 0; font: inherit; color: #efe6d2; background: #0e141a; border: 1px solid #3c5862; border-radius: 6px; padding: 9px 12px; outline: none; user-select: text; -webkit-user-select: text; }
+#say input:focus { border-color: #d3a94f; }
+#say button { font: inherit; font-weight: 700; color: #f1e8d2; background: #2a424a; border: 1px solid #47606a; border-radius: 7px; padding: 9px 20px; cursor: pointer; }
+#say button.yes { background: #2b62a8; }
