@@ -1,6 +1,6 @@
-// 風聲 網頁版 v4.3
+// 風聲 網頁版 v4.5
 (()=>{'use strict';
-const IMAGES=new Set(["卡背_功能卡.jpg","卡背_角色卡.jpg","卡背_陣營卡.jpg","情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","標題_聲.webp","標題_風.webp","特效_冰裂1.webp","特效_冰裂2.webp","特效_冰裂3.webp","特效_冰霜1.webp","特效_冰霜2.webp","特效_冰霜3.webp","特效_冰霜4.webp","特效_冰霜5.webp","特效_冰霜6.webp","特效_冰面.webp","特效_刀光.webp","特效_卷宗.webp","特效_夜街.webp","特效_布料.webp","特效_彈孔1.webp","特效_彈孔2.webp","特效_彈孔3.webp","特效_煙.webp","特效_燃燒.webp","特效_玻璃片1.webp","特效_玻璃片2.webp","特效_玻璃片3.webp","特效_玻璃片4.webp","特效_玻璃片5.webp","特效_玻璃片6.webp","特效_盾徽.webp","特效_磚牆.webp","特效_結案章.webp","特效_背影1.webp","特效_背影2.webp","特效_軟木板.webp","特效_鏡圈冷.webp","特效_鏡圈金.webp","特效_鐵拳.webp","特效_門.webp","特效_震裂.webp","特效_鱗甲.webp","特效_黃雀現身.webp","特效_黃雀眼神.webp","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","回房_照片","回房_結案","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄車保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","換陣營","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","特效_加密","特效_吊燈","特效_噴霧","特效_對焦","特效_心跳","特效_心跳重","特效_披風","特效_拍桌","特效_撕裂","特效_散牌","特效_時鐘","特效_格擋","特效_殺意","特效_水滴","特效_煙霧","特效_窺視","特效_結霜","特效_縫線","特效_腳步","特效_落子","特效_蓄力","特效_金屬","特效_鎖鏡","特效_鐵拳","特效_鐵拳重","特效_點燃","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開場_氣氛","開場_鼓","開始過場","開局","離開過場","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n"},ASSETV={"Images/卡背_功能卡.jpg":"9f8653","Images/卡背_角色卡.jpg":"734dfd","Images/卡背_陣營卡.jpg":"319168","Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/標題_聲.webp":"111d29","Images/標題_風.webp":"a74b92","Images/特效_冰裂1.webp":"51ff8c","Images/特效_冰裂2.webp":"fa3919","Images/特效_冰裂3.webp":"545361","Images/特效_冰霜1.webp":"2ed279","Images/特效_冰霜2.webp":"5bbfd8","Images/特效_冰霜3.webp":"2e3f42","Images/特效_冰霜4.webp":"55c129","Images/特效_冰霜5.webp":"656ee4","Images/特效_冰霜6.webp":"eb4f42","Images/特效_冰面.webp":"164e81","Images/特效_刀光.webp":"6c1bd9","Images/特效_卷宗.webp":"e7c879","Images/特效_夜街.webp":"b1763c","Images/特效_布料.webp":"015644","Images/特效_彈孔1.webp":"686f33","Images/特效_彈孔2.webp":"c0f71e","Images/特效_彈孔3.webp":"7f6f44","Images/特效_煙.webp":"c3a85a","Images/特效_燃燒.webp":"d17a8b","Images/特效_玻璃片1.webp":"9ff9bf","Images/特效_玻璃片2.webp":"40d4b2","Images/特效_玻璃片3.webp":"8a6ac4","Images/特效_玻璃片4.webp":"2929b5","Images/特效_玻璃片5.webp":"1896e8","Images/特效_玻璃片6.webp":"f5dd6c","Images/特效_盾徽.webp":"e1707b","Images/特效_磚牆.webp":"f81da7","Images/特效_結案章.webp":"602c23","Images/特效_背影1.webp":"50f2e7","Images/特效_背影2.webp":"683207","Images/特效_軟木板.webp":"0780f2","Images/特效_鏡圈冷.webp":"c8458b","Images/特效_鏡圈金.webp":"cfe599","Images/特效_鐵拳.webp":"315090","Images/特效_門.webp":"e9435e","Images/特效_震裂.webp":"11a55e","Images/特效_鱗甲.webp":"7263fa","Images/特效_黃雀現身.webp":"f19eb0","Images/特效_黃雀眼神.webp":"45be72","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/回房_照片.mp3":"7b4c66","Sounds/回房_結案.mp3":"0425c4","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄車保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/換陣營.mp3":"daa6b7","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"916631","Sounds/特效_加密.mp3":"aff5b9","Sounds/特效_吊燈.mp3":"702aa1","Sounds/特效_噴霧.mp3":"29128d","Sounds/特效_對焦.mp3":"26fcc9","Sounds/特效_心跳.mp3":"d93140","Sounds/特效_心跳重.mp3":"a106a7","Sounds/特效_披風.mp3":"6ebb6e","Sounds/特效_拍桌.mp3":"e37c4e","Sounds/特效_撕裂.mp3":"d92947","Sounds/特效_散牌.mp3":"bda837","Sounds/特效_時鐘.mp3":"36a197","Sounds/特效_格擋.mp3":"09e604","Sounds/特效_殺意.mp3":"1e1c8d","Sounds/特效_水滴.mp3":"c20b03","Sounds/特效_煙霧.mp3":"37c700","Sounds/特效_窺視.mp3":"502eb5","Sounds/特效_結霜.mp3":"4a7367","Sounds/特效_縫線.mp3":"66fd62","Sounds/特效_腳步.mp3":"468ff6","Sounds/特效_落子.mp3":"bf8a09","Sounds/特效_蓄力.mp3":"a9e791","Sounds/特效_金屬.mp3":"d2c291","Sounds/特效_鎖鏡.mp3":"36e046","Sounds/特效_鐵拳.mp3":"177210","Sounds/特效_鐵拳重.mp3":"776bcd","Sounds/特效_點燃.mp3":"17a60e","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開場_氣氛.mp3":"e69773","Sounds/開場_鼓.mp3":"185744","Sounds/開始過場.mp3":"a32bf4","Sounds/開局.mp3":"ab8d8e","Sounds/離開過場.mp3":"72eb5a","Sounds/需要回應.mp3":"d044ce"};
+const IMAGES=new Set(["卡背_功能卡.jpg","卡背_角色卡.jpg","卡背_陣營卡.jpg","情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","標題_聲.webp","標題_風.webp","特效_冰裂1.webp","特效_冰裂2.webp","特效_冰裂3.webp","特效_冰霜1.webp","特效_冰霜2.webp","特效_冰霜3.webp","特效_冰霜4.webp","特效_冰霜5.webp","特效_冰霜6.webp","特效_冰面.webp","特效_刀光.webp","特效_卷宗.webp","特效_夜街.webp","特效_布料.webp","特效_彈孔1.webp","特效_彈孔2.webp","特效_彈孔3.webp","特效_煙.webp","特效_燃燒.webp","特效_玻璃片1.webp","特效_玻璃片2.webp","特效_玻璃片3.webp","特效_玻璃片4.webp","特效_玻璃片5.webp","特效_玻璃片6.webp","特效_盾徽.webp","特效_磚牆.webp","特效_結案章.webp","特效_背影1.webp","特效_背影2.webp","特效_軟木板.webp","特效_鏡圈冷.webp","特效_鏡圈金.webp","特效_鐵拳.webp","特效_門.webp","特效_震裂.webp","特效_鱗甲.webp","特效_黃雀現身.webp","特效_黃雀眼神.webp","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","回房_照片","回房_結案","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","換陣營","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","特效_加密","特效_吊燈","特效_噴霧","特效_對焦","特效_心跳","特效_心跳重","特效_披風","特效_拍桌","特效_撕裂","特效_散牌","特效_時鐘","特效_格擋","特效_殺意","特效_水滴","特效_煙霧","特效_窺視","特效_結霜","特效_縫線","特效_腳步","特效_落子","特效_蓄力","特效_金屬","特效_鎖鏡","特效_鐵拳","特效_鐵拳重","特效_點燃","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開場_氣氛","開場_鼓","開始過場","開局","離開過場","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n"},ASSETV={"Images/卡背_功能卡.jpg":"9f8653","Images/卡背_角色卡.jpg":"734dfd","Images/卡背_陣營卡.jpg":"319168","Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/標題_聲.webp":"111d29","Images/標題_風.webp":"a74b92","Images/特效_冰裂1.webp":"51ff8c","Images/特效_冰裂2.webp":"fa3919","Images/特效_冰裂3.webp":"545361","Images/特效_冰霜1.webp":"2ed279","Images/特效_冰霜2.webp":"5bbfd8","Images/特效_冰霜3.webp":"2e3f42","Images/特效_冰霜4.webp":"55c129","Images/特效_冰霜5.webp":"656ee4","Images/特效_冰霜6.webp":"eb4f42","Images/特效_冰面.webp":"164e81","Images/特效_刀光.webp":"6c1bd9","Images/特效_卷宗.webp":"e7c879","Images/特效_夜街.webp":"b1763c","Images/特效_布料.webp":"015644","Images/特效_彈孔1.webp":"686f33","Images/特效_彈孔2.webp":"c0f71e","Images/特效_彈孔3.webp":"7f6f44","Images/特效_煙.webp":"c3a85a","Images/特效_燃燒.webp":"d17a8b","Images/特效_玻璃片1.webp":"9ff9bf","Images/特效_玻璃片2.webp":"40d4b2","Images/特效_玻璃片3.webp":"8a6ac4","Images/特效_玻璃片4.webp":"2929b5","Images/特效_玻璃片5.webp":"1896e8","Images/特效_玻璃片6.webp":"f5dd6c","Images/特效_盾徽.webp":"e1707b","Images/特效_磚牆.webp":"f81da7","Images/特效_結案章.webp":"602c23","Images/特效_背影1.webp":"50f2e7","Images/特效_背影2.webp":"683207","Images/特效_軟木板.webp":"0780f2","Images/特效_鏡圈冷.webp":"c8458b","Images/特效_鏡圈金.webp":"cfe599","Images/特效_鐵拳.webp":"315090","Images/特效_門.webp":"e9435e","Images/特效_震裂.webp":"11a55e","Images/特效_鱗甲.webp":"7263fa","Images/特效_黃雀現身.webp":"f19eb0","Images/特效_黃雀眼神.webp":"45be72","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/回房_照片.mp3":"7b4c66","Sounds/回房_結案.mp3":"0425c4","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/換陣營.mp3":"daa6b7","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"916631","Sounds/特效_加密.mp3":"aff5b9","Sounds/特效_吊燈.mp3":"702aa1","Sounds/特效_噴霧.mp3":"29128d","Sounds/特效_對焦.mp3":"26fcc9","Sounds/特效_心跳.mp3":"d93140","Sounds/特效_心跳重.mp3":"a106a7","Sounds/特效_披風.mp3":"6ebb6e","Sounds/特效_拍桌.mp3":"e37c4e","Sounds/特效_撕裂.mp3":"d92947","Sounds/特效_散牌.mp3":"bda837","Sounds/特效_時鐘.mp3":"36a197","Sounds/特效_格擋.mp3":"09e604","Sounds/特效_殺意.mp3":"1e1c8d","Sounds/特效_水滴.mp3":"c20b03","Sounds/特效_煙霧.mp3":"37c700","Sounds/特效_窺視.mp3":"502eb5","Sounds/特效_結霜.mp3":"4a7367","Sounds/特效_縫線.mp3":"66fd62","Sounds/特效_腳步.mp3":"468ff6","Sounds/特效_落子.mp3":"bf8a09","Sounds/特效_蓄力.mp3":"a9e791","Sounds/特效_金屬.mp3":"d2c291","Sounds/特效_鎖鏡.mp3":"36e046","Sounds/特效_鐵拳.mp3":"177210","Sounds/特效_鐵拳重.mp3":"776bcd","Sounds/特效_點燃.mp3":"17a60e","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開場_氣氛.mp3":"e69773","Sounds/開場_鼓.mp3":"185744","Sounds/開始過場.mp3":"a32bf4","Sounds/開局.mp3":"ab8d8e","Sounds/離開過場.mp3":"72eb5a","Sounds/需要回應.mp3":"d044ce"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
 const $it = x => x instanceof Map ? Array.from(x, ([Key, Value]) => ({ Key, Value })) : x;
 const $arrOf = x => x instanceof Map ? $it(x) : Array.isArray(x) ? x : Array.from(x);
@@ -673,6 +673,9 @@ return $L.Count(this.v.Seats[s].Intel,((x)=>x.Has(c)));
  RoleOf(s){
 return this.v.Seats[s].Role;
 }
+ Askable(s){
+return !this.known.has(s)&&this.RoleOf(s)!==Role.LaoGui;
+}
  get MyHurt(){
 return this.Mad?AiBrain.Wary:AiBrain.Calm;
 }
@@ -799,7 +802,7 @@ let dead=-(this.MyHurt[Math.min(2,b)]);
 if(r===Role.XiaoBai&&!this.AnyDead){dead=AiBrain.Step(AiBrain.Win,b,3);}
 if(r===Role.LaoGui&&$L.Count(this.v.Hand,((x)=>x.Color===CardColor.Red))>=3){dead=AiBrain.Step(AiBrain.Win,b,3);}
 if(r===Role.FuPing&&this.AnyDead){dead=AiBrain.Step(AiBrain.Win,b,3);}
-if(r===Role.Beauty){dead*=b===0?2:1.3;}
+if(r===Role.Beauty&&b>=1){dead*=1.5;}
 if(r===Role.LiuJie&&b<2){return AiBrain.Step(AiBrain.MyWin,this.v.Seats[this.me].Intel.length,6)-(c===CardColor.Black?1:0);}
 if(c===CardColor.Black){return dead;}
 return AiBrain.Collects(r,c)?AiBrain.Step(AiBrain.MyWin,this.Progress(this.me,r),AiBrain.Need(r)):0;
@@ -811,14 +814,14 @@ if(c!==CardColor.Black){
 let w=-(this.Prob(s,c===CardColor.Red?Faction.Lurker:Faction.Bureau))*AiBrain.Win[k];
 let o=this.RoleOf(s)===Role.None?null:Roles.Get(this.RoleOf(s));
 if(o!=null&&!this.v.Seats[s].RoleUp){o=null;}
-if(r===Role.Beauty&&this.Num(this.me,CardColor.Black)===0&&o!=null){return o.Male?-(w):w;}
+if(r===Role.Beauty&&this.Num(this.me,CardColor.Black)<=1&&o!=null){return o.Male?-(w):w;}
 if(r===Role.Tuxedo&&o!=null){return o.Female?-(w):w;}
 if(r===Role.Viper&&!this.AnyDead){return -(w);}
 return w;
 }
 if(r===Role.Viper){return this.AnyDead?0.2*AiBrain.Hurt[k]:-(AiBrain.Hurt[k]);}
 if(r===Role.Beauty||r===Role.Tuxedo){return 0.1;}
-if(r===Role.HuangQue||r===Role.XiaoMaGe||r===Role.DaoFeng||r===Role.Killer||r===Role.ShanLing||r===Role.Perfume||r===Role.FuPing&&!this.AnyDead){return AiBrain.Hurt[k]*(r===Role.ShanLing&&this.Num(s,CardColor.Red)+this.Num(s,CardColor.Blue)>2?0.2:1);}
+if(r===Role.HuangQue||r===Role.XiaoMaGe||r===Role.DaoFeng||r===Role.Killer||r===Role.ShanLing||r===Role.Perfume||r===Role.FuPing&&!this.AnyDead){return AiBrain.Hurt[k]*(r===Role.ShanLing&&this.Num(s,CardColor.Red)+this.Num(s,CardColor.Blue)>0?0.2:1);}
 if(r===Role.BlackRose){return AiBrain.Hurt[k]*(this.Num(s,CardColor.Red)+this.Num(s,CardColor.Blue)>=3?1.4:(-0.1));}
 if(r===Role.XiaoBai){return this.AnyDead?0.6*AiBrain.Hurt[k]:(-0.6)*AiBrain.Hurt[k];}
 return 0.15*AiBrain.Hurt[k];
@@ -889,10 +892,10 @@ return sum+left*this.Value$1(this.me,c)-this.Keep(c);
 let k=c.Func===Func.Doc?0:c.Func===Func.Expose||c.Func===Func.Intercept||c.Func===Func.Reinforce?0.8:c.Func===Func.Burn||c.Func===Func.Swap||c.Func===Func.Transfer?0.7:c.Func===Func.Decode||c.Func===Func.Lock?0.5:0.2;
 if(this.Hard&&(c.Func===Func.Intercept||c.Func===Func.Lure||c.Func===Func.Expose)&&this.Danger){k+=c.Func===Func.Intercept?6:3;}
 if(this.Neutral&&this.RoleOf(this.me)===Role.LaoGui&&c.Color===CardColor.Red){k+=4;}
-if(this.Neutral&&(this.RoleOf(this.me)===Role.LaoJin||this.RoleOf(this.me)===Role.Beret)&&c.Color!==CardColor.Black&&!c.Mixed&&$L.Count(this.v.Hand,((x)=>x.Color===c.Color&&!x.Mixed))<=3){k+=6;}
+if(this.Neutral&&(this.RoleOf(this.me)===Role.LaoJin||this.RoleOf(this.me)===Role.Beret)&&c.Color!==CardColor.Black&&$L.Count(this.v.Hand,((x)=>x.Color===c.Color))<=3){k+=6;}
 let r=this.RoleOf(this.me);
 if(c.Has(CardColor.Black)&&(r===Role.BlackRose||r===Role.LaoJin||r===Role.Killer||r===Role.HuangQue||r===Role.XiaoMaGe||r===Role.DaiLi||r===Role.Holmes||r===Role.Beret)){k+=0.5;}
-if(this.Neutral&&r===Role.SteelK&&c.Func===Func.Lock){k+=6;}
+if(this.Neutral&&r===Role.SteelK&&c.Func===Func.Expose){k+=6;}
 return k;
 }
  static Fallback(q){
@@ -986,7 +989,7 @@ if(spare){
 let burn=this.Burn(plays,q);
 if(burn!=null&&this.rng.Next(3)>0){return burn;}
 if(!hoard&&this.rng.NextDouble()<0.35){for(let o of $it($L.OrderBy($L.Where(plays,((x)=>x.Func===Func.Probe||x.Func===Func.Lock)),((x)=>this.rng.Next())))){
-let t=$L.ToList($L.Where(o.Targets,((x)=>o.Func===Func.Probe?!this.known.has(x):this.Ally(x)<0.9)));
+let t=$L.ToList($L.Where(o.Targets,((x)=>o.Func===Func.Probe?this.Askable(x):this.Ally(x)<0.9)));
 if(t.length>0){return AiBrain.Use(o,t[this.rng.Next(t.length)],q);}
 }}
 }
@@ -1009,8 +1012,11 @@ for(let o of $it($L.Where(plays,((x)=>x.Func===Func.Probe&&!hoard&&!(this.Neutra
 if(!this.v.Sent&&this.v.Hand.length<=2&&!this.Hard){break;}
 let pfac=this.CardOf(o).ProbeFaction;
 if(this.Members(pfac)===0){continue;}
-let t=$L.ToList($L.OrderBy($L.Where(o.Targets,((x)=>!this.known.has(x)&&this.pf[x][pfac]>0)),((x)=>Math.abs(this.pf[x][pfac]-0.5)-(this.RoleOf(x)===Role.Viper&&!this.AnyDead?0.4:0)-(this.Hard?0.3*Math.min(2,this.grudge[x]):0)+this.rng.NextDouble()*0.05)));
+let t=$L.ToList($L.OrderBy($L.Where(o.Targets,((x)=>this.Askable(x)&&this.pf[x][pfac]>0)),((x)=>Math.abs(this.pf[x][pfac]-0.5)-(this.RoleOf(x)===Role.Viper&&!this.AnyDead?0.4:0)-(this.Hard?0.3*Math.min(2,this.grudge[x]):0)+this.rng.NextDouble()*0.05)));
 if(t.length>0){return AiBrain.Use(o,t[0],q);}
+let gain=this.RoleOf(this.me)===Role.Chief||this.RoleOf(this.me)===Role.LiuJie;
+let ghost=o.Targets.findIndex(((x)=>this.RoleOf(x)===Role.LaoGui));
+if(gain&&ghost>=0&&this.v.Seats[this.me].RoleUp&&this.CardOf(o).ProbeEffect===ProbeEffect.Discard&&this.Ally(o.Targets[ghost])<0.5&&(this.RoleOf(this.me)===Role.Chief||this.v.Seats[o.Targets[ghost]].HandCount>0)){return AiBrain.Use(o,o.Targets[ghost],q);}
 }
 }
 if(sends.length===0){return AiBrain.Use(end,(-1),q);}
@@ -1101,7 +1107,7 @@ let sk=this.UseSkill(q);
 if(sk!=null){return sk;}
 let plays=$L.ToList($L.Where(q.Options,((o)=>o.Kind===OptKind.Play&&!this.NoNeed(o.Func)&&!(AiBrain.Twice(o.Func)&&$L.Any(this.v.Stack,((k)=>k.Seat===this.me&&k.Func===o.Func))))));
 if(plays.length===0){return null;}
-let has=((f)=>f===Func.Lock&&this.Neutral&&this.RoleOf(this.me)===Role.SteelK?null:$L.FirstOrDefault(plays,((o)=>o.Func===f&&(o.Skill===Skill.None||o.Skill===Skill.JieMa))));
+let has=((f)=>$L.FirstOrDefault(plays,((o)=>o.Func===f&&o.Skill===Skill.None)));
 let tr=this.v.Transit;
 let x;
 if(this.lv===AiLevel.Easy){
@@ -1116,7 +1122,7 @@ return null;
 }
 let b=this.Burn(plays,q);
 if(b!=null){return b;}
-if((x=has(Func.Expose))!=null&&this.v.Stack.length>0){
+if((x=has(Func.Expose))!=null&&this.v.Stack.length>0&&!(this.Neutral&&this.RoleOf(this.me)===Role.SteelK)){
 let top=this.v.Stack[this.v.Stack.length-1];
 if($C.has(x.Targets,top.Id)&&this.rng.NextDouble()<(this.Mad?1:this.Hard?0.95:0.7)&&this.Harm(top)>4){return AiBrain.Use(x,top.Id,q);}
 }
@@ -1304,7 +1310,7 @@ let tr=this.v.Transit;
 let quiet=this.v.Stack.length===0;
 for(let o of $it($L.Where(q.Options,((x)=>x.Kind===OptKind.Skill)))){
 if(this.lv===AiLevel.Easy&&this.rng.NextDouble()<(o.Skill===Skill.TouLong?0.4:0.7)){continue;}
-{let who,best,top,w,f,rich,sick,grab,shady,man,spite,ex,now;switch(o.Skill){
+{let who,best,top,w,f,rich,grab,shady,man,spite,ex,now;switch(o.Skill){
 case Skill.SuYi:
 if(this.Coming===this.me||tr.Card==null&&this.rng.NextDouble()<0.3){return AiBrain.Use(o,(-1),q);}
 break;
@@ -1328,7 +1334,7 @@ case Skill.AiQing:
 if(this.Num(this.me,CardColor.Black)>=2&&this.Value(this.me,CardColor.Black)<0||$L.Any(this.Living(),((s)=>this.Num(s,CardColor.Black)>=2&&this.Ally(s)>0.9))){return AiBrain.Use(o,(-1),q);}
 break;
 case Skill.ShouMai:
-if(this.v.Turn===this.me&&!this.v.Sent&&this.v.Hand.length<7-$L.Count([CardColor.Red,CardColor.Blue,CardColor.Black],((k)=>this.Num(this.me,k)>0))){break;}
+if(this.v.Turn===this.me&&!this.v.Sent&&this.v.Hand.length<5){break;}
 for(let t of $it(o.Targets)){if($L.Any(this.v.Seats[t].Intel,((c)=>this.Value$1(this.me,c)>=60))||this.Threat(t)>40){return AiBrain.Use(o,t,q);}}
 break;
 case Skill.ShengDong:
@@ -1356,11 +1362,6 @@ if(this.v.Seats[rich].HandCount>=2){return AiBrain.Use(o,rich,q);}
 break;
 case Skill.JingJue:
 if(!quiet&&$C.has(o.Targets,this.v.Stack[this.v.Stack.length-1].Id)&&this.Harm(this.v.Stack[this.v.Stack.length-1])>4){return AiBrain.Use(o,this.v.Stack[this.v.Stack.length-1].Id,q);}
-break;
-case Skill.YanHu:
-if(!quiet||this.Num(this.me,CardColor.Black)>0){break;}
-sick=$L.First($L.DefaultIfEmpty($L.OrderByDescending($L.Where(o.Targets,((t)=>this.Ally(t)>0.8)),((t)=>this.Num(t,CardColor.Black))),(-1)));
-if(sick>=0){return AiBrain.Use(o,sick,q);}
 break;
 case Skill.XiSheng:
 if(this.Value(this.me,CardColor.Black)>0){return AiBrain.Use(o,(-1),q);}
@@ -1461,8 +1462,10 @@ return this.Num(this.me,CardColor.Black)===0&&a>=0&&this.Ally(a)>0.7;
 case Skill.None:
 if(a>=0){return this.WantsToJoin();}
 return true;
-case Skill.YanXing:case Skill.DuoDuo:
+case Skill.DuoDuo:
 return a>=0&&this.Value(a,CardColor.Black)>0.5;
+case Skill.YanXing:
+return a>=0&&this.Ally(a)<0.5;
 case Skill.NiZhuan:
 return a>=0&&$L.Any(this.v.Seats[a].Intel,((x)=>x.Color!==CardColor.Black&&this.Value$1(this.me,x)-this.Value$1(a,x)>=25));
 case Skill.XiJie:
@@ -1474,7 +1477,7 @@ return $L.Any(this.Living(),((s)=>this.Value(s,CardColor.Black)>0.5));
 case Skill.TouTian:
 return a>=0&&$L.Any(this.v.Seats[a].Intel,((x)=>this.Loot(a,x)>0));
 case Skill.LinWei:
-return a<0?$L.Any(this.Living(),((s)=>this.Threat(s)>30)):this.Neutral;
+return this.Neutral;
 case Skill.FuDi:
 if(this.v.Seats[this.me].RoleUp){return this.Num(this.me,CardColor.Black)<2&&$L.Any(this.v.Hand,((x)=>this.BestPlace(x)>=6));}
 return $L.Any(this.v.Hand,((x)=>this.BestPlace(x)>=2));
@@ -1488,8 +1491,8 @@ let r=this.RoleOf(this.me);
 let b=this.Num(this.me,CardColor.Black);
 if(AiBrain.Collects(r,CardColor.Red)||AiBrain.Collects(r,CardColor.Blue)){return AiBrain.Need(r)-this.Progress(this.me,r)>1;}
 if(r===Role.JiuJiu){return this.v.Hand.length<7;}
-if(r===Role.SteelK){return $L.Count(this.v.Hand,((c)=>c.Func===Func.Lock))<3;}
-if(r===Role.LaoJin||r===Role.Beret){return Math.min(3,$L.Count(this.v.Hand,((c)=>c.Color===CardColor.Red&&!c.Mixed)))+Math.min(3,$L.Count(this.v.Hand,((c)=>c.Color===CardColor.Blue&&!c.Mixed)))<5;}
+if(r===Role.SteelK){return $L.Count(this.v.Hand,((c)=>c.Func===Func.Expose))<3;}
+if(r===Role.LaoJin||r===Role.Beret){return Math.min(3,$L.Count(this.v.Hand,((c)=>c.Color===CardColor.Red)))+Math.min(3,$L.Count(this.v.Hand,((c)=>c.Color===CardColor.Blue)))<5;}
 if(r===Role.FuPing||r===Role.LaoGui){return b===0;}
 if(r===Role.HuangQue||r===Role.DaoFeng||r===Role.XiaoMaGe||r===Role.Killer){return !$L.Any(this.Living(),((s)=>this.Num(s,CardColor.Black)>=2));}
 return true;
@@ -1525,8 +1528,8 @@ return t[this.rng.Next(t.length)];
 {let col;switch(s){
 case Skill.ShiXue:case Skill.LianDong:
 return $L.First($L.OrderByDescending(t,((x)=>this.Ally(x)-0.01*this.v.Seats[x].HandCount)));
-case Skill.LinWei:
-return $L.First($L.OrderByDescending(t,$m(this,"Threat")));
+case Skill.FengDu:
+return t[this.rng.Next(t.length)];
 case Skill.BuShu:case Skill.YinMou:case Skill.YangMou:
 return $L.First($L.OrderByDescending(t,((x)=>1-this.Ally(x)+0.05*this.v.Seats[x].HandCount)));
 case Skill.FuDi:case Skill.HouZhuo:
@@ -1542,7 +1545,7 @@ return $L.First($L.OrderByDescending(t,((x)=>this.Value(x,CardColor.Black))));
 }
  placing=null;
  BestPlace(c){
-return $L.Max($L.DefaultIfEmpty($L.Select($L.Where($L.Range(0,this.v.Seats.length),((s)=>s!==this.me&&this.v.Seats[s].Alive)),((s)=>this.Value$1(s,c))),0));
+return $L.Max($L.Where($L.Range(0,this.v.Seats.length),((s)=>this.v.Seats[s].Alive)),((s)=>this.Value$1(s,c)));
 }
  SkillChoice(q){
 if(q.Skill===Skill.LiangJian){
@@ -1586,21 +1589,21 @@ return x>=1?5+x:this.Keep(q.Cards[i]);
 })),1));
 case Skill.YiZhi:
 return $L.ToList($L.Take($L.OrderByDescending(all,((i)=>q.Cards[i].Has(CardColor.Black)?1:0)),q.Max));
-case Skill.YanXing:case Skill.DuoDuo:
+case Skill.DuoDuo:
 return $L.ToList($L.Take($L.OrderBy(all,((i)=>this.Keep(q.Cards[i]))),q.Max));
 case Skill.ChuMai:
 if(q.Min===2){return $L.ToList($L.Take($L.OrderBy(all,((i)=>this.Value$1(this.me,q.Cards[i]))),2));}
 return $L.ToList($L.Take($L.OrderByDescending(all,((i)=>this.Value$1(this.me,q.Cards[i])-worth(i))),1));
 case Skill.None:case Skill.JiZhong:
 return $L.ToList($L.Take($L.OrderBy(all,worth),1));
-case Skill.LinWei:case Skill.FuJi:
+case Skill.FuJi:
 return $L.ToList($L.Take($L.OrderBy(all,worth),1));
 case Skill.JuJi:
 bad=$L.ToList($L.Take($L.OrderBy($L.Where(all,((i)=>worth(i)<0)),worth),q.Max));
 return bad.length>0?bad:$L.ToList($L.Take(all,q.Min));
 case Skill.TouTian:
 return $L.ToList($L.Take($L.OrderByDescending(all,((i)=>this.Loot(q.Options[i].Owner,q.Cards[i]))),1));
-case Skill.YanHu:case Skill.NiZhuan:
+case Skill.NiZhuan:
 return $L.ToList($L.Take($L.OrderByDescending(all,((i)=>this.Value$1(this.me,q.Cards[i])-worth(i))),1));
 case Skill.ShouMai:
 if(q.Max===1){return $L.ToList($L.Take($L.OrderByDescending(all,((i)=>this.Value$1(this.me,q.Cards[i])-worth(i))),1));}
@@ -1700,7 +1703,7 @@ return "";
 }
 }
  static Of$5(s){
-let n=["","就計","城府","遺志","先機","後著","合謀","狙擊","血染玫瑰","截上截","計中計","棄車保帥","釜底抽薪","速譯","洞悉","潛藏伏擊","黃雀在後","警覺","掩護","隔牆有耳","偷龍轉鳳","連擊","預謀","英雄","救美","敏銳","聯動","風度","亮劍","嗜血","精明","愛情","拷問","搜取","英雄本色","陰謀","陽謀","換日","偷天","收買","聲東擊西","彈藥無限","笑裡藏刀","運籌帷幄","揭露","真相","攻守兼備","臨危受命","解碼","犧牲","攤牌","點射","謀裡謀","天衣無縫","螳螂捕蟬","反擊","加密","黑色之吻","部屬","殺意","咄咄逼人","逆轉","情敵","殺身成仁","變裝","嚴刑","詭計","出賣","冷血","急中生智","鑿壁偷光","細節","合金裝備","仇恨"];
+let n=["","就計","城府","遺志","先機","後著","合謀","狙擊","血染玫瑰","截上截","計中計","棄卒保帥","釜底抽薪","速譯","洞悉","潛藏伏擊","黃雀在後","警覺","掩護","隔牆有耳","偷龍轉鳳","連擊","預謀","英雄","救美","敏銳","聯動","風度","亮劍","嗜血","精明","愛情","拷問","搜取","英雄本色","陰謀","陽謀","換日","偷天","收買","聲東擊西","彈藥無限","笑裡藏刀","運籌帷幄","揭露","真相","攻守兼備","臨危受命","犧牲","攤牌","點射","謀裡謀","天衣無縫","螳螂捕蟬","反擊","加密","黑色之吻","部屬","殺意","咄咄逼人","逆轉","情敵","殺身成仁","變裝","嚴刑","詭計","出賣","冷血","急中生智","鑿壁偷光","細節","合金裝備","仇恨"];
 return n[s];
 }
  static Of$6(r){
@@ -1835,7 +1838,6 @@ class PlayerState{
  Revealed=false;
  Connected=true;
  Auto=false;
- LastFrom=(-1);
  Kills=0;
  LimitUsed=false;
  Armored=false;
@@ -2113,7 +2115,7 @@ return [Func.Lock,Func.Lure];
 case Role.Chief:case Role.LiuJie:case Role.DaiLi:
 return [Func.Probe];
 case Role.Coder:
-return [Func.Decode];
+return [Func.Decode,Func.Expose];
 default:
 return null;
 }
@@ -2306,7 +2308,6 @@ this.transit=null;
  async Gain(p,c,source,animFrom,passed,drawFirst=0){
 p.Intel.push(c);
 $C.setAdd(this.fresh,c.Id);
-p.LastFrom=source;
 (await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Receive;$o1.Seat=p.Seat;$o1.Target=animFrom;$o1.Card=c;$o1.Flag=passed;})));
 let good=c.Color!==CardColor.Black,fake=c.Has(CardColor.Black);
 if(drawFirst>0){(await this.DrawCards(p,drawFirst));}
@@ -2340,7 +2341,7 @@ p.FirstDeath=order===1;
 p.LaterDeath=order>=2;
 if(source>=0&&source!==p.Seat){
 if(p.Num(CardColor.Red)+p.Num(CardColor.Blue)>=3){this.P[source].KilledRich=true;}
-if(p.Num(CardColor.Red)+p.Num(CardColor.Blue)<=2){this.P[source].KilledClean=true;}
+if(p.Num(CardColor.Red)+p.Num(CardColor.Blue)===0){this.P[source].KilledClean=true;}
 if(order>=2){this.P[source].KilledLater=true;}
 }
 this.DeathMission(p);
@@ -2622,6 +2623,7 @@ if(q.Seat===it.Target){(await this.OfferFlipDraw(q));}
 }}
 if(e.Type===Ev.Lured){(await this.Guard(this.P[it.Seat]));}
 if(e.Type===Ev.Negated&&negatedCard){(await this.AfterNegated(this.P[e.Target]));}
+if(e.Type===Ev.Negated&&it.Skill!==Skill.FanJi){(await this.AfterDecode());}
 }
  async ResolveProbe(it,e){
 let t=this.P[it.Target];
@@ -2804,9 +2806,9 @@ return p.KilledRich;
 case Role.Killer:
 return p.KilledLater;
 case Role.Beret:case Role.LaoJin:
-return $L.Count(p.Hand,((c)=>c.Color===CardColor.Red&&!c.Mixed))>=3&&$L.Count(p.Hand,((c)=>c.Color===CardColor.Blue&&!c.Mixed))>=3;
+return $L.Count(p.Hand,((c)=>c.Color===CardColor.Red))>=3&&$L.Count(p.Hand,((c)=>c.Color===CardColor.Blue))>=3;
 case Role.SteelK:
-return $L.Count(p.Hand,((c)=>c.Func===Func.Lock))>=4;
+return $L.Count(p.Hand,((c)=>c.Func===Func.Expose))>=4;
 case Role.XiaoBai:
 return p.FirstDeath||this.Gone(Faction.Lurker)||this.Gone(Faction.Bureau);
 case Role.QiBai:
@@ -2852,12 +2854,13 @@ continue;
 }
 for(let p of $it($L.Where(this.P,((x)=>x.Identity===this.P[s].Identity)))){ways[p.Seat]=p.Seat===s?(last?WinWay.Last:WinWay.Faction):last?WinWay.MateLast:WinWay.MateFaction;}
 }
-for(let p of $it($L.Where(this.P,((x)=>x.Alive&&ways[x.Seat]===WinWay.None&&x.Identity===Faction.Bystander)))){if(p.Role===Role.Beauty&&p.Num(CardColor.Black)===0&&$L.Any(main,((s)=>Engine.Man(this.P[s])))||p.Role===Role.Tuxedo&&$L.Any(main,((s)=>Engine.Woman(this.P[s])))){ways[p.Seat]=WinWay.Shared;}}
-for(let s of $it($L.Where(main,((x)=>this.P[x].Is(Role.QiBai)&&this.Reached(x))))){
-let w2=this.P[s].LastFrom;
-if(w2<0||w2===s||ways[w2]!==WinWay.None||!this.P[w2].Alive||!Engine.Woman(this.P[w2])){continue;}
-(await this.Show(this.P[s],Skill.FengDu,w2));
-ways[w2]=WinWay.Escort;
+for(let p of $it($L.Where(this.P,((x)=>x.Alive&&ways[x.Seat]===WinWay.None&&x.Identity===Faction.Bystander)))){if(p.Role===Role.Beauty&&p.Num(CardColor.Black)<=1&&$L.Any(main,((s)=>Engine.Man(this.P[s])))||p.Role===Role.Tuxedo&&$L.Any(main,((s)=>Engine.Woman(this.P[s])))){ways[p.Seat]=WinWay.Shared;}}
+for(let s of $it($L.Where(main,((x)=>this.P[x].Is(Role.QiBai))))){
+let t=$L.ToList($L.Where(this.Others(s),((x)=>ways[x]===WinWay.None&&Engine.Woman(this.P[x]))));
+if(t.length>0){
+(await this.Show(this.P[s],Skill.FengDu,(-1)));
+ways[(await this.AskTarget(s,t,Skill.FengDu,"風度：選擇一位女性一同勝利"))]=WinWay.Escort;
+}
 }
 return ways;
 }
@@ -2903,9 +2906,8 @@ Engine.AddSkill(l,Skill.XueRan,this.Others(p.Seat));
 break;
 }}
 if(p.Is(Role.Beauty)&&p.Seat===this.turn&&!p.Revealed&&this.BurnTargets().length>0&&!this.Pending(p,Skill.AiQing)){Engine.AddSkill(l,Skill.AiQing,null);}
-if(p.Is(Role.LaoQiang)&&!this.turnUsed.has(Skill.HeMou)){Engine.AddSkill(l,Skill.HeMou,this.Others(p.Seat));}
-if(p.Is(Role.SteelK)){Engine.AddSkill(l,Skill.YanHu,$L.ToList($L.Where(this.Others(p.Seat),((s)=>Engine.Cover(p,this.P[s]).length>0))));}
-if(p.Is(Role.XiaoBai)&&p.Hand.length>=Engine.Bribe(p)){Engine.AddSkill(l,Skill.ShouMai,withIntel);}
+if(p.Is(Role.LaoQiang)){Engine.AddSkill(l,Skill.HeMou,this.Others(p.Seat));}
+if(p.Is(Role.XiaoBai)&&p.Hand.length>=4){Engine.AddSkill(l,Skill.ShouMai,withIntel);}
 if(p.LimitUsed||!p.RoleUp){return;}
 let good=$L.Count(p.Intel,((c)=>c.Color!==CardColor.Black));
 switch(p.Role){
@@ -2935,22 +2937,14 @@ if((this.sent||p.Seat!==this.turn)&&p.Num(CardColor.Black)>0){Engine.AddSkill(l,
 break;
 }
 }
- static Bribe(p){
-return 6-$L.Count([CardColor.Red,CardColor.Blue,CardColor.Black],((k)=>p.Num(k)>0));
-}
- static Cover(p,from){
-return $L.ToList($L.Where(from.Intel,((c)=>c.Has(CardColor.Black)&&!(c.Mixed&&p.Num(c.Color)===2))));
-}
  AddResponseSkills(p,l,declare,atMe){
 if(this.transit!=null&&this.transit.Sender===p.Seat&&!this.encrypted&&!this.transit.Back&&p.Is(Role.Coder)&&!p.LimitUsed&&this.phase!==Engine_Stage.End){Engine.AddSkill(l,Skill.JiaMi,null);}
 if(declare&&p.Is(Role.HuangQue)&&!p.LimitUsed&&p.Seat!==this.turn){Engine.AddSkill(l,Skill.TangLang,this.LockTargets(p));}
 if(declare&&p.Is(Role.Viper)){Engine.AddSkill(l,Skill.ShengDong,this.LureTargets(p));}
 if(declare&&p.Role===Role.EMei&&!p.RoleUp&&p.Seat!==this.turn&&!this.Skips(p.Seat)){Engine.AddSkill(l,Skill.JieShang,null);}
-if(declare&&p.Role===Role.Coder&&!p.RoleUp&&!this.turnUsed.has(Skill.SuYi)){Engine.AddSkill(l,Skill.SuYi,null);}
-if(declare&&p.Is(Role.Holmes)&&!this.transit.FaceUp&&!this.Pending(p,Skill.JieLu)&&p.Hand.length>0){Engine.AddSkill(l,Skill.JieLu,null);}
-if(atMe&&p.Is(Role.Chief)&&!this.turnUsed.has(Skill.TouLong)){Engine.AddSkill(l,Skill.TouLong,null);}
-let none;
-if(p.Is(Role.Coder)&&this.CanPlay(p,Func.Decode,this.phase,{get v(){return none;},set v($){none=$;}})){for(let c of $it($L.Where(p.Hand,((x)=>x.Has(CardColor.Black)&&x.Trans===Trans.Cipher&&x.Func!==Func.Decode)))){l.push($init(new Option(),$o1=>{$o1.Kind=OptKind.Play;$o1.CardId=c.Id;$o1.Func=Func.Decode;$o1.Skill=Skill.JieMa;}));}}
+if(declare&&p.Role===Role.Coder&&!p.RoleUp){Engine.AddSkill(l,Skill.SuYi,null);}
+if(declare&&p.Is(Role.Holmes)&&this.transit.Mode===Trans.Cipher&&!this.transit.FaceUp&&!this.Pending(p,Skill.JieLu)&&p.Hand.length>0){Engine.AddSkill(l,Skill.JieLu,null);}
+if(atMe&&p.Is(Role.Chief)&&!this.transit.Swapped){Engine.AddSkill(l,Skill.TouLong,null);}
 if(p.Role===Role.SteelK&&!p.RoleUp){
 let t=$L.ToList($L.Reverse($L.Select($L.Where(this.stack,((x)=>x.ExposableBy(true)&&x.Seat!==p.Seat)),((x)=>x.Id))));
 if(t.length>0){l.push($init(new Option(),$o1=>{$o1.Kind=OptKind.Skill;$o1.Func=Func.Expose;$o1.Skill=Skill.JingJue;$o1.Targets=t;}));}
@@ -2977,9 +2971,8 @@ if(o.Func===Func.Lock&&o.Skill===Skill.None&&p.Is(Role.QiBai)&&p.Seat!==this.tur
 return true;
 }
 if(Roles.IsLimit(o.Skill)){p.LimitUsed=true;}
-{let use,pain,mineC,from,take,pay,give;switch(o.Skill){
+{let use,pain,mineC,give;switch(o.Skill){
 case Skill.SuYi:
-$C.setAdd(this.turnUsed,o.Skill);
 (await this.Show(p,o.Skill,(-1)));
 (await this.Flip(p,true));
 $C.setAdd(this.transit.Known,p.Seat);
@@ -3043,25 +3036,17 @@ mineC=(await this.PickCards(p,$L.ToList($L.Where(p.Intel,((c)=>c.Color!==CardCol
 (await this.ToHand(p,p,mineC,o.Skill));
 return false;
 case Skill.TouLong:
+this.transit.Swapped=true;
 $C.setAdd(this.turnUsed,o.Skill);
 break;
 case Skill.JieLu:
 (await this.Throw(p,p.Hand,o.Skill,"揭露：選擇 1 張手牌棄掉"));
 break;
 case Skill.HeMou:
-$C.setAdd(this.turnUsed,o.Skill);
 (await this.Flip(p,false));
 break;
 case Skill.DianShe:
 break;
-case Skill.YanHu:
-(await this.Show(p,o.Skill,target));
-from=this.P[target];
-take=(await this.PickCards(p,Engine.Cover(p,from),1,1,o.Skill,"掩護：選擇要移到自己面前的黑色情報",false,target))[0];
-$C.remove(from.Intel,take);
-(await this.Gain(p,take,(-1),target,false));
-if(p.Alive){(await this.Flip(p,false));}
-return false;
 case Skill.ChuMai:
 (await this.MoveIntel(p,(await this.PickCards(p,$L.ToList($L.Where(p.Intel,((c)=>c.Color!==CardColor.Black))),2,2,o.Skill,"出賣：選擇棄掉自己面前的 2 張紅藍情報",false,p.Seat)),false,o.Skill));
 break;
@@ -3072,13 +3057,12 @@ case Skill.AiQing:
 (await this.Unmask(p));
 break;
 case Skill.ShouMai:
-pay=Engine.Bribe(p);
-give=(await this.PickCards(p,p.Hand,pay,pay,o.Skill,"收買：選擇 "+pay+" 張手牌交給"+$s(this.P[target].Name),true));
+give=(await this.PickCards(p,p.Hand,4,4,o.Skill,"收買：選擇 4 張手牌交給"+$s(this.P[target].Name),true));
 for(let c of $it(give)){
 $C.remove(p.Hand,c);
 this.P[target].Hand.push(c);
 }
-(await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Shift;$o1.Seat=p.Seat;$o1.Target=target;$o1.From=Zone.Hand;$o1.To=Zone.Hand;$o1.Count=pay;$o1.Cards=give;$o1.Skill=o.Skill;}),[p.Seat,target]));
+(await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Shift;$o1.Seat=p.Seat;$o1.Target=target;$o1.From=Zone.Hand;$o1.To=Zone.Hand;$o1.Count=4;$o1.Cards=give;$o1.Skill=o.Skill;}),[p.Seat,target]));
 break;
 default:
 (await this.Flip(p,true));
@@ -3135,13 +3119,13 @@ for(let c of $it((await this.PickCards(p,all,1,n,it.Skill,"選擇要燒毀的黑
 break;
 case Skill.XueRan:
 top1=(await this.Pop());top2=(await this.Pop());
-dark2=0;
+dark2=false;
 for(let c of $it([top2,top1])){if(c!=null){this.deck.push(c);}}
 for(let c of $it([top1,top2])){if(c!=null){
-if(c.Has(CardColor.Black)){dark2++;}
+dark2|=c.Has(CardColor.Black);
 (await this.Emit($init(new GameEvent(),$o1=>{$o1.Type=Ev.Reveal;$o1.Seat=p.Seat;$o1.Card=c;$o1.Skill=it.Skill;})));
 }}
-(await this.PlaceTogether(p,t,dark2+1,it.Skill));
+(await this.PlaceTogether(p,t,dark2?3:1,it.Skill));
 break;
 case Skill.XianJi:
 for(let i=0;i<3&&t.Hand.length>0;i++){(await this.Steal(p,t,it.Skill));}
@@ -3219,11 +3203,8 @@ break;
 if(p.Role===Role.Viper&&!p.RoleUp){l.push(Skill.ShengDong);}
 if((p.Unmasked||p.Revealed&&p.Alive)&&(p.Role===Role.Beauty||p.Role===Role.Tuxedo)){l.push(p.Role===Role.Beauty?Skill.AiQing:Skill.JiuMei);}
 if(p.Role===Role.DaoFeng&&this.turnUsed.has(Skill.LiangJian)){l.push(Skill.LiangJian);}
-if(p.Role===Role.LaoQiang&&this.turnUsed.has(Skill.HeMou)){l.push(Skill.HeMou);}
-if(p.Role===Role.QiBai&&this.turnUsed.has(Skill.LianDong)){l.push(Skill.LianDong);}
-if(p.Role===Role.LaoJin&&this.turnUsed.has(Skill.FuDi)){l.push(Skill.FuDi);}
 if(p.Role===Role.Chief&&this.turnUsed.has(Skill.TouLong)){l.push(Skill.TouLong);}
-if(Roles.Limit(p.Role)!==Skill.None&&(p.LimitUsed||p.Role===Role.LaoQiang&&p.Revealed&&p.Alive)){l.push(Roles.Limit(p.Role));}
+if(p.LimitUsed||p.Role===Role.LaoQiang&&p.Revealed&&p.Alive){l.push(Roles.Limit(p.Role));}
 return l;
 }
  async DrawPhase(p){
@@ -3244,8 +3225,7 @@ let a=(await this.AskOne(t.Seat,AskKind.Skill,this.YesNo(),1,"城府：對方猜
 return a.OptionId<0?truth:a.OptionId===0;
 }
  async AfterLock(p){
-if(!p.Is(Role.QiBai)||this.turnUsed.has(Skill.LianDong)||this.deck.length+this.discard.length<3){return;}
-$C.setAdd(this.turnUsed,Skill.LianDong);
+if(!p.Is(Role.QiBai)||this.deck.length+this.discard.length<3){return;}
 (await this.Show(p,Skill.LianDong,(-1)));
 (await this.DrawCards(p,3));
 (await this.GiveOne(p,Skill.LianDong,"聯動：選擇 1 張手牌分給另一位玩家"));
@@ -3254,16 +3234,16 @@ $C.setAdd(this.turnUsed,Skill.LianDong);
 for(let p of $it(this.InOrder(this.turn))){if(p.Is(Role.Coder)&&(await this.Want(p,Skill.DongXi,"蓋伏此角色？（之後可以再用速譯）",(-1)))){(await this.Flip(p,false));}}
 }
  async AfterNegated(p){
-if(!p.Alive||p.Role!==Role.LaoJin||p.RoleUp||this.deck.length+this.discard.length<5||!(await this.Want(p,Skill.QiZu,"翻開角色，抽 5 張牌再放回 1 張？",(-1)))){return;}
+if(!p.Alive||p.Role!==Role.LaoJin||p.RoleUp||this.deck.length+this.discard.length<6||!(await this.Want(p,Skill.QiZu,"翻開角色，抽 6 張牌再放回 2 張？",(-1)))){return;}
 (await this.Flip(p,true));
 this.hold=true;
-(await this.DrawCards(p,5));
-(await this.PutBack(p,1,Skill.QiZu));
+(await this.DrawCards(p,6));
+(await this.PutBack(p,2,Skill.QiZu));
 this.hold=false;
 this.CheckWin();
 }
  async AfterProbe(user,t,hit){
-if(hit&&user.Is(Role.LiuJie)&&!user.LimitUsed&&$L.Any(user.Hand,((c)=>c.Has(CardColor.Black)))&&(await this.WantLimit(user,Skill.YanXing,"在"+$s(t.Name)+"面前放置 1 張黑色情報？",t.Seat))){(await this.Place(user,[t.Seat],1,Skill.YanXing,null));}
+if(hit&&user.Is(Role.LiuJie)&&t.Hand.length>0&&(await this.WantLimit(user,Skill.YanXing,"棄掉"+$s(t.Name)+"的全部手牌？",t.Seat))){(await this.DropHand(t,Skill.YanXing));}
 if(hit&&user.Is(Role.DaiLi)&&!user.LimitUsed&&$L.Any(user.Hand,((c)=>c.Has(CardColor.Black)))&&(await this.WantLimit(user,Skill.DuoDuo,"在"+$s(t.Name)+"面前放置最多 2 張黑色情報？",t.Seat))){(await this.Place(user,[t.Seat],2,Skill.DuoDuo,null));}
 }
  async AfterGood(p,from){
@@ -3272,10 +3252,8 @@ let s=this.P[from];
 if(s.Is(Role.DaiLi)){(await this.Place(s,[p.Seat],1,Skill.XiaoLi,"放置 1 張黑色情報到"+$s(p.Name)+"面前？"));}
 }
  async AfterFake(p,from){
-if(p.Is(Role.Tuxedo)&&this.deck.length+this.discard.length>0&&(await this.Want(p,Skill.YingXiong,"抽 3 張牌，然後將 1 張手牌放回牌庫頂？",(-1)))){
-(await this.DrawCards(p,3));
-(await this.PutBack(p,1,Skill.YingXiong));
-}
+if(p.Is(Role.Tuxedo)&&this.deck.length+this.discard.length>0&&(await this.Want(p,Skill.YingXiong,"抽 3 張牌，然後將其中 1 張放回牌庫頂？",(-1)))){(await this.PutBack(p,1,Skill.YingXiong,(await this.DrawCards(p,3))));}
+(await this.OfferFuDi(p));
 if(p.Is(Role.Holmes)&&p.Hand.length>0&&(await this.WantLimit(p,Skill.XiJie,"從手牌再放 1 張情報到自己面前？",(-1)))){
 let more=(await this.PickCards(p,p.Hand,1,1,Skill.XiJie,"細節：選擇放到自己面前的手牌",true))[0];
 $C.remove(p.Hand,more);
@@ -3284,8 +3262,7 @@ $C.remove(p.Hand,more);
 if(p.Is(Role.XiaoMaGe)){(await this.Valor(p));}
 if(from<0){return;}
 let s=this.P[from];
-if(p.Is(Role.JiuJiu)&&from!==p.Seat){(await this.StealAny(p,Skill.YangMou,true));}
-if(from!==p.Seat){(await this.Reverse(p,s));}
+if(p.Is(Role.JiuJiu)){(await this.StealAny(p,Skill.YangMou,true));}
 if(s.Is(Role.Killer)){
 (await this.Show(s,Skill.LianJi,p.Seat));
 (await this.DrawCards(s,2));
@@ -3296,17 +3273,23 @@ if(s.Is(Role.Beret)&&p.Alive&&p.Intel.length>0&&(await this.Want(s,Skill.TouTian
 }
  async OfferFuDi(p){
 let black=$L.ToList($L.Where(p.Hand,((c)=>c.Has(CardColor.Black))));
-if(!p.Is(Role.LaoJin)||this.turnUsed.has(Skill.FuDi)||black.length===0||!(await this.Want(p,Skill.FuDi,"放 1 張黑色情報到自己面前並蓋伏，然後可以在另一人面前放 1 張情報？",(-1)))){return;}
-$C.setAdd(this.turnUsed,Skill.FuDi);
-let own=(await this.PickCards(p,black,1,1,Skill.FuDi,"釜底抽薪：選擇放在自己面前的黑色手牌",true))[0];
+if(!p.Is(Role.LaoJin)||this.inFuDi||black.length===0||!(await this.Want(p,Skill.FuDi,"再放 1 張黑色情報到自己面前並蓋伏，然後在任意位玩家面前各放 1 張情報？",(-1)))){return;}
+let own=(await this.PickCards(p,black,1,1,Skill.FuDi,"選擇放在自己面前的黑色手牌",true))[0];
+this.inFuDi=true;
 $C.remove(p.Hand,own);
 (await this.Gain(p,own,p.Seat,p.Seat,false));
+this.inFuDi=false;
 if(!p.Alive){return;}
 (await this.Flip(p,false));
-let t=this.Others(p.Seat);
-if(p.Hand.length===0||t.length===0){return;}
-if((await this.AskOne(p.Seat,AskKind.Skill,this.YesNo(),0,"釜底抽薪：要在另一人面前放置 1 張情報嗎？",Skill.FuDi)).OptionId===0){(await this.PlaceAny(p,p.Hand,t,Skill.FuDi,"釜底抽薪：選擇要放置的情報（任何顏色）",true,(-1)));}
+let done=new Set([]);
+while(p.Alive&&p.Hand.length>0){
+let t=$L.ToList($L.Select($L.Where(this.P,((x)=>x.Alive&&!done.has(x.Seat))),((x)=>x.Seat)));
+if(t.length===0){break;}
+if((await this.AskOne(p.Seat,AskKind.Skill,this.YesNo(),0,"釜底抽薪："+$s((done.size===0?"要放置情報嗎？":"已放 "+done.size+" 人，要再放給另一人嗎？")),Skill.FuDi)).OptionId!==0){break;}
+$C.setAdd(done,(await this.PlaceAny(p,p.Hand,t,Skill.FuDi,"選擇要放置的情報（任何顏色）",true,(-1))));
 }
+}
+ inFuDi=false;
  async TryRescue(p){
 if(!Engine.Woman(p)){return false;}
 for(let h of $it(this.InOrder(p.Seat))){
@@ -3394,18 +3377,7 @@ if(q.Is(Role.DaoFeng)&&(await this.Want(q,Skill.ShiXue,"抽 4 張牌，然後將
 (await this.DrawCards(q,4));
 (await this.GiveOne(q,Skill.ShiXue,"嗜血：選擇 1 張手牌分給另一位玩家"));
 }
-if(q.Is(Role.HuangQue)){
-let z=(await this.Place(q,this.Others(q.Seat),2,Skill.ZaiHou,"黃雀在後：在一人面前放置最多 2 張黑色情報？（他沒死的話，你要蓋伏）"));
-if(z>=0&&this.P[z].Alive&&q.Is(Role.HuangQue)){(await this.Flip(q,false));}
-}
-}
-if(heir!=null&&heir.Alive&&this.deck.length>0){
-let t=$L.ToList($L.Select($L.Where(this.P,((x)=>x.Alive&&x.Intel.length>0)),((x)=>x.Seat)));
-if(t.length===0||(await this.AskOne(heir.Seat,AskKind.Skill,this.YesNo(),1,"臨危受命：要把一位玩家面前的 1 張情報和牌庫頂的牌調換嗎？",Skill.LinWei)).OptionId!==0){return;}
-let o=this.P[(await this.AskTarget(heir.Seat,t,Skill.LinWei,"臨危受命：要調換誰面前的情報？"))];
-let old=(await this.PickCards(heir,o.Intel,1,1,Skill.LinWei,"臨危受命：選擇要換掉的情報",false,o.Seat))[0],fresh2=(await this.Pop());
-(await this.MoveIntel(o,[old],true,Skill.LinWei));
-(await this.Gain(o,fresh2,heir.Seat,(-1),false));
+if(q.Is(Role.HuangQue)){(await this.Place(q,this.Others(q.Seat),2,Skill.ZaiHou,"黃雀在後：在一人面前放置最多 2 張黑色情報？"));}
 }
 }
  async WantLimit(p,s,text,target){
@@ -3469,11 +3441,10 @@ $C.remove(this.discard,got);
 (await this.Gain(taker,got,(-1),(-1),false));
 }
  async AfterAny(p,from){
-(await this.OfferFuDi(p));
+if(p.Is(Role.SteelK)&&(await this.Want(p,Skill.YanHu,"蓋伏此角色？（之後可以再用警覺）",(-1)))){(await this.Flip(p,false));}
 if(p.Is(Role.DaiLi)&&(await this.Want(p,Skill.YunChou,"抽 1 張牌？",(-1)))){(await this.DrawCards(p,1));}
-}
- async Reverse(p,s){
-if(!s.Is(Role.Beret)||!p.Alive){return;}
+if(from<0||from===p.Seat||!this.P[from].Is(Role.Beret)||!p.Alive){return;}
+let s=this.P[from];
 let good=$L.ToList($L.Where(p.Intel,((c)=>c.Color!==CardColor.Black)));
 if(good.length===0||!(await this.WantLimit(s,Skill.NiZhuan,"將"+$s(p.Name)+"面前的 1 張紅藍情報移到自己面前？",p.Seat))){return;}
 let got=(await this.PickCards(s,good,1,1,Skill.NiZhuan,"逆轉：選擇要移到自己面前的情報",false,p.Seat))[0];
@@ -3608,20 +3579,19 @@ if(look){(await this.ViewHand(p,from,s));}
  async Place(p,targets,max,s,text){
 let black=$L.ToList($L.Where(p.Hand,((c)=>c.Has(CardColor.Black))));
 targets=$L.ToList($L.Where(targets,((x)=>this.P[x].Alive)));
-if(black.length===0||targets.length===0){return (-1);}
-if(text!=null&&(await this.AskOne(p.Seat,AskKind.Skill,this.YesNo(),1,text,s,targets.length===1?targets[0]:(-1))).OptionId!==0){return (-1);}
+if(black.length===0||targets.length===0){return;}
+if(text!=null&&(await this.AskOne(p.Seat,AskKind.Skill,this.YesNo(),1,text,s,targets.length===1?targets[0]:(-1))).OptionId!==0){return;}
 if(s===Skill.XiaoLi||s===Skill.ZaiHou){(await this.Show(p,s,targets.length===1?targets[0]:(-1)));}
 let t=this.P[(await this.AskTarget(p.Seat,targets,s,"要把黑色情報放在誰面前？"))];
 if(s===Skill.ZaiHou){
 (await this.Lay(p,t,(await this.PickCards(p,black,1,Math.min(max,black.length),s,"選擇要放置的黑色手牌（最多 "+Math.min(max,black.length)+" 張，同時放置）",true))));
-return t.Seat;
+return;
 }
 for(let c of $it((await this.PickCards(p,black,1,Math.min(max,black.length),s,"選擇要放置的黑色手牌"+$s((max>1?"（最多 "+max+" 張）":"")),true)))){
-if(!t.Alive||!p.Alive){return t.Seat;}
+if(!t.Alive||!p.Alive){return;}
 $C.remove(p.Hand,c);
 (await this.Gain(t,c,p.Seat,p.Seat,false));
 }
-return t.Seat;
 }
  async PlaceAny(p,from,t,s,text,own,owner){
 let c=(await this.PickCards(p,from,1,1,s,text,own,owner))[0];
@@ -3638,7 +3608,6 @@ if((await this.AskOne(p.Seat,AskKind.Skill,this.YesNo(),1,$s(Names.Of$5(s))+"：
 (await this.Lay(p,t,(await this.PickCards(p,black,1,max,s,"選擇要放置的黑色手牌（最多 "+max+" 張）",true))));
 }
  async Lay(p,t,cards){
-t.LastFrom=p.Seat;
 for(let c of $it(cards)){
 $C.remove(p.Hand,c);
 t.Intel.push(c);
@@ -3679,7 +3648,7 @@ class Engine_Item{
  Firm=false;
  Known=null;
  ExposableBy(skill){
-return !this.Cancelled&&!this.Firm&&this.As!==Func.None&&(skill||this.Skill===Skill.None);
+return !this.Cancelled&&!this.Firm&&this.As!==Func.None&&(skill||this.Skill===Skill.None||this.Skill===Skill.YuMou||this.Skill===Skill.HuanRi);
 }
 }
 class Engine_Transit{
@@ -3697,14 +3666,15 @@ class Engine_Transit{
  Reversed=false;
  FaceUp=false;
  Back=false;
+ Swapped=false;
  Mode=0;
  Known=new Set([]);
 }
 class GameVersion{
- static Number="4.3";
+ static Number="4.5";
  static Date="2027-01-02";
  static get Text(){
-return "v"+$s("4.3");
+return "v"+$s("4.5");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
@@ -3889,7 +3859,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="4.3";
+ static Version="4.5";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3948,7 +3918,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="4.3";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="4.5";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -3999,7 +3969,7 @@ this.token=token;}
 }
 const Role=$enum({None:-1,LaoGui:0,Coder:1,LaoQiang:2,HuangQue:3,ShanLing:4,Beauty:5,XiaoBai:6,Chief:7,Killer:8,Tuxedo:9,QiBai:10,DaoFeng:11,LiuJie:12,XiaoMaGe:13,JiuJiu:14,Beret:15,Viper:16,BlackRose:17,EMei:18,LaoJin:19,FuPing:20,DaiLi:21,Holmes:22,Perfume:23,SteelK:24});
 const Gender=$enum({Male:0,Female:1,Both:2});
-const Skill=$enum({None:0,JiuJi:1,ChengFu:2,YiZhi:3,XianJi:4,HouZhuo:5,HeMou:6,JuJi:7,XueRan:8,JieShang:9,JiZhong:10,QiZu:11,FuDi:12,SuYi:13,DongXi:14,FuJi:15,ZaiHou:16,JingJue:17,YanHu:18,GeQiang:19,TouLong:20,LianJi:21,YuMou:22,YingXiong:23,JiuMei:24,MinRui:25,LianDong:26,FengDu:27,LiangJian:28,ShiXue:29,JingMing:30,AiQing:31,KaoWen:32,SouQu:33,BenSe:34,YinMou:35,YangMou:36,HuanRi:37,TouTian:38,ShouMai:39,ShengDong:40,WuXian:41,XiaoLi:42,YunChou:43,JieLu:44,ZhenXiang:45,GongShou:46,LinWei:47,JieMa:48,XiSheng:49,TanPai:50,DianShe:51,MouLiMou:52,TianYi:53,TangLang:54,FanJi:55,JiaMi:56,HeiWen:57,BuShu:58,ShaYi:59,DuoDuo:60,NiZhuan:61,QingDi:62,ShaShen:63,BianZhuang:64,YanXing:65,GuiJi:66,ChuMai:67,LengXue:68,JiZhi:69,ZaoBi:70,XiJie:71,HeJin:72,ChouHen:73});
+const Skill=$enum({None:0,JiuJi:1,ChengFu:2,YiZhi:3,XianJi:4,HouZhuo:5,HeMou:6,JuJi:7,XueRan:8,JieShang:9,JiZhong:10,QiZu:11,FuDi:12,SuYi:13,DongXi:14,FuJi:15,ZaiHou:16,JingJue:17,YanHu:18,GeQiang:19,TouLong:20,LianJi:21,YuMou:22,YingXiong:23,JiuMei:24,MinRui:25,LianDong:26,FengDu:27,LiangJian:28,ShiXue:29,JingMing:30,AiQing:31,KaoWen:32,SouQu:33,BenSe:34,YinMou:35,YangMou:36,HuanRi:37,TouTian:38,ShouMai:39,ShengDong:40,WuXian:41,XiaoLi:42,YunChou:43,JieLu:44,ZhenXiang:45,GongShou:46,LinWei:47,XiSheng:48,TanPai:49,DianShe:50,MouLiMou:51,TianYi:52,TangLang:53,FanJi:54,JiaMi:55,HeiWen:56,BuShu:57,ShaYi:58,DuoDuo:59,NiZhuan:60,QingDi:61,ShaShen:62,BianZhuang:63,YanXing:64,GuiJi:65,ChuMai:66,LengXue:67,JiZhi:68,ZaoBi:69,XiJie:70,HeJin:71,ChouHen:72});
 class RoleInfo{
  Id=0;
  Name=null;
@@ -4029,10 +3999,10 @@ return s>=Skill.XiSheng;
 }
 }
 $lazy(Roles,{
- All:()=>[Roles.R(Role.LaoGui,"老鬼",Gender.Female,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n城府：被試探時可隱瞞身份，任選牌上的一項行動。\n遺志：死亡時，可將最多 2 張手牌作為一人的情報。\n犧牲（限定）：放 1 張黑色手牌到自己面前並抽 1 張牌，抽完才判定死亡。","死亡時，手牌有 3 張以上紅色"),Roles.R(Role.Coder,"譯電員",Gender.Female,true,"速譯：每回合一次，情報傳遞時，可翻開此角色，檢視傳遞中的情報並抽 1 張牌。\n洞悉：有人成功使用破譯時，可蓋伏此角色。\n解碼：你的黑色密電手牌可以當作破譯使用。\n加密（限定）：你傳出情報時，這回合你的情報不受截獲、調包、轉移、破譯影響；已經打出的也會失效（擋不住截上截）。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoQiang,"老槍",Gender.Male,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n合謀：每回合一次，蓋伏此角色，與一人互看身份牌。若他是翻開的潛伏角色，可再放 1 張黑色手牌到自己面前，把他也蓋伏。\n攤牌（限定）：與一人同時翻開身份牌。","獲得 3 張以上紅色情報"),Roles.R(Role.HuangQue,"黃雀",Gender.Female,true,"潛藏伏擊：翻開此角色，將另一人的 1 張情報放回牌庫頂。\n黃雀在後：其他玩家死亡時，可在一人面前同時放置最多 2 張黑色情報；他沒死的話，蓋伏此角色。\n螳螂捕蟬（限定）：他人回合傳遞情報時，指定一人視為被鎖定。","潛伏與軍情各至少一人死亡"),Roles.R(Role.ShanLing,"閃靈",Gender.Female,true,"狙擊：翻開此角色，將另一人最多 3 張情報置入棄牌堆。\n點射（限定）：燒毀場上任意 1 張情報。","親手讓一位紅藍情報不超過 2 張的玩家死亡"),Roles.R(Role.Beauty,"大美女",Gender.Female,false,"精明：抽牌階段改為抽 3 張牌。\n愛情：自己回合，翻開身份牌，燒毀場上最多 3 張黑色情報。\n仇恨（限定）：棄掉全部手牌，將自己的 1 張黑色情報移到一名男性面前（自己回合要先傳出情報）。","男性角色達成勝利條件時，你面前沒有黑色情報"),Roles.R(Role.XiaoBai,"小白",Gender.Both,false,"喬裝：同時視為男性與女性。\n收買：交給一人（6－你面前情報的顏色數）張手牌，獲得他面前的 1 張情報。\n出賣（限定）：棄掉自己面前 2 張紅藍情報，獲得另一人面前的 1 張情報。","你第一個死亡，或潛伏與軍情其中一方全滅"),Roles.R(Role.Chief,"情報處長",Gender.Male,false,"隔牆有耳：成功使用試探時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n偷龍轉鳳：情報傳到你面前時，可將該情報與牌庫頂第一張牌調換（每回合一次）。\n鑿壁偷光（限定）：發動偷龍轉鳳時，先看牌庫頂最多 5 張，挑 1 張來調換，原本的情報放到牌庫頂。","獲得 3 張以上紅色情報"),Roles.R(Role.Killer,"職業殺手",Gender.Male,false,"連擊：有人獲得你傳出的黑色情報時，抽 2 張牌，然後可在他面前再放置 1 張黑色情報。\n預謀：你的密電牌可以當作鎖定使用。\n冷血（限定）：出牌階段，這回合你的所有手牌都能當作鎖定，而且不能被無效。","親手讓另一人成為第二位或以後死亡的玩家"),Roles.R(Role.Tuxedo,"禮服蒙面人",Gender.Male,false,"英雄：獲得黑色情報時，可抽 3 張牌，然後將 1 張手牌放回牌庫頂。\n救美：一位女性死亡時，可翻開身份牌，燒毀她面前所有黑色情報來拯救她。\n情敵（限定）：一名男性死亡時，收走他的全部手牌。","一位女性達成勝利條件"),Roles.R(Role.QiBai,"柒佰",Gender.Male,false,"敏銳：可在他人回合使用鎖定。\n聯動：每回合一次，成功使用鎖定時，抽 3 張牌，然後將 1 張手牌分給另一人。\n風度：你因為一位存活、角色公開的女性給你的情報而獲勝時，她一同勝利。\n變裝（限定）：將 1 張直達牌當作鎖定使用，不能被無效。","獲得 5 張以上紅藍情報"),Roles.R(Role.DaoFeng,"刀鋒",Gender.Male,false,"亮劍：回合開始、抽牌之前，可指定任意人數被鎖定。\n嗜血：其他玩家死亡時，可抽 4 張牌，然後將 1 張手牌分給另一人。\n殺意（限定）：自己回合，將 1 張黑色手牌當作直達傳出。","潛伏與軍情各至少一人死亡"),Roles.R(Role.LiuJie,"六姐",Gender.Female,false,"拷問：成功試探一人時，可先抽取他的 1 張手牌，再結算試探。\n搜取：有玩家死亡時，檢視他的手牌，可拿 1 張加入手牌或作為自己的情報。\n嚴刑（限定）：你的試探讓人抽牌或棄牌時，可在他面前放置 1 張黑色情報。","獲得 6 張以上情報"),Roles.R(Role.XiaoMaGe,"小馬哥",Gender.Male,false,"英雄本色：獲得黑色情報時，抽 2 張牌，然後可在一人面前放置 1 張黑色情報。\n殺身成仁（限定）：獲得第 3 張黑色情報時，先發動英雄本色，判定勝利之後才判定死亡。","潛伏與軍情各至少一人死亡"),Roles.R(Role.JiuJiu,"怪盜九九",Gender.Male,false,"陰謀：有人獲得你傳出的黑色情報時，可抽取任意一人的 1 張手牌。\n陽謀：你獲得其他玩家傳出的黑色情報時，可檢視一人的手牌，然後隨機抽取 1 張。\n詭計（限定）：將自己面前的 1 張紅藍情報收回手牌。","手牌達到 10 張以上"),Roles.R(Role.Beret,"貝雷帽",Gender.Male,false,"換日：你的黑色手牌可以當作鎖定使用。\n偷天：有人獲得你傳出的黑色情報時，可將他面前的 1 張情報收進手牌。\n逆轉（限定）：有人獲得你傳出的黑色情報時，將他面前的 1 張紅藍情報移到自己面前。","手牌集齊 3 張純紅色與 3 張純藍色"),Roles.R(Role.Viper,"蝮蛇",Gender.Male,false,"聲東擊西：情報傳遞時，可蓋伏此角色，視為使用調虎離山。\n彈藥無限：沒有手牌時，可翻開此角色並抽 2 張牌。\n合金裝備（限定）：這回合你不會因為黑色情報死亡；回合結束時，燒毀你這回合獲得的黑色情報。","有人達成勝利條件時沒有玩家死亡（你奪走勝利，獨自獲勝）"),Roles.R(Role.BlackRose,"黑玫瑰",Gender.Female,true,"血染玫瑰：翻開此角色並指定一人，展示牌庫頂兩張牌。然後可在他面前放置最多（其中黑色牌張數＋1）張黑色情報。\n黑色之吻（限定）：自己回合，將 1 張黑色手牌當作直達傳出，對方視為被鎖定。","親手讓一位有 3 張以上紅藍情報的玩家死亡"),Roles.R(Role.EMei,"峨眉峰",Gender.Male,true,"截上截：他人回合傳遞情報時，可翻開此角色，視為使用截獲。\n計中計：傳到你面前的情報被別人截獲或調包時，可抽 1 張牌，並燒毀他面前的 1 張情報。\n謀裡謀（限定）：你截獲情報後，從棄牌堆拿 1 張不同顏色的牌作為自己的情報。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoJin,"老金",Gender.Male,true,"棄車保帥：你的牌被識破時，可翻開此角色，抽 5 張牌，再將 1 張手牌放回牌庫頂，之後才檢查任務。\n釜底抽薪：每回合一次，獲得情報時，可放 1 張黑色情報到自己面前並蓋伏此角色，然後可在另一人面前放置 1 張情報。\n天衣無縫（限定）：這回合你使用的牌立即生效，其他人不能回應。","手牌集齊 3 張純紅色與 3 張純藍色"),Roles.R(Role.FuPing,"浮萍",Gender.Female,true,"先機：翻開此角色，抽取另一人最多 3 張手牌，然後他抽 1 張牌。\n後著：死亡時，可檢視另一人的手牌，將其中 1 張放到一人面前。\n部屬（限定）：發動後著時，先多檢視一人的手牌。","成為第二位或以後死亡的玩家"),Roles.R(Role.DaiLi,"戴笠",Gender.Male,false,"笑裡藏刀：其他玩家獲得你傳出的紅藍情報時，可在他面前放置 1 張黑色情報。\n運籌帷幄：獲得情報時，可抽 1 張牌。\n咄咄逼人（限定）：你的試探讓人抽牌或棄牌時，在他面前放置最多 2 張黑色情報。","獲得 3 張以上藍色情報"),Roles.R(Role.Holmes,"福爾摩斯",Gender.Male,false,"揭露：情報傳遞時，可棄 1 張手牌，翻開傳遞中面朝下的情報；若為黑色，抽 2 張牌。\n真相：有人成功使用試探時，先檢視該試探。\n細節（限定）：獲得黑色情報時，可從手牌再放 1 張情報到自己面前。","獲得 3 張以上紅色情報"),Roles.R(Role.Perfume,"致命香水",Gender.Female,false,"攻守兼備：成功使用鎖定或調虎離山時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n臨危受命：其他玩家死亡、翻開身份牌前，可將你的身份牌移出遊戲，取得他的身份牌；然後可將一人面前的 1 張情報與牌庫頂的牌調換。\n急中生智（限定）：將自己面前的 1 張情報當作任意功能牌使用（試探除外）。","無（只能靠臨危受命換身份獲勝）"),Roles.R(Role.SteelK,"鋼鐵特工K",Gender.Male,true,"警覺：有人使用卡牌時，可翻開此角色，視為使用識破。\n掩護：將另一人面前的 1 張黑色情報移到自己面前，然後蓋伏此角色（會讓你湊滿 3 張紅或藍的混色情報除外）。\n反擊（限定）：有人使用識破時，使它無效，並將那張牌收進手牌。","手牌集齊 4 張鎖定")],
+ All:()=>[Roles.R(Role.LaoGui,"老鬼",Gender.Female,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n城府：被試探時可隱瞞身份，任選牌上的一項行動。\n遺志：死亡時，可將最多 2 張手牌作為一人的情報。\n犧牲（限定）：放 1 張黑色手牌到自己面前並抽 1 張牌，抽完才判定死亡。","死亡時，手牌有 3 張以上紅色"),Roles.R(Role.Coder,"譯電員",Gender.Female,true,"速譯：情報傳遞時，可翻開此角色，檢視傳遞中的情報並抽 1 張牌。\n洞悉：有人成功使用破譯或識破時，可蓋伏此角色。\n加密（限定）：你傳出情報時，這回合你的情報不受截獲、調包、轉移、破譯影響；已經打出的也會失效（擋不住截上截）。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoQiang,"老槍",Gender.Male,true,"就計：被試探或鎖定時，可翻開此角色，然後抽 2 張牌。\n合謀：蓋伏此角色，與一人互看身份牌。若他是翻開的潛伏角色，可再放 1 張黑色手牌到自己面前，把他也蓋伏。\n攤牌（限定）：與一人同時翻開身份牌。","獲得 3 張以上紅色情報"),Roles.R(Role.HuangQue,"黃雀",Gender.Female,true,"潛藏伏擊：翻開此角色，將另一人的 1 張情報放回牌庫頂。\n黃雀在後：其他玩家死亡時，可在一人面前同時放置最多 2 張黑色情報。\n螳螂捕蟬（限定）：他人回合傳遞情報時，指定一人視為被鎖定。","潛伏與軍情各至少一人死亡"),Roles.R(Role.ShanLing,"閃靈",Gender.Female,true,"狙擊：翻開此角色，將另一人最多 3 張情報置入棄牌堆。\n點射（限定）：燒毀場上任意 1 張情報。","親手讓一位沒有紅藍情報的玩家死亡"),Roles.R(Role.Beauty,"大美女",Gender.Female,false,"精明：抽牌階段改為抽 3 張牌。\n愛情：自己回合，翻開身份牌，燒毀場上最多 3 張黑色情報。\n仇恨（限定）：棄掉全部手牌，將自己的 1 張黑色情報移到一名男性面前（自己回合要先傳出情報）。","男性角色達成勝利條件時，你的黑色情報不超過 1 張"),Roles.R(Role.XiaoBai,"小白",Gender.Both,false,"喬裝：同時視為男性與女性。\n收買：交給一人 4 張手牌，獲得他面前的 1 張情報。\n出賣（限定）：棄掉自己面前 2 張紅藍情報，獲得另一人面前的 1 張情報。","你第一個死亡，或潛伏與軍情其中一方全滅"),Roles.R(Role.Chief,"情報處長",Gender.Male,false,"隔牆有耳：成功使用試探時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n偷龍轉鳳：情報傳到你面前時，可將該情報與牌庫頂第一張牌調換（每次傳遞一次）。\n鑿壁偷光（限定）：發動偷龍轉鳳時，先看牌庫頂最多 5 張，挑 1 張來調換，原本的情報放到牌庫頂。","獲得 3 張以上紅色情報"),Roles.R(Role.Killer,"職業殺手",Gender.Male,false,"連擊：有人獲得你傳出的黑色情報時，抽 2 張牌，然後可在他面前再放置 1 張黑色情報。\n預謀：你的密電牌可以當作鎖定使用。\n冷血（限定）：出牌階段，這回合你的所有手牌都能當作鎖定，而且不能被無效。","親手讓另一人成為第二位或以後死亡的玩家"),Roles.R(Role.Tuxedo,"禮服蒙面人",Gender.Male,false,"英雄：獲得黑色情報時，可抽 3 張牌，然後將其中 1 張放回牌庫頂。\n救美：一位女性死亡時，可翻開身份牌，燒毀她面前所有黑色情報來拯救她。\n情敵（限定）：一名男性死亡時，收走他的全部手牌。","一位女性達成勝利條件"),Roles.R(Role.QiBai,"柒佰",Gender.Male,false,"敏銳：可在他人回合使用鎖定。\n聯動：成功使用鎖定時，抽 3 張牌，然後將 1 張手牌分給另一人。\n風度：你達成勝利條件時，選擇一位女性一同勝利。\n變裝（限定）：將 1 張直達牌當作鎖定使用，不能被無效。","獲得 5 張以上紅藍情報"),Roles.R(Role.DaoFeng,"刀鋒",Gender.Male,false,"亮劍：回合開始、抽牌之前，可指定任意人數被鎖定。\n嗜血：其他玩家死亡時，可抽 4 張牌，然後將 1 張手牌分給另一人。\n殺意（限定）：自己回合，將 1 張黑色手牌當作直達傳出。","潛伏與軍情各至少一人死亡"),Roles.R(Role.LiuJie,"六姐",Gender.Female,false,"拷問：成功試探一人時，可先抽取他的 1 張手牌，再結算試探。\n搜取：有玩家死亡時，檢視他的手牌，可拿 1 張加入手牌或作為自己的情報。\n嚴刑（限定）：你的試探讓人抽牌或棄牌時，棄掉他的全部手牌。","獲得 6 張以上情報"),Roles.R(Role.XiaoMaGe,"小馬哥",Gender.Male,false,"英雄本色：獲得黑色情報時，抽 2 張牌，然後可在一人面前放置 1 張黑色情報。\n殺身成仁（限定）：獲得第 3 張黑色情報時，先發動英雄本色，判定勝利之後才判定死亡。","潛伏與軍情各至少一人死亡"),Roles.R(Role.JiuJiu,"怪盜九九",Gender.Male,false,"陰謀：有人獲得你傳出的黑色情報時，可抽取任意一人的 1 張手牌。\n陽謀：你獲得傳出的黑色情報時，可檢視一人的手牌，然後隨機抽取 1 張。\n詭計（限定）：將自己面前的 1 張紅藍情報收回手牌。","手牌達到 10 張以上"),Roles.R(Role.Beret,"貝雷帽",Gender.Male,false,"換日：你的黑色手牌可以當作鎖定使用。\n偷天：有人獲得你傳出的黑色情報時，可將他面前的 1 張情報收進手牌。\n逆轉（限定）：有人獲得你傳出的情報時，將他面前的 1 張紅藍情報移到自己面前。","手牌集齊 3 張紅色與 3 張藍色"),Roles.R(Role.Viper,"蝮蛇",Gender.Male,false,"聲東擊西：情報傳遞時，可蓋伏此角色，視為使用調虎離山。\n彈藥無限：沒有手牌時，可翻開此角色並抽 2 張牌。\n合金裝備（限定）：這回合你不會因為黑色情報死亡；回合結束時，燒毀你這回合獲得的黑色情報。","有人達成勝利條件時沒有玩家死亡（你奪走勝利，獨自獲勝）"),Roles.R(Role.BlackRose,"黑玫瑰",Gender.Female,true,"血染玫瑰：翻開此角色並指定一人，展示牌庫頂兩張牌。其中有黑色時，可在他面前放置最多 3 張黑色情報；否則最多 1 張。\n黑色之吻（限定）：自己回合，將 1 張黑色手牌當作直達傳出，對方視為被鎖定。","親手讓一位有 3 張以上紅藍情報的玩家死亡"),Roles.R(Role.EMei,"峨眉峰",Gender.Male,true,"截上截：他人回合傳遞情報時，可翻開此角色，視為使用截獲。\n計中計：傳到你面前的情報被別人截獲或調包時，可抽 1 張牌，並燒毀他面前的 1 張情報。\n謀裡謀（限定）：你截獲情報後，從棄牌堆拿 1 張不同顏色的牌作為自己的情報。","獲得 3 張以上藍色情報"),Roles.R(Role.LaoJin,"老金",Gender.Male,true,"棄卒保帥：你的牌被識破時，可翻開此角色，抽 6 張牌，再將 2 張手牌依任意順序放回牌庫頂，之後才檢查任務。\n釜底抽薪：獲得黑色情報時，可再放 1 張黑色情報到自己面前並蓋伏此角色，然後在任意位玩家面前各放置 1 張情報。\n天衣無縫（限定）：這回合你使用的牌立即生效，其他人不能回應。","手牌集齊 3 張紅色與 3 張藍色"),Roles.R(Role.FuPing,"浮萍",Gender.Female,true,"先機：翻開此角色，抽取另一人最多 3 張手牌，然後他抽 1 張牌。\n後著：死亡時，可檢視另一人的手牌，將其中 1 張放到一人面前。\n部屬（限定）：發動後著時，先多檢視一人的手牌。","成為第二位或以後死亡的玩家"),Roles.R(Role.DaiLi,"戴笠",Gender.Male,false,"笑裡藏刀：其他玩家獲得你傳出的紅藍情報時，可在他面前放置 1 張黑色情報。\n運籌帷幄：獲得情報時，可抽 1 張牌。\n咄咄逼人（限定）：你的試探讓人抽牌或棄牌時，在他面前放置最多 2 張黑色情報。","獲得 3 張以上藍色情報"),Roles.R(Role.Holmes,"福爾摩斯",Gender.Male,false,"揭露：情報傳遞時，可棄 1 張手牌，翻開傳遞中的密電；若為黑色，抽 2 張牌。\n真相：有人成功使用試探時，先檢視該試探。\n細節（限定）：獲得黑色情報時，可從手牌再放 1 張情報到自己面前。","獲得 3 張以上紅色情報"),Roles.R(Role.Perfume,"致命香水",Gender.Female,false,"攻守兼備：成功使用鎖定或調虎離山時，抽 2 張牌，然後將 1 張手牌放回牌庫頂。\n臨危受命：其他玩家死亡、翻開身份牌前，可將你的身份牌移出遊戲，取得他的身份牌。\n急中生智（限定）：將自己面前的 1 張情報當作任意功能牌使用（試探除外）。","無（只能靠臨危受命換身份獲勝）"),Roles.R(Role.SteelK,"鋼鐵特工K",Gender.Male,true,"警覺：有人使用卡牌時，可翻開此角色，視為使用識破。\n掩護：獲得情報時，可蓋伏此角色。\n反擊（限定）：有人使用識破時，使它無效，並將那張牌收進手牌。","手牌集齊 4 張識破")],
  limits:()=>[Skill.XiSheng,Skill.JiaMi,Skill.TanPai,Skill.TangLang,Skill.DianShe,Skill.ChouHen,Skill.ChuMai,Skill.ZaoBi,Skill.LengXue,Skill.QingDi,Skill.BianZhuang,Skill.ShaYi,Skill.YanXing,Skill.ShaShen,Skill.GuiJi,Skill.NiZhuan,Skill.HeJin,Skill.HeiWen,Skill.MouLiMou,Skill.TianYi,Skill.BuShu,Skill.DuoDuo,Skill.XiJie,Skill.JiZhi,Skill.FanJi],
- TurnSkills:()=>[Skill.LiangJian,Skill.TouLong,Skill.HeMou,Skill.LianDong,Skill.FuDi],
- Active:()=>[Skill.SuYi,Skill.JieMa,Skill.HeMou,Skill.JuJi,Skill.JieShang,Skill.FuJi,Skill.JingJue,Skill.YanHu,Skill.XueRan,Skill.XianJi,Skill.ShouMai,Skill.JieLu,Skill.ShengDong,Skill.WuXian,Skill.AiQing]});
+ TurnSkills:()=>[Skill.LiangJian,Skill.TouLong],
+ Active:()=>[Skill.SuYi,Skill.HeMou,Skill.JuJi,Skill.JieShang,Skill.FuJi,Skill.JingJue,Skill.YanHu,Skill.XueRan,Skill.XianJi,Skill.ShouMai,Skill.JieLu,Skill.ShengDong,Skill.WuXian,Skill.AiQing]});
 class Variant{
  Name=null;
  Lurker=0;
@@ -4173,7 +4143,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="4.3"){
+if(x.M.Version!=="4.5"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -4693,7 +4663,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="4.3"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="4.5"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -11584,7 +11554,7 @@ this.Head("好幾個人都想回應",22,378);
 this.Points(22,426,620,20,["大家同時決定要不要出牌，一次只會打出一張。","同時有人要出牌時，從上一位出牌者的右手邊開始算，先輪到的人先出。","連線時，每次回應的時間由房主設定，時間到當作不回應。"]);
 Theme.At(HelpPage.Box(688,270),688,362,this.body);
 this.Head("功能卡和角色技能",710,378);
-this.Points(710,426,640,20,["角色技能的優先權比功能卡高，不能用【識破】擋下。","例外：鋼鐵特工K的「警覺」可以擋下把牌「當作」其他卡使用的技能，例如預謀、換日、聲東擊西。","截上截視為截獲，可以決定收不收；別人再打出的【截獲】搶不走。"]);
+this.Points(710,426,640,20,["角色技能的優先權比功能卡高，不能用【識破】擋下。","例外：預謀、換日是把手牌當鎖定用，可以識破；鋼鐵特工K的「警覺」連聲東擊西這類技能也能擋。","截上截視為截獲，可以決定收不收；別人再打出的【截獲】搶不走。"]);
 }
  People(){
 Theme.At(HelpPage.Box(666,352),0,0,this.body);
@@ -11632,7 +11602,7 @@ Theme.At(Theme.Text(lv[i*2+1],16,Theme.Dim),22+i*336,670,this.body);
 }
 }
  Ask(){
-let q=["第 3 張紅色和第 3 張黑色是同一張混色牌，算贏還是死？","算贏。勝利優先於死亡。","被鎖定了，還能用什麼牌？","可以用識破擋掉鎖定、用調包換掉內容。但不能轉移，情報傳到面前就要收。","截獲之後一定要收嗎？","不一定。不收的話，情報會回到原本的路線繼續傳。","破譯看完內容，一定要收嗎？","不用，看完還是可以拒收。猜中顏色可以公開並抽 1 張牌；不公開就不能抽。","燒毀可以燒紅色或藍色情報嗎？","不行，只能燒黑色。混色牌也算黑色，可以燒。","識破可以擋角色技能嗎？","不行，識破只能擋功能卡。","真偽莫辨算傳出情報嗎？","不算，這回合還是要再傳 1 張，記得留一張手牌。","用真偽莫辨或博弈害死人，算誰殺的？","算使用的人親手殺死，會影響和殺人有關的任務。","試探的結果可以說謊嗎？","一般角色不行，系統會照身份執行。只有老鬼翻開後可以用「城府」隱瞞。","為什麼明明達成條件，卻是蝮蛇贏？","醬油蝮蛇活著，而且整局沒有人死亡時，他會奪走勝利、獨自獲勝。"];
+let q=["第 3 張紅色和第 3 張黑色是同一張混色牌，算贏還是死？","算贏。勝利優先於死亡。","被鎖定了，還能用什麼牌？","可以用識破擋掉鎖定、用調包換掉內容。但不能轉移，情報傳到面前就要收。","截獲之後一定要收嗎？","不一定。不收的話，情報會回到原本的路線繼續傳。","破譯看完內容，一定要收嗎？","不用，看完還是可以拒收。猜中顏色可以公開並抽 1 張牌；不公開就不能抽。","燒毀可以燒紅色或藍色情報嗎？","不行，只能燒黑色。混色牌也算黑色，可以燒。","識破可以擋角色技能嗎？","不行，識破只能擋功能卡。預謀、換日是把手牌當鎖定用，所以可以識破。","真偽莫辨算傳出情報嗎？","不算，這回合還是要再傳 1 張，記得留一張手牌。","用真偽莫辨或博弈害死人，算誰殺的？","算使用的人親手殺死，會影響和殺人有關的任務。","試探的結果可以說謊嗎？","一般角色不行，系統會照身份執行。只有老鬼翻開後可以用「城府」隱瞞。","為什麼明明達成條件，卻是蝮蛇贏？","醬油蝮蛇活著，而且整局沒有人死亡時，他會奪走勝利、獨自獲勝。"];
 for(let i=0;i<Math.trunc(q.length/2);i++){
 let x=i%2*694,y=Math.trunc(i/2)*143;
 Theme.At(HelpPage.Box(682,131),x,y,this.body);
@@ -11773,7 +11743,7 @@ HelpPage.Tag(g,"● 紅 2",182,6,Theme.Red);
 HelpPage.Tag(g,"不接收",180,104,Theme.PanelHi);
 }))];});
 case Func.Expose:
-return $init(new HelpPage_Info(),$o1=>{$o1.When="有人使用功能卡時";$o1.Effect="讓一張正在使用的功能卡無效。";$o1.Notes=["識破也可以再被識破。","擋不了角色技能。","大家輪流疊牌回應，最後打出的牌最先生效。"];$o1.Title="識破，又被別人識破";$o1.Shots=[new HelpPage_Shot("電腦1 對你使用鎖定。",((g)=>{
+return $init(new HelpPage_Info(),$o1=>{$o1.When="有人使用功能卡時";$o1.Effect="讓一張正在使用的功能卡無效。";$o1.Notes=["識破也可以再被識破。","擋不了角色技能；但預謀、換日打出的鎖定可以擋。","大家輪流疊牌回應，最後打出的牌最先生效。"];$o1.Title="識破，又被別人識破";$o1.Shots=[new HelpPage_Shot("電腦1 對你使用鎖定。",((g)=>{
 HelpPage.Table(g);
 HelpPage.Put(g,up(Func.Lock,CardColor.Red,Trans.Cipher,46),89,58);
 HelpPage.Tag(g,"第 1 張",112,38,Theme.PanelHi);
@@ -12275,7 +12245,7 @@ class NewsPage extends Canvas{
  constructor(close){super();this.Width=1440;
 this.Height=860;
 this.Background=Theme.Felt;
-Settings.SeenNews="4.3";
+Settings.SeenNews="4.5";
 Settings.Save();
 let t=Theme.Text("更新內容",46,Theme.Paper,true);
 t.FontFamily=Theme.Kai;
@@ -12310,7 +12280,7 @@ list.Children.Add($init(new Border(),$o1=>{$o1.Child=sp;$o1.Width=1000;$o1.Margi
 Theme.At($init(new ScrollViewer(),$o1=>{$o1.Content=list;$o1.Width=1020;$o1.Height=744;$o1.VerticalScrollBarVisibility=ScrollBarVisibility.Auto;}),220,96,this);}
 }
 $lazy(NewsPage,{
- All:()=>[new Update("4.3","2027-01-02",["刀鋒的殺意、六姐的嚴刑改回限定技能，每局只能發動一次（嚴刑的效果仍是放置 1 張黑色情報）"]),new Update("4.2","2027-01-02",["身份自動標記：確定場上已經沒有醬油時（已死亡、換了陣營，或你自己就是醬油），「不是軍情」會直接標成潛伏，「不是潛伏」標成軍情","角色技能改照風聲黑名單：血染玫瑰最多放「翻出的黑色牌張數＋1」張；收買改為交出（6－自己情報顏色數）張手牌","老金：棄車保帥抽 5 放回 1；釜底抽薪改成獲得任何情報都能用、每回合一次、只放給另一人 1 張","譯電員：新增「解碼」，黑色密電手牌可當破譯；洞悉只對破譯有效；速譯每回合一次。老槍的合謀、柒佰的聯動、情報處長的偷龍轉鳳也是每回合一次","鋼鐵特工K：掩護改成把別人的 1 張黑色情報移到自己面前再蓋伏；任務改成集齊 4 張鎖定","六姐：嚴刑改成放 1 張黑色情報，不限次數。刀鋒：殺意不限次數。柒佰：風度改成讓他獲勝的情報若來自一位女性，她一同勝利","福爾摩斯的揭露也能翻直達；大美女的愛情在自己回合傳遞情報時也能用；禮服蒙面人的英雄可以放回任何 1 張手牌；貝雷帽的逆轉只對黑色情報觸發；怪盜九九的陽謀不含自己傳的情報","黃雀的黃雀在後：對方沒死就要蓋伏；致命香水的臨危受命之後可以把 1 張情報和牌庫頂調換","任務調整：大美女要面前沒有黑色情報；閃靈改成對方紅藍情報不超過 2 張；貝雷帽、老金的紅藍手牌不含混色牌"]),new Update("4.1","2027-01-02",["聊天室可以改成和對局紀錄左右並排，按聊天室上方的「左右並排／上下排列」隨時切換","回等候室的過場動畫：卷宗上的照片改成這一局的贏家，並寫上玩家名稱"]),new Update("4.0","2027-01-02",["對局紀錄：有人的情報數量變動時，會列出他目前的紅、藍、黑張數","修正電腦要殺人時的語音沒有即時播出、到結算才出現","新增四段過場動畫：房主按下開始、所有人選完角色（點一下可以跳過）、離開對局、結算後回等候室","全新卡背：功能卡、角色卡、陣營卡各有自己的圖案","勾選用角色名稱代替玩家名稱時，試探紀錄、提示文字、動畫等地方也一起套用","電腦更聰明：蝮蛇不會太早開合金裝備、開了也不會再浪費燒毀；不再重複燒毀、截獲或調離同一個目標"]),new Update("3.9","2027-01-02",["燒毀特效重做：情報從四周著火，越燒越小塊，音效也換新","選擇要燒毀的情報時，玩家名稱下方會顯示他的角色","選牌視窗蓋住牌桌時，可以按「查看牌桌」暫時收起，看完再回來選","單機對戰可以暫停","開房時勾選的特殊規則會反底高亮","5 人、7 人標準局的「換陣營」改成可以選擇開或關","由試探或公開文件確定身份的玩家，標記會固定，不能再手動更改","角色圖鑑戰績的「機密任務」改成「醬油勝利」"]),new Update("3.8","2027-01-02",["修正嚴重錯誤：禮服蒙面人發動「英雄」、選牌放回牌庫頂時，整局會中斷並跳出「主機發生錯誤」","主選單點右上角的版本號，可以看每一版的更新內容"]),new Update("3.7","2027-01-02",["陣營名稱改成潛伏、軍情、醬油；回合流程的「收尾」改成「結束回合」","公開文件推理出的身份會自動標記，和試探的結果一起推算","對局紀錄加上「第 n 輪」、關鍵字搜尋，玩家名字改成粗體","單機模式也有聊天室，並新增快速表情","電腦會防蝮蛇這類會奪走勝利的角色；關鍵時刻會說話","蝮蛇的合金裝備擋下死亡時，有專屬動畫","結算畫面標示中途換陣營的醬油","已使用技能後面的備註改成白色"]),new Update("3.6","2027-01-02",["新增線上聊天室","點開邀請連結就會直接進房，不用輸入房號","對局紀錄可以改成顯示角色名稱，已知身份的玩家名字會上陣營色","對局結束後可以回頭查看整局紀錄","陣營文字上色：潛伏紅、軍情藍、醬油綠"]),new Update("3.5","2027-01-02",["遊戲名稱改為「風聲」"]),new Update("3.4","2027-01-02",["技能名稱照規則書分色：藍色回應式、紅色自動式、黃色限定","已發動的技能改成暗灰色；整局都不能再用的，名稱再加刪除線"]),new Update("3.3","2027-01-02",["規則改照「黑名單」規則書：試探猜中抽 1 張、亮劍可鎖定任意人數等","5 人與 7 人標準局新增「換陣營」，附全場特效","畫面會自動填滿視窗，設定裡可以選畫面比例、介面大小和全螢幕"]),new Update("3.2","2027-01-02",["電腦更積極拿情報：比較敢收看不到內容的密電，看到己方顏色經過會用截獲去搶","也會看是誰傳的，隊友傳來的較放心收、可疑的人傳來的較提防"]),new Update("3.1","2027-01-01",["限定技能特效修改：螳螂捕蟬改成鏡頭一路後拉，獵人背後還有黃雀","殺意改成放大目標一刀斬斷，換新音效","咄咄逼人改成三次逼近的特寫","反擊改成鋼鐵鐵拳連砸兩下，換成沉重的鋼鐵音效"]),new Update("3.0","2027-01-01",["主頁改成三陣營角色對峙，每次載入換不同角色","25 個限定技能都有專屬特效和音效","開房可以分開選「出牌時間」（每回合 45／90／180 秒、無限制）與「回應時間」（每次 5／10／20 秒、無限制），無限制時等太久會提示，房主可以請電腦代為決定","彈孔改成寫實的玻璃裂紋"]),new Update("2.9","2027-01-01",["介面調整：傳遞方式移到牌的左上角，手牌重疊時也看得到，並補上牌名","差一張就獲勝或死亡時數字會發亮","桌面中央顯示輪到誰和回合階段","註記改成鉛筆按鈕、情報牌放大","音量等收進「設定」","「總是不回應」縮小","等候室分區，並記住上次的房間設定","手機直拿時提示轉橫"]),new Update("2.8","2027-01-01",["試探確定對方真實陣營時，跳出「身份曝光」特效（只有看得到試探內容的人會看到）","試探紀錄簡化成只顯示結果"]),new Update("2.7","2027-01-01",["新增「遊戲說明」：回合流程、傳遞方式、勝利與死亡、功能卡（14 張都有情境範例）、結算順序、身份與角色、模式與設定、常見問題","主選單與牌桌右側都能打開"]),new Update("2.6","2027-01-01",["蝮蛇勝利動畫的裂痕重做：卡圖沿著裂縫碎開，毒牙咬穿畫面時像玻璃被擊中"]),new Update("2.5","2027-01-01",["連線新增「出牌時間」：不限時、標準、快速，時間到由電腦代為決定"]),new Update("2.4","2027-01-01",["電腦推理加強：湊滿 3 張同色卻沒獲勝的人，所有難度都知道他不是那個陣營，不再把己方顏色傳給他","看得到的致勝或致死情報不再判斷錯誤"]),new Update("2.3","2027-01-01",["牌放大時一律留在畫面內，靠近上緣的玩家不會再被切掉","上排座位的「鎖定」「調離」標籤也不再被切到"]),new Update("2.2","2027-01-01",["電腦新增「瘋狂」難度：非常積極殺人","新增 4 人模式：4 人（潛伏 1、軍情 1、醬油 2）、4 人簡易（潛伏 2、軍情 2）"]),new Update("2.1","2027-01-01",["功能卡改照「黑名單 功能卡效果」文件：新增博弈、權衡、增援、調包、轉移、公開文件，拿掉退回，牌組改為 113 張","鎖定、調虎離山、截獲、破譯、真偽莫辨的規則一併修正","技能說明：已發動的註記移到該技能最後面","每回合一次的技能改成藍字"]),new Update("2.0","2027-01-01",["角色技能與任務改用新文件：23 位角色的技能更新，每位角色新增 1 個限定技能（每局一次，黃字標示，用過標紅）","貝雷帽的任務改為手牌 3 紅 3 藍"]),new Update("1.14","2027-01-01",["偷龍轉鳳改為每次傳遞只能發動一次"]),new Update("1.13","2027-01-01",["更新戴笠、情報處長的卡面"]),new Update("1.12","2027-01-01",["新增「專長補給」：開房可勾選，技能要用的牌起手一定有一張，之後每兩次回合抽牌至少進一張","網頁版修正：角色技能全部被標成「已發動」、「離開遊戲」按了沒有反應"]),new Update("1.11","2027-01-01",["結算畫面：滑鼠移到醬油玩家上，會顯示他的獲勝條件","網頁版修正打開試探紀錄時跳出的錯誤"]),new Update("1.10","2027-01-01",["選擇要燒毀的情報時放大顯示，直接點牌就能燒","自己傳的情報回到情報處長面前時，可以先用偷龍轉鳳調換，電腦也會這樣做"]),new Update("1.9","2027-01-01",["結算畫面改版：勝利者放大顯示在上方並標出獲勝方式，其他玩家排在下方，公布角色和陣營"]),new Update("1.8","2027-01-01",["電腦玩家：直達時不再對指定對象以外的人用【調虎離山】","鎖定某人後，不再無故把直達給別人"]),new Update("1.7","2027-01-01",["電腦玩家：情報下一個就會輪到自己時，不再浪費【截獲】"]),new Update("1.6","2027-01-01",["區網開房時，房主可以分別開放「全玩家自選陣營」和「全玩家自選角色」"]),new Update("1.5","2027-01-01",["功能牌連鎖時，牌的上方標示使用順序，最後使用的標「先生效」","【識破】會標出是對哪一張牌發動"]),new Update("1.4","2027-01-01",["勝利動畫更新：蝮蛇奪走勝利改成雙眼撲咬、殲滅敵方改成槍響與彈孔、最後倖存改成橢圓形熄燈","動畫結束時不再閃出牌桌"]),new Update("1.3","2027-01-01",["新增混色牌模式（紅黑、藍黑），在等候室勾選"]),new Update("1.2","2027-01-01",["角色技能的優先權高於功能牌：視為鎖定、識破、調虎離山、截獲的技能，都不會被功能牌無效"]),new Update("1.1","2027-01-01",["單機對戰可以自己指定陣營和角色","福爾摩斯用【真相】看過的試探，也會留下紀錄"]),new Update("1.0","2027-01-01",["第一個有版本號的版本","電腦三種難度改成不同個性","傳遞中的情報標示由誰傳出","刀鋒、職業殺手、譯電員換新圖"])]});
+ All:()=>[new Update("4.5","2027-01-02",["角色技能與機密任務改以《風聲・黑名單》規則書為準，25 位角色逐一核對；v4.2 依另一篇網路整理做的技能改動全部還原","六姐的嚴刑恢復為棄掉對方全部手牌（限定）；小白收買 4 張；老金抽 6 放回 2；鋼鐵特工K 任務為集齊 4 張識破","職業殺手的預謀、貝雷帽的換日打出的鎖定可以被識破","大美女的愛情在自己回合傳遞情報時也能使用"]),new Update("4.4","2027-01-02",["老鬼亮出角色後，電腦不會再為了查身份去試探他；只有情報處長、六姐沒有別人可試探時，才會為了技能的好處對他使用"]),new Update("4.3","2027-01-02",["刀鋒的殺意、六姐的嚴刑改回限定技能，每局只能發動一次（嚴刑的效果仍是放置 1 張黑色情報）"]),new Update("4.2","2027-01-02",["身份自動標記：確定場上已經沒有醬油時（已死亡、換了陣營，或你自己就是醬油），「不是軍情」會直接標成潛伏，「不是潛伏」標成軍情","角色技能改照風聲黑名單：血染玫瑰最多放「翻出的黑色牌張數＋1」張；收買改為交出（6－自己情報顏色數）張手牌","老金：棄車保帥抽 5 放回 1；釜底抽薪改成獲得任何情報都能用、每回合一次、只放給另一人 1 張","譯電員：新增「解碼」，黑色密電手牌可當破譯；洞悉只對破譯有效；速譯每回合一次。老槍的合謀、柒佰的聯動、情報處長的偷龍轉鳳也是每回合一次","鋼鐵特工K：掩護改成把別人的 1 張黑色情報移到自己面前再蓋伏；任務改成集齊 4 張鎖定","六姐：嚴刑改成放 1 張黑色情報，不限次數。刀鋒：殺意不限次數。柒佰：風度改成讓他獲勝的情報若來自一位女性，她一同勝利","福爾摩斯的揭露也能翻直達；大美女的愛情在自己回合傳遞情報時也能用；禮服蒙面人的英雄可以放回任何 1 張手牌；貝雷帽的逆轉只對黑色情報觸發；怪盜九九的陽謀不含自己傳的情報","黃雀的黃雀在後：對方沒死就要蓋伏；致命香水的臨危受命之後可以把 1 張情報和牌庫頂調換","任務調整：大美女要面前沒有黑色情報；閃靈改成對方紅藍情報不超過 2 張；貝雷帽、老金的紅藍手牌不含混色牌"]),new Update("4.1","2027-01-02",["聊天室可以改成和對局紀錄左右並排，按聊天室上方的「左右並排／上下排列」隨時切換","回等候室的過場動畫：卷宗上的照片改成這一局的贏家，並寫上玩家名稱"]),new Update("4.0","2027-01-02",["對局紀錄：有人的情報數量變動時，會列出他目前的紅、藍、黑張數","修正電腦要殺人時的語音沒有即時播出、到結算才出現","新增四段過場動畫：房主按下開始、所有人選完角色（點一下可以跳過）、離開對局、結算後回等候室","全新卡背：功能卡、角色卡、陣營卡各有自己的圖案","勾選用角色名稱代替玩家名稱時，試探紀錄、提示文字、動畫等地方也一起套用","電腦更聰明：蝮蛇不會太早開合金裝備、開了也不會再浪費燒毀；不再重複燒毀、截獲或調離同一個目標"]),new Update("3.9","2027-01-02",["燒毀特效重做：情報從四周著火，越燒越小塊，音效也換新","選擇要燒毀的情報時，玩家名稱下方會顯示他的角色","選牌視窗蓋住牌桌時，可以按「查看牌桌」暫時收起，看完再回來選","單機對戰可以暫停","開房時勾選的特殊規則會反底高亮","5 人、7 人標準局的「換陣營」改成可以選擇開或關","由試探或公開文件確定身份的玩家，標記會固定，不能再手動更改","角色圖鑑戰績的「機密任務」改成「醬油勝利」"]),new Update("3.8","2027-01-02",["修正嚴重錯誤：禮服蒙面人發動「英雄」、選牌放回牌庫頂時，整局會中斷並跳出「主機發生錯誤」","主選單點右上角的版本號，可以看每一版的更新內容"]),new Update("3.7","2027-01-02",["陣營名稱改成潛伏、軍情、醬油；回合流程的「收尾」改成「結束回合」","公開文件推理出的身份會自動標記，和試探的結果一起推算","對局紀錄加上「第 n 輪」、關鍵字搜尋，玩家名字改成粗體","單機模式也有聊天室，並新增快速表情","電腦會防蝮蛇這類會奪走勝利的角色；關鍵時刻會說話","蝮蛇的合金裝備擋下死亡時，有專屬動畫","結算畫面標示中途換陣營的醬油","已使用技能後面的備註改成白色"]),new Update("3.6","2027-01-02",["新增線上聊天室","點開邀請連結就會直接進房，不用輸入房號","對局紀錄可以改成顯示角色名稱，已知身份的玩家名字會上陣營色","對局結束後可以回頭查看整局紀錄","陣營文字上色：潛伏紅、軍情藍、醬油綠"]),new Update("3.5","2027-01-02",["遊戲名稱改為「風聲」"]),new Update("3.4","2027-01-02",["技能名稱照規則書分色：藍色回應式、紅色自動式、黃色限定","已發動的技能改成暗灰色；整局都不能再用的，名稱再加刪除線"]),new Update("3.3","2027-01-02",["規則改照「黑名單」規則書：試探猜中抽 1 張、亮劍可鎖定任意人數等","5 人與 7 人標準局新增「換陣營」，附全場特效","畫面會自動填滿視窗，設定裡可以選畫面比例、介面大小和全螢幕"]),new Update("3.2","2027-01-02",["電腦更積極拿情報：比較敢收看不到內容的密電，看到己方顏色經過會用截獲去搶","也會看是誰傳的，隊友傳來的較放心收、可疑的人傳來的較提防"]),new Update("3.1","2027-01-01",["限定技能特效修改：螳螂捕蟬改成鏡頭一路後拉，獵人背後還有黃雀","殺意改成放大目標一刀斬斷，換新音效","咄咄逼人改成三次逼近的特寫","反擊改成鋼鐵鐵拳連砸兩下，換成沉重的鋼鐵音效"]),new Update("3.0","2027-01-01",["主頁改成三陣營角色對峙，每次載入換不同角色","25 個限定技能都有專屬特效和音效","開房可以分開選「出牌時間」（每回合 45／90／180 秒、無限制）與「回應時間」（每次 5／10／20 秒、無限制），無限制時等太久會提示，房主可以請電腦代為決定","彈孔改成寫實的玻璃裂紋"]),new Update("2.9","2027-01-01",["介面調整：傳遞方式移到牌的左上角，手牌重疊時也看得到，並補上牌名","差一張就獲勝或死亡時數字會發亮","桌面中央顯示輪到誰和回合階段","註記改成鉛筆按鈕、情報牌放大","音量等收進「設定」","「總是不回應」縮小","等候室分區，並記住上次的房間設定","手機直拿時提示轉橫"]),new Update("2.8","2027-01-01",["試探確定對方真實陣營時，跳出「身份曝光」特效（只有看得到試探內容的人會看到）","試探紀錄簡化成只顯示結果"]),new Update("2.7","2027-01-01",["新增「遊戲說明」：回合流程、傳遞方式、勝利與死亡、功能卡（14 張都有情境範例）、結算順序、身份與角色、模式與設定、常見問題","主選單與牌桌右側都能打開"]),new Update("2.6","2027-01-01",["蝮蛇勝利動畫的裂痕重做：卡圖沿著裂縫碎開，毒牙咬穿畫面時像玻璃被擊中"]),new Update("2.5","2027-01-01",["連線新增「出牌時間」：不限時、標準、快速，時間到由電腦代為決定"]),new Update("2.4","2027-01-01",["電腦推理加強：湊滿 3 張同色卻沒獲勝的人，所有難度都知道他不是那個陣營，不再把己方顏色傳給他","看得到的致勝或致死情報不再判斷錯誤"]),new Update("2.3","2027-01-01",["牌放大時一律留在畫面內，靠近上緣的玩家不會再被切掉","上排座位的「鎖定」「調離」標籤也不再被切到"]),new Update("2.2","2027-01-01",["電腦新增「瘋狂」難度：非常積極殺人","新增 4 人模式：4 人（潛伏 1、軍情 1、醬油 2）、4 人簡易（潛伏 2、軍情 2）"]),new Update("2.1","2027-01-01",["功能卡改照「黑名單 功能卡效果」文件：新增博弈、權衡、增援、調包、轉移、公開文件，拿掉退回，牌組改為 113 張","鎖定、調虎離山、截獲、破譯、真偽莫辨的規則一併修正","技能說明：已發動的註記移到該技能最後面","每回合一次的技能改成藍字"]),new Update("2.0","2027-01-01",["角色技能與任務改用新文件：23 位角色的技能更新，每位角色新增 1 個限定技能（每局一次，黃字標示，用過標紅）","貝雷帽的任務改為手牌 3 紅 3 藍"]),new Update("1.14","2027-01-01",["偷龍轉鳳改為每次傳遞只能發動一次"]),new Update("1.13","2027-01-01",["更新戴笠、情報處長的卡面"]),new Update("1.12","2027-01-01",["新增「專長補給」：開房可勾選，技能要用的牌起手一定有一張，之後每兩次回合抽牌至少進一張","網頁版修正：角色技能全部被標成「已發動」、「離開遊戲」按了沒有反應"]),new Update("1.11","2027-01-01",["結算畫面：滑鼠移到醬油玩家上，會顯示他的獲勝條件","網頁版修正打開試探紀錄時跳出的錯誤"]),new Update("1.10","2027-01-01",["選擇要燒毀的情報時放大顯示，直接點牌就能燒","自己傳的情報回到情報處長面前時，可以先用偷龍轉鳳調換，電腦也會這樣做"]),new Update("1.9","2027-01-01",["結算畫面改版：勝利者放大顯示在上方並標出獲勝方式，其他玩家排在下方，公布角色和陣營"]),new Update("1.8","2027-01-01",["電腦玩家：直達時不再對指定對象以外的人用【調虎離山】","鎖定某人後，不再無故把直達給別人"]),new Update("1.7","2027-01-01",["電腦玩家：情報下一個就會輪到自己時，不再浪費【截獲】"]),new Update("1.6","2027-01-01",["區網開房時，房主可以分別開放「全玩家自選陣營」和「全玩家自選角色」"]),new Update("1.5","2027-01-01",["功能牌連鎖時，牌的上方標示使用順序，最後使用的標「先生效」","【識破】會標出是對哪一張牌發動"]),new Update("1.4","2027-01-01",["勝利動畫更新：蝮蛇奪走勝利改成雙眼撲咬、殲滅敵方改成槍響與彈孔、最後倖存改成橢圓形熄燈","動畫結束時不再閃出牌桌"]),new Update("1.3","2027-01-01",["新增混色牌模式（紅黑、藍黑），在等候室勾選"]),new Update("1.2","2027-01-01",["角色技能的優先權高於功能牌：視為鎖定、識破、調虎離山、截獲的技能，都不會被功能牌無效"]),new Update("1.1","2027-01-01",["單機對戰可以自己指定陣營和角色","福爾摩斯用【真相】看過的試探，也會留下紀錄"]),new Update("1.0","2027-01-01",["第一個有版本號的版本","電腦三種難度改成不同個性","傳遞中的情報標示由誰傳出","刀鋒、職業殺手、譯電員換新圖"])]});
 class Session{
  static room=null;
  static link=null;
@@ -12707,7 +12677,7 @@ Theme.At(t,264+dx/2,508,this);
 let tag=Theme.Text("潛伏與軍情的情報攻防",24,Theme.B("#F5DCA2"),true);
 tag.IsHitTestVisible=false;
 Theme.At(tag,298+dx/2,690,this);
-let fresh=Settings.SeenNews!=="4.3";
+let fresh=Settings.SeenNews!=="4.5";
 let vt=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
 vt.Children.Add(Theme.Text("版本 "+$s(GameVersion.Text)+"　更新內容",16,Theme.InkText,true));
 if(fresh){vt.Children.Add($init(new Border(),$o1=>{$o1.Child=Theme.Plain("新",13,Theme.Paper,true);$o1.Background=Theme.Red;$o1.CornerRadius=new CornerRadius(4);$o1.Padding=new Thickness(5,0,5,1);$o1.Margin=new Thickness(8,0,0,0);$o1.VerticalAlignment=VerticalAlignment.Center;}));}
