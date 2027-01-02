@@ -1,4 +1,4 @@
-// 風聲 網頁版 v4.5
+// 風聲 網頁版 v4.6
 (()=>{'use strict';
 const IMAGES=new Set(["卡背_功能卡.jpg","卡背_角色卡.jpg","卡背_陣營卡.jpg","情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","標題_聲.webp","標題_風.webp","特效_冰裂1.webp","特效_冰裂2.webp","特效_冰裂3.webp","特效_冰霜1.webp","特效_冰霜2.webp","特效_冰霜3.webp","特效_冰霜4.webp","特效_冰霜5.webp","特效_冰霜6.webp","特效_冰面.webp","特效_刀光.webp","特效_卷宗.webp","特效_夜街.webp","特效_布料.webp","特效_彈孔1.webp","特效_彈孔2.webp","特效_彈孔3.webp","特效_煙.webp","特效_燃燒.webp","特效_玻璃片1.webp","特效_玻璃片2.webp","特效_玻璃片3.webp","特效_玻璃片4.webp","特效_玻璃片5.webp","特效_玻璃片6.webp","特效_盾徽.webp","特效_磚牆.webp","特效_結案章.webp","特效_背影1.webp","特效_背影2.webp","特效_軟木板.webp","特效_鏡圈冷.webp","特效_鏡圈金.webp","特效_鐵拳.webp","特效_門.webp","特效_震裂.webp","特效_鱗甲.webp","特效_黃雀現身.webp","特效_黃雀眼神.webp","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","回房_照片","回房_結案","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","換陣營","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","特效_加密","特效_吊燈","特效_噴霧","特效_對焦","特效_心跳","特效_心跳重","特效_披風","特效_拍桌","特效_撕裂","特效_散牌","特效_時鐘","特效_格擋","特效_殺意","特效_水滴","特效_煙霧","特效_窺視","特效_結霜","特效_縫線","特效_腳步","特效_落子","特效_蓄力","特效_金屬","特效_鎖鏡","特效_鐵拳","特效_鐵拳重","特效_點燃","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開場_氣氛","開場_鼓","開始過場","開局","離開過場","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n"},ASSETV={"Images/卡背_功能卡.jpg":"9f8653","Images/卡背_角色卡.jpg":"734dfd","Images/卡背_陣營卡.jpg":"319168","Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/標題_聲.webp":"111d29","Images/標題_風.webp":"a74b92","Images/特效_冰裂1.webp":"51ff8c","Images/特效_冰裂2.webp":"fa3919","Images/特效_冰裂3.webp":"545361","Images/特效_冰霜1.webp":"2ed279","Images/特效_冰霜2.webp":"5bbfd8","Images/特效_冰霜3.webp":"2e3f42","Images/特效_冰霜4.webp":"55c129","Images/特效_冰霜5.webp":"656ee4","Images/特效_冰霜6.webp":"eb4f42","Images/特效_冰面.webp":"164e81","Images/特效_刀光.webp":"6c1bd9","Images/特效_卷宗.webp":"e7c879","Images/特效_夜街.webp":"b1763c","Images/特效_布料.webp":"015644","Images/特效_彈孔1.webp":"686f33","Images/特效_彈孔2.webp":"c0f71e","Images/特效_彈孔3.webp":"7f6f44","Images/特效_煙.webp":"c3a85a","Images/特效_燃燒.webp":"d17a8b","Images/特效_玻璃片1.webp":"9ff9bf","Images/特效_玻璃片2.webp":"40d4b2","Images/特效_玻璃片3.webp":"8a6ac4","Images/特效_玻璃片4.webp":"2929b5","Images/特效_玻璃片5.webp":"1896e8","Images/特效_玻璃片6.webp":"f5dd6c","Images/特效_盾徽.webp":"e1707b","Images/特效_磚牆.webp":"f81da7","Images/特效_結案章.webp":"602c23","Images/特效_背影1.webp":"50f2e7","Images/特效_背影2.webp":"683207","Images/特效_軟木板.webp":"0780f2","Images/特效_鏡圈冷.webp":"c8458b","Images/特效_鏡圈金.webp":"cfe599","Images/特效_鐵拳.webp":"315090","Images/特效_門.webp":"e9435e","Images/特效_震裂.webp":"11a55e","Images/特效_鱗甲.webp":"7263fa","Images/特效_黃雀現身.webp":"f19eb0","Images/特效_黃雀眼神.webp":"45be72","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/回房_照片.mp3":"7b4c66","Sounds/回房_結案.mp3":"0425c4","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/換陣營.mp3":"daa6b7","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"916631","Sounds/特效_加密.mp3":"aff5b9","Sounds/特效_吊燈.mp3":"702aa1","Sounds/特效_噴霧.mp3":"29128d","Sounds/特效_對焦.mp3":"26fcc9","Sounds/特效_心跳.mp3":"d93140","Sounds/特效_心跳重.mp3":"a106a7","Sounds/特效_披風.mp3":"6ebb6e","Sounds/特效_拍桌.mp3":"e37c4e","Sounds/特效_撕裂.mp3":"d92947","Sounds/特效_散牌.mp3":"bda837","Sounds/特效_時鐘.mp3":"36a197","Sounds/特效_格擋.mp3":"09e604","Sounds/特效_殺意.mp3":"1e1c8d","Sounds/特效_水滴.mp3":"c20b03","Sounds/特效_煙霧.mp3":"37c700","Sounds/特效_窺視.mp3":"502eb5","Sounds/特效_結霜.mp3":"4a7367","Sounds/特效_縫線.mp3":"66fd62","Sounds/特效_腳步.mp3":"468ff6","Sounds/特效_落子.mp3":"bf8a09","Sounds/特效_蓄力.mp3":"a9e791","Sounds/特效_金屬.mp3":"d2c291","Sounds/特效_鎖鏡.mp3":"36e046","Sounds/特效_鐵拳.mp3":"177210","Sounds/特效_鐵拳重.mp3":"776bcd","Sounds/特效_點燃.mp3":"17a60e","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開場_氣氛.mp3":"e69773","Sounds/開場_鼓.mp3":"185744","Sounds/開始過場.mp3":"a32bf4","Sounds/開局.mp3":"ab8d8e","Sounds/離開過場.mp3":"72eb5a","Sounds/需要回應.mp3":"d044ce"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
@@ -421,11 +421,13 @@ class Sound {
     static async pull() { while (this.q.length) await this.get(this.q.shift()); this.busy--; }
     static el(name) { const m = this.m ??= new Map(); let l = m.get(name); if (!l) m.set(name, l = []); let a = l.find(x => x.paused || x.ended); if (!a) { if (l.length >= 6) a = l[0]; else l.push(a = new Audio(this.url?.get(name) ?? $asset('Sounds/' + name + '.mp3'))); } return a; }
     /** 還沒下載好就先下載這一個；超過 1.2 秒才到就不播，不要拖到別的畫面才出聲。 */
-    static go(name, vol) { if (this.url?.has(name) || location.protocol === 'file:') { this.out(name, vol); return; } const t = performance.now(); this.get(name).then(ok => { if (ok && performance.now() - t < 1200) this.out(name, vol); }); }
+    static go(name, vol, live) { if (this.url?.has(name) || location.protocol === 'file:') { this.out(name, vol); return; } const t = performance.now(); this.get(name).then(ok => { if (ok && performance.now() - t < 1200 && !(live && live())) this.out(name, vol); }); }
     static out(name, vol) { const a = this.el(name); a.currentTime = 0; a.volume = Math.min(1, vol); const p = a.play(); if (p) p.catch(() => { }); }
     static get(n) { const g = this.ing ??= new Map(); let p = g.get(n); if (!p) { p = (async () => { try { const r = await fetch($asset('Sounds/' + n + '.mp3')); if (!r.ok) throw 0; (this.url ??= new Map()).set(n, URL.createObjectURL(await r.blob())); return true; } catch { g.delete(n); return false; } })(); g.set(n, p); } return p; }
     static Play(name) { if (Settings.Volume <= 0.001 || !SOUNDS.has(name)) return; this.go(name, Settings.Volume); }
-    static Voice(name) { if (Settings.Volume <= 0.001) return '音量目前是 0%'; if (!SOUNDS.has(name)) return '找不到語音檔「' + name + '」'; this.go(name, Settings.Volume * 1.25); return null; }
+    static Voice(name) { if (Settings.Volume <= 0.001) return '音量目前是 0%'; if (!SOUNDS.has(name)) return '找不到語音檔「' + name + '」'; const n = this.cut ?? 0; this.go(name, Settings.Volume * 1.25, () => (this.cut ?? 0) !== n); return null; }
+    /** 停掉正在播、或還在下載等著要播的角色語音。 */
+    static Hush() { this.cut = (this.cut ?? 0) + 1; for (const [n, l] of this.m ?? []) if (n.startsWith('語音_')) for (const a of l) a.pause(); }
 }
 
 // 由 tool/Tr.cs 從 C# 原始碼自動產生，請勿手動修改
@@ -433,6 +435,7 @@ class AiBrain{
  static EasyMistake=0.4;
  static Greed=2;
  static MadGreed=0.8;
+ static ZealGreed=3;
  static HardDrive=1.25;
  static HardRevenge=0.3;
  static MadKill=2.5;
@@ -668,7 +671,7 @@ let total=this.v.Seats.length-1,left=this.Members(f)-(this.v.Identity===f?1:0);
 return this.pf[s][f]<=0?0:left/total;
 }
  Num(s,c){
-return $L.Count(this.v.Seats[s].Intel,((x)=>x.Has(c)));
+return s===this.assume&&c===CardColor.Black?2:$L.Count(this.v.Seats[s].Intel,((x)=>x.Has(c)));
 }
  RoleOf(s){
 return this.v.Seats[s].Role;
@@ -799,11 +802,17 @@ let r=this.RoleOf(this.me);
 let b=this.Num(this.me,CardColor.Black);
 if(this.Hopeless){return c===CardColor.Black?20:0;}
 let dead=-(this.MyHurt[Math.min(2,b)]);
+if(this.Bold&&c===CardColor.Black){
+let z=this.Embrace(b);
+if(z>(-99999)){return z;}
+}
+if(this.Bold&&c!==CardColor.Black&&r===Role.Perfume){return this.Hoarded(c);}
+if(this.Bold&&c!==CardColor.Black&&AiBrain.Collects(r,c)&&r!==Role.LiuJie){return AiBrain.Step(AiBrain.Quest,this.Progress(this.me,r),AiBrain.Need(r));}
 if(r===Role.XiaoBai&&!this.AnyDead){dead=AiBrain.Step(AiBrain.Win,b,3);}
 if(r===Role.LaoGui&&$L.Count(this.v.Hand,((x)=>x.Color===CardColor.Red))>=3){dead=AiBrain.Step(AiBrain.Win,b,3);}
 if(r===Role.FuPing&&this.AnyDead){dead=AiBrain.Step(AiBrain.Win,b,3);}
 if(r===Role.Beauty&&b>=1){dead*=1.5;}
-if(r===Role.LiuJie&&b<2){return AiBrain.Step(AiBrain.MyWin,this.v.Seats[this.me].Intel.length,6)-(c===CardColor.Black?1:0);}
+if(r===Role.LiuJie&&b<2){return AiBrain.Step(this.Bold?AiBrain.Quest:AiBrain.MyWin,this.v.Seats[this.me].Intel.length,6)-(c===CardColor.Black?1:0);}
 if(c===CardColor.Black){return dead;}
 return AiBrain.Collects(r,c)?AiBrain.Step(AiBrain.MyWin,this.Progress(this.me,r),AiBrain.Need(r)):0;
 }
@@ -817,7 +826,12 @@ if(o!=null&&!this.v.Seats[s].RoleUp){o=null;}
 if(r===Role.Beauty&&this.Num(this.me,CardColor.Black)<=1&&o!=null){return o.Male?-(w):w;}
 if(r===Role.Tuxedo&&o!=null){return o.Female?-(w):w;}
 if(r===Role.Viper&&!this.AnyDead){return -(w);}
+if(this.Bold&&r===Role.BlackRose&&this.Wealth(s)<3){return w+2.5;}
 return w;
+}
+if(this.Bold){
+let z=this.Strike(s,k);
+if(z>(-99999)){return z;}
 }
 if(r===Role.Viper){return this.AnyDead?0.2*AiBrain.Hurt[k]:-(AiBrain.Hurt[k]);}
 if(r===Role.Beauty||r===Role.Tuxedo){return 0.1;}
@@ -942,6 +956,7 @@ return (this.Respond(q)??$init(new Answer(),$o1=>{$o1.OptionId=(-1);}));
 }
 }
  WantsNewHand(){
+if(this.Zeal&&this.RoleOf(this.me)===Role.SteelK){return !$L.Any(this.v.Hand,((c)=>c.Func===Func.Expose));}
 if(this.lv===AiLevel.Easy){return this.rng.Next(3)===0;}
 return $L.All(this.v.Hand,((c)=>c.Has(CardColor.Black)))||$L.All(this.v.Hand,((c)=>this.Keep(c)<0.4))||this.Hard&&$L.Sum(this.v.Hand,((c)=>this.Keep(c)))<1.1;
 }
@@ -966,7 +981,7 @@ pass+=left*p*(t.Card!=null?this.Value$1(s,c):this.UnknownValue(s,t.Trans));
 left*=1-p;
 }}
 pass+=left*(t.Card!=null?this.Value$1(t.Sender,t.Card):this.UnknownValue(t.Sender,t.Trans));
-if(t.Card==null&&this.Num(this.me,CardColor.Black)<2&&(!this.Neutral||$L.Any($L.Range(0,2),((i)=>this.MyMission(i)>0)))){mine+=this.Mad?0.8:2;}
+if(t.Card==null&&this.Num(this.me,CardColor.Black)<2&&(!this.Neutral||$L.Any($L.Range(0,2),((i)=>this.MyMission(i)>0)))){mine+=this.Zeal?3:this.Mad?0.8:2;}
 return mine>(this.Hard?pass:pass*0.85)+0.05;
 }
  DecideMain(q){
@@ -984,6 +999,8 @@ if(sk!=null){return sk;}
 if(sends.length===0&&end==null){return AiBrain.Fallback(q);}
 let extra=this.Extra(plays,spare,hoard,q);
 if(extra!=null){return extra;}
+let chain=spare?this.Chain(plays,q):null;
+if(chain!=null){return chain;}
 if(this.lv===AiLevel.Easy){
 if(spare){
 let burn=this.Burn(plays,q);
@@ -1008,7 +1025,7 @@ return this.BestSend(sends,q,5,{get v(){return _;},set v($){_=$;}});
 if(spare){
 let b=this.Burn(plays,q);
 if(b!=null){return b;}
-for(let o of $it($L.Where(plays,((x)=>x.Func===Func.Probe&&!hoard&&!(this.Neutral&&this.RoleOf(this.me)!==Role.LiuJie))))){
+for(let o of $it($L.Where(plays,((x)=>x.Func===Func.Probe&&!hoard&&!(this.Neutral&&this.RoleOf(this.me)!==Role.LiuJie&&!this.Curious))))){
 if(!this.v.Sent&&this.v.Hand.length<=2&&!this.Hard){break;}
 let pfac=this.CardOf(o).ProbeFaction;
 if(this.Members(pfac)===0){continue;}
@@ -1028,7 +1045,7 @@ let lk=null;
 let lt=(-1);
 for(let l of $it($L.Where(plays,((x)=>x.Func===Func.Lock)))){for(let o of $it($L.Where(sends,((x)=>x.CardId!==l.CardId)))){for(let s of $it(l.Targets)){
 if(o.Targets!=null&&!$C.has(o.Targets,s)){continue;}
-let x=this.SendValue$1(o,s,s)-this.Keep(this.CardOf(l))-(l.Skill===Skill.BianZhuang?6:0);
+let x=this.SendValue$1(o,s,s)-this.Precious(this.CardOf(o))-this.Keep(this.CardOf(l))-(l.Skill===Skill.BianZhuang?6:0);
 if(x>lb){
 lb=x;
 lt=s;
@@ -1078,7 +1095,10 @@ let bo=null;
 let bt=(-1);
 for(let o of $it(sends)){for(let t of $it((o.Targets??[(-1)]))){
 if(this.WasteLock(o,t)){continue;}
-let x=this.SendValue$1(o,t,(-1))+this.Bluff(this.CardOf(o),t)+this.rng.NextDouble()*noise;
+let mc=this.CardOf(o);
+let x=this.SendValue$1(o,t,(-1));
+if(o.Skill===Skill.None&&t>=0&&!this.v.Seats[t].Locked&&this.CanBoomerang(mc)){x=Math.max(x,this.Boomerang(mc)-0.05*Math.max(0,this.Value$1(t,mc)));}
+x+=-(this.Precious(mc))+this.Bluff(mc,t)+this.rng.NextDouble()*noise;
 if(x>best.v){
 best.v=x;
 bo=o;
@@ -1092,7 +1112,7 @@ let o=$L.FirstOrDefault(plays,((x)=>x.Func===Func.Burn));
 if(o==null){return null;}
 if($C.has(o.Targets,this.me)&&this.Doomed(this.me)&&this.Value(this.me,CardColor.Black)<0){return AiBrain.Use(o,this.me,q);}
 if(this.Neutral){
-if(this.RoleOf(this.me)===Role.Viper&&!this.AnyDead){for(let t of $it(o.Targets)){if(this.Doomed(t)){return AiBrain.Use(o,t,q);}}}
+if((this.RoleOf(this.me)===Role.Viper||this.Bold&&this.RoleOf(this.me)===Role.XiaoBai)&&!this.AnyDead){for(let t of $it(o.Targets)){if(this.Doomed(t)){return AiBrain.Use(o,t,q);}}}
 return null;
 }
 let his=this.v.Identity===Faction.Lurker?CardColor.Blue:CardColor.Red;
@@ -1124,11 +1144,13 @@ let b=this.Burn(plays,q);
 if(b!=null){return b;}
 if((x=has(Func.Expose))!=null&&this.v.Stack.length>0&&!(this.Neutral&&this.RoleOf(this.me)===Role.SteelK)){
 let top=this.v.Stack[this.v.Stack.length-1];
-if($C.has(x.Targets,top.Id)&&this.rng.NextDouble()<(this.Mad?1:this.Hard?0.95:0.7)&&this.Harm(top)>4){return AiBrain.Use(x,top.Id,q);}
+if($C.has(x.Targets,top.Id)&&this.rng.NextDouble()<(this.Mad?1:this.Hard?0.95:0.7)&&this.Harm(top)>(this.Thrifty?15:4)){return AiBrain.Use(x,top.Id,q);}
 }
 if(tr==null){return null;}
+let grab=(this.Seize(plays,q)??this.Chain(plays,q));
+if(grab!=null){return grab;}
 if(q.AtMe){
-if((x=has(Func.Decode))!=null&&tr.Card==null&&this.rng.NextDouble()<(this.Hard?0.8:0.5)){return AiBrain.Use(x,(-1),q);}
+if((x=has(Func.Decode))!=null&&tr.Card==null&&!(this.Thrifty&&this.RoleOf(this.me)===Role.JiuJiu)&&this.rng.NextDouble()<(this.Hard?0.8:0.5)){return AiBrain.Use(x,(-1),q);}
 if((x=has(Func.Transfer))!=null&&!this.v.Seats[this.me].Locked){
 let val=((s)=>tr.Card!=null?this.Value$1(s,tr.Card):this.UnknownValue(s,tr.Trans));
 let to=$L.First($L.OrderByDescending(x.Targets,val));
@@ -1161,7 +1183,7 @@ if((x=has(Func.Intercept))!=null&&(this.WorthTaking(this.Value$1(this.me,c)-team
 if((x=has(Func.Lure))!=null&&foe>=0&&worst<(-25)&&$C.has(x.Targets,foe)&&this.Coming1(Func.Lure,foe)===0){return AiBrain.Use(x,foe,q);}
 }
 else {if(tr.Target===this.me&&(x=has(Func.Lure))!=null&&$C.has(x.Targets,this.me)&&this.Coming1(Func.Lure,this.me)===0&&this.Hard&&this.Num(this.me,CardColor.Black)>=2&&this.Ally(tr.Sender)<0.4&&this.Value(this.me,CardColor.Black)<0){return AiBrain.Use(x,this.me,q);}
-else {if((x=has(Func.Intercept))!=null&&this.Num(this.me,CardColor.Black)<2&&this.Reach()<0.5&&(this.UnknownValue(this.me,tr.Trans)>25?this.Roll(this.Hard?0.5:0.25):this.UnknownValue(this.me,tr.Trans)>2&&this.Roll(0.12))){return AiBrain.Use(x,(-1),q);}}}
+else {if((x=has(Func.Intercept))!=null&&this.Num(this.me,CardColor.Black)<2&&this.Reach()<0.5&&(this.UnknownValue(this.me,tr.Trans)>25?this.Roll(this.Hard?0.5:0.25):this.UnknownValue(this.me,tr.Trans)>2&&this.Roll(this.Zeal?0.6:0.12))){return AiBrain.Use(x,(-1),q);}}}
 return null;
 }
  Reach(){
@@ -1271,6 +1293,7 @@ let foe=1-this.Ally(k.Seat);
 case Func.Lock:
 if(k.Target===this.me&&this.v.Seats[this.me].Armored){return 0;}
 if(k.Target===this.me){return 6*foe*(1+this.Num(this.me,CardColor.Black));}
+if(this.Zeal&&!this.AnyDead&&(this.RoleOf(this.me)===Role.Viper||this.RoleOf(this.me)===Role.XiaoBai)){return this.Num(k.Target,CardColor.Black)>=2?9:0;}
 return this.Num(k.Target,CardColor.Black)>=2?9*foe*this.Ally(k.Target):0;
 case Func.Burn:
 return this.Num(k.Target,CardColor.Black)>=2?0.17*this.Value(k.Target,CardColor.Black)*foe:0;
@@ -1306,6 +1329,8 @@ return $L.Any(this.v.Hand,((c)=>c.Has(CardColor.Black)));
 return s===this.me?0:Math.max(-(this.Value(s,CardColor.Red)),-(this.Value(s,CardColor.Blue)));
 }
  UseSkill(q){
+let early=this.Ambition(q);
+if(early!=null){return early;}
 let tr=this.v.Transit;
 let quiet=this.v.Stack.length===0;
 for(let o of $it($L.Where(q.Options,((x)=>x.Kind===OptKind.Skill)))){
@@ -1477,7 +1502,7 @@ return $L.Any(this.Living(),((s)=>this.Value(s,CardColor.Black)>0.5));
 case Skill.TouTian:
 return a>=0&&$L.Any(this.v.Seats[a].Intel,((x)=>this.Loot(a,x)>0));
 case Skill.LinWei:
-return this.Neutral;
+return this.Bold?this.WantsIdentity(a):this.Neutral;
 case Skill.FuDi:
 if(this.v.Seats[this.me].RoleUp){return this.Num(this.me,CardColor.Black)<2&&$L.Any(this.v.Hand,((x)=>this.BestPlace(x)>=6));}
 return $L.Any(this.v.Hand,((x)=>this.BestPlace(x)>=2));
@@ -1599,6 +1624,10 @@ return $L.ToList($L.Take($L.OrderBy(all,worth),1));
 case Skill.FuJi:
 return $L.ToList($L.Take($L.OrderBy(all,worth),1));
 case Skill.JuJi:
+if(this.Zeal&&this.Num(q.Options[0].Owner,CardColor.Black)>=2){
+let clean=$L.ToList($L.Take($L.Where(all,((i)=>!q.Cards[i].Has(CardColor.Black))),q.Max));
+if(clean.length>0){return clean;}
+}
 bad=$L.ToList($L.Take($L.OrderBy($L.Where(all,((i)=>worth(i)<0)),worth),q.Max));
 return bad.length>0?bad:$L.ToList($L.Take(all,q.Min));
 case Skill.TouTian:
@@ -1614,6 +1643,166 @@ default:
 return $L.ToList($L.Take($L.OrderBy(all,((i)=>this.Keep(q.Cards[i])+this.rng.NextDouble()*0.2)),q.Min));
 }}
 }
+ static NoView=-99999;
+ static Finish=60;
+ get Bold(){
+return this.Mad;
+}
+ get Zeal(){
+return this.Bold&&this.Neutral;
+}
+ Boomerang(c){
+return this.Value$1(this.me,c)-2.5;
+}
+ CanBoomerang(c){
+return this.Bold&&c.Trans===Trans.Direct&&!c.Has(CardColor.Black)&&this.Value$1(this.me,c)>=12&&$L.Any(this.v.Hand,((x)=>x.Func===Func.Lure&&x.Id!==c.Id));
+}
+ Ambition(q){
+if(!this.Bold){return null;}
+let tr=this.v.Transit;
+let quiet=this.v.Stack.length===0,fresh=!this.Spent(Roles.Limit(this.RoleOf(this.me)));
+let want=Math.max(this.Value(this.me,CardColor.Red),this.Value(this.me,CardColor.Blue));
+for(let o of $it($L.Where(q.Options,((x)=>x.Kind===OptKind.Skill)))){{let n,best,top;switch(o.Skill){
+case Skill.JieShang:
+if(tr==null||!quiet||!fresh||want<12||this.Num(this.me,CardColor.Black)>=2||this.NoNeed(Func.Intercept)){break;}
+if(tr.Card!=null?!tr.Card.Has(CardColor.Black):this.UnknownValue(this.me,tr.Trans)>0){return AiBrain.Use(o,(-1),q);}
+break;
+case Skill.TouLong:
+if(quiet&&q.AtMe&&fresh&&want>=12&&(tr.Card!=null?this.Value$1(this.me,tr.Card):this.UnknownValue(this.me,tr.Trans))<want-4){return AiBrain.Use(o,(-1),q);}
+break;
+case Skill.JuJi:
+if(!this.Neutral||this.RoleOf(this.me)!==Role.ShanLing){break;}
+for(let t of $it(o.Targets)){
+let c=$L.Count(this.v.Seats[t].Intel,((x)=>x.Color!==CardColor.Black&&!x.Mixed));
+if(this.Num(t,CardColor.Black)>=2&&c>0&&c<=3&&c===this.Wealth(t)&&$L.Any(this.v.Hand,((x)=>x.Has(CardColor.Black)))){return AiBrain.Use(o,t,q);}
+}
+break;
+case Skill.XueRan:
+n=$L.Count(this.v.Hand,((x)=>x.Has(CardColor.Black)))-(this.v.Turn===this.me&&!this.v.Sent&&$L.All(this.v.Hand,((x)=>x.Has(CardColor.Black)))?1:0);
+best=(-1);
+top=20;
+for(let t of $it(o.Targets)){if(this.Num(t,CardColor.Black)<2&&this.Num(t,CardColor.Black)+Math.min(3,n)>=3){
+this.assume=t;
+let x=this.Value(t,CardColor.Black);
+this.assume=(-1);
+if(x>top){
+top=x;
+best=t;
+}
+}}
+if(best>=0){return AiBrain.Use(o,best,q);}
+break;
+}}}
+return null;
+}
+ get Thrifty(){
+if(!this.Zeal){return false;}
+let r=this.RoleOf(this.me);
+return r===Role.JiuJiu&&this.v.Hand.length>=5||(r===Role.LaoJin||r===Role.Beret)&&this.v.Hand.length<=7&&this.v.Hand.length>=4;
+}
+ assume=(-1);
+ Spent(s){
+let l=this.v.Seats[this.me].Spent;
+return l!=null&&$C.has(l,s);
+}
+ Chain(plays,q){
+if(!this.Bold||this.RoleOf(this.me)!==Role.QiBai||this.v.Stack.length>0||this.v.DeckCount+this.v.DiscardCount<3){return null;}
+let tr=this.v.Transit;
+if(this.v.Turn===this.me&&!this.v.Sent&&tr==null&&this.v.Hand.length<2){return null;}
+let o=$L.FirstOrDefault($L.OrderBy($L.Where(plays,((x)=>x.Func===Func.Lock)),((x)=>x.Skill===Skill.None?0:1)),((x)=>x.Skill===Skill.None||this.v.Turn===this.me));
+if(o==null){return null;}
+let f=((s)=>tr==null?this.Value(s,CardColor.Black):tr.Card!=null?this.Value$1(s,tr.Card):this.UnknownValue(s,tr.Trans));
+let t=$L.First($L.OrderByDescending(o.Targets,f));
+return f(t)>(-3)?AiBrain.Use(o,t,q):null;
+}
+ Seize(plays,q){
+let tr=this.v.Transit;
+if(!this.Bold||tr==null||this.v.Stack.length>0){return null;}
+let x;
+if(tr.Sender===this.me&&tr.Trans===Trans.Direct&&tr.Target>=0&&tr.Card!=null&&!this.v.Seats[tr.Target].Lured&&(x=$L.FirstOrDefault(plays,((o)=>o.Func===Func.Lure&&o.Skill===Skill.None&&$C.has(o.Targets,tr.Target))))!=null&&this.Value$1(this.me,tr.Card)>=12&&this.Value$1(this.me,tr.Card)>this.Value$1(tr.Target,tr.Card)+4){return AiBrain.Use(x,tr.Target,q);}
+if(this.Coming!==this.me||this.v.Seats[this.me].Lured){return null;}
+let now=Math.max(tr.Card!=null?this.Value$1(this.me,tr.Card):this.UnknownValue(this.me,tr.Trans),this.v.Seats[this.me].Locked||tr.Bound===this.me?(-200):0);
+x=$L.FirstOrDefault($L.OrderByDescending($L.Where(plays,((o)=>o.Func===Func.Swap&&o.Skill===Skill.None)),((o)=>this.Value$1(this.me,this.CardOf(o)))));
+return x!=null&&this.Value$1(this.me,this.CardOf(x))>=12&&this.Value$1(this.me,this.CardOf(x))-now>8?AiBrain.Use(x,(-1),q):null;
+}
+ Camp(f,dead){
+let top=0;
+for(let s=0;s<this.v.Seats.length;s++){if(s!==dead&&this.v.Seats[s].Alive){
+let n=Math.min(3,this.Num(s,AiBrain.Hue(f)));
+top=Math.max(top,(s===this.me?1:this.Prob(s,f))*(n===3?20:n===2?6:n===1?1.5:0));
+}}
+return top+0.8*this.Left(f);
+}
+ static Hue(f){
+return f===0?CardColor.Red:CardColor.Blue;
+}
+ Fell(f){
+return $L.Any(this.v.Seats,((x)=>x.Killed&&x.Identity===f));
+}
+ Left(f){
+return this.Members(f)-$L.Count(this.v.Seats,((x)=>!x.Alive&&x.Identity===f));
+}
+ Wealth(s){
+return this.Num(s,CardColor.Red)+this.Num(s,CardColor.Blue);
+}
+ Hoarded(c){
+let f=c===CardColor.Red?0:1,n=this.Num(this.me,c);
+if(n>=3||this.Left(f)<=0){return 0;}
+return AiBrain.Stock[n]*(this.Num(this.me,AiBrain.Hue(1-f))>n?0.6:1);
+}
+ Strike(s,k){
+let L=this.Prob(s,Faction.Lurker),U=this.Prob(s,Faction.Bureau),h=AiBrain.Hurt[k];
+let kill=k===2;
+{let fit,now,a,b,need,w;switch(this.RoleOf(this.me)){
+case Role.Perfume:
+fit=L*Math.min(3,this.Num(this.me,CardColor.Red))+U*Math.min(3,this.Num(this.me,CardColor.Blue));now=(this.Num(this.me,CardColor.Red)>=3?L:0)+(this.Num(this.me,CardColor.Blue)>=3?U:0);
+return h*(0.7*(L+U)+0.4*fit)+(kill?60*now:0);
+case Role.HuangQue:case Role.DaoFeng:case Role.XiaoMaGe:
+a=this.Fell(Faction.Lurker);b=this.Fell(Faction.Bureau);
+need=(a?0:L)+(b?0:U);
+return h*(0.5+1.5*need)+(kill&&(a||b)?60*need:0);
+case Role.Killer:
+return h*1.2+(kill&&this.AnyDead?60:0);
+case Role.ShanLing:
+return this.Wealth(s)>0?0.2*h:h*1.2+(kill?60:0);
+case Role.BlackRose:
+return this.Wealth(s)>=3?1.9*h+(kill?60:0):!kill&&this.Wealth(s)===2?0.5*h:(-0.1)*h;
+case Role.XiaoBai:
+if(!this.AnyDead){return (-0.8)*h;}
+w=0;
+for(let f=0;f<2;f++){w+=(f===0?L:U)*(this.Left(f)<=1?2:this.Left(f)<this.Left(1-f)?1.2:0.4);}
+return h*(0.1+w)+(kill?60*((this.Left(0)===1?L:0)+(this.Left(1)===1?U:0)):0);
+case Role.JiuJiu:
+return 0.65*h+1.5;
+default:
+return (-99999);
+}}
+}
+ Embrace(b){
+let r=this.RoleOf(this.me);
+if(r===Role.XiaoBai&&!this.AnyDead||r===Role.FuPing&&this.AnyDead){return AiBrain.Quest[Math.min(2,b)];}
+if(b<2&&r===Role.FuPing){return b===0?2:1;}
+return (-99999);
+}
+ Precious(c){
+if(!this.Zeal){return 0;}
+let r=this.RoleOf(this.me);
+if(r===Role.LaoGui&&c.Color===CardColor.Red&&$L.Count(this.v.Hand,((x)=>x.Color===CardColor.Red))<=3){return 5;}
+if((r===Role.LaoJin||r===Role.Beret)&&c.Color!==CardColor.Black&&$L.Count(this.v.Hand,((x)=>x.Color===c.Color))<=3){return 8;}
+if(r===Role.SteelK&&c.Func===Func.Expose){return 12;}
+return 0;
+}
+ get Curious(){
+return this.Bold&&this.RoleOf(this.me)===Role.Perfume;
+}
+ WantsIdentity(dead){
+if(!this.Thinks||dead<0){return this.Neutral;}
+if(this.Neutral){return !(this.known.has(dead)&&this.Prob(dead,Faction.Bystander)>0.5);}
+let mine=this.v.Identity,other=1-mine;
+let p=this.Prob(dead,other);
+if(this.Num(this.me,AiBrain.Hue(other))>=3&&p>0.8){return true;}
+return p>0.6&&this.Camp(other,dead)>this.Camp(mine,dead)+0.5;
+}
  constructor(seat,level,r){this.me=seat;
 this.lv=level;
 this.rng=r;
@@ -1625,7 +1814,9 @@ $lazy(AiBrain,{
  MyWin:()=>[4,14,100],
  Calm:()=>[1.6,8,105],
  Wary:()=>[2.25,20,105],
- Tints:()=>$L.ToArray($L.Select($L.Range(0,5),((i)=>$init(new Card(),$o1=>{$o1.Color=(i%3);$o1.Mixed=i>2;}))))});
+ Tints:()=>$L.ToArray($L.Select($L.Range(0,5),((i)=>$init(new Card(),$o1=>{$o1.Color=(i%3);$o1.Mixed=i>2;})))),
+ Quest:()=>[7,22,100],
+ Stock:()=>[5,15,40]});
 const CardColor=$enum({Red:0,Blue:1,Black:2});
 const Trans=$enum({Cipher:0,Direct:1,Text:2});
 const Faction=$enum({Lurker:0,Bureau:1,Bystander:2,None:3});
@@ -3671,10 +3862,10 @@ class Engine_Transit{
  Known=new Set([]);
 }
 class GameVersion{
- static Number="4.5";
+ static Number="4.6";
  static Date="2027-01-02";
  static get Text(){
-return "v"+$s("4.5");
+return "v"+$s("4.6");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
@@ -3859,7 +4050,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="4.5";
+ static Version="4.6";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3918,7 +4109,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="4.5";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="4.6";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -4143,7 +4334,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="4.5"){
+if(x.M.Version!=="4.6"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -4663,7 +4854,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="4.5"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="4.6"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -5398,7 +5589,8 @@ $lazy(ChatPanel,{
 class CodexPage extends Canvas{
  list=new Canvas();
  detail=new Canvas();
- now=Role.LaoGui;
+ now=0;
+ watch=null;
  Fill(){
 this.list.Children.Clear();
 for(let i=0;i<Roles.All.length;i++){
@@ -5441,7 +5633,8 @@ CodexPage.Way(p,s,"醬油勝利",s.Count(null,[WinWay.Mission]),(-1),Theme.Of$2(
 CodexPage.Way(p,s,"共同獲勝",s.Count(null,[WinWay.Shared,WinWay.Escort]),(-1),Theme.Good);
 CodexPage.Way(p,s,"最後倖存",s.Count(null,[WinWay.Last]),s.Count(null,[WinWay.MateLast]),Theme.Dim);
 CodexPage.Way(p,s,"殲滅敵方",s.Count(null,[WinWay.Wipe]),s.Count(null,[WinWay.MateWipe]),Theme.Bad);
-Theme.At(GamePage.RoleTextFit(r,490,17,300),20,366,this.detail);
+if(this.watch!=null){Theme.At(Theme.Button("▶　觀看技能與特殊勝利動畫",this.watch,Theme.BrassDark,18,490,42),20,362,this.detail);}
+Theme.At(GamePage.RoleTextFit(r,490,17,this.watch!=null?250:300),20,this.watch!=null?416:366,this.detail);
 let say=Theme.Text("點一下試聽角色台詞",14,Theme.Dim);
 say.Width=490;
 Canvas.SetBottom(say,(-688));
@@ -5450,6 +5643,7 @@ this.detail.Children.Add(say);
 for(let i=0;i<Emotes.Names.length;i++){
 let k=i;
 Theme.At(Theme.Button(Emotes.Names[i],(()=>{
+Sound.Hush();
 let bad=Sound.Voice(Emotes.Voice(r.Id,k));
 say.Text=(bad??"「"+$s(Emotes.Text(r.Id,k))+"」");
 say.Foreground=bad==null?Theme.Paper:Theme.Bad;
@@ -5471,7 +5665,12 @@ let m=Theme.Text(mate<0||n===0?"":$s((name==="殲滅敵方"?"自己存活 ":"自
 m.Height=15;
 p.Children.Add(m);
 }
- constructor(close){super();this.Width=1440;
+ constructor(close,first=0,menu=false){super();this.now=first;
+if(menu){this.watch=(()=>{
+let r=this.now;
+App.Win.Show(GamePage.Theater(r,(()=>App.Win.Show(new CodexPage(close,r,true)))));
+});}
+this.Width=1440;
 this.Height=860;
 this.Background=Theme.Felt;
 Stats.Load();
@@ -5493,6 +5692,8 @@ if(e.Type===Ev.Prepare){this.NewLog();}
 this.Learn(nv);
 {let peek,rp,tp,gs,note;switch(e.Type){
 case Ev.Prepare:
+this.shownLimit.clear();
+this.valorBy=(-1);
 this.notes.clear();
 this.marks.clear();
 this.CloseEmotes();
@@ -6065,10 +6266,19 @@ Canvas.SetTop(fire,(-500)*(Math.trunc(i/9)));
 c.Kill();
 if(hot!=null){hot.Kill();}
 }
+ shownLimit=new Set([]);
+ valorBy=(-1);
  async FxSkill(e,who){
 let own=Roles.IsLimit(e.Skill)?this.LimitFx(e,who,""):null;
 if(own!=null){
+$C.setAdd(this.shownLimit,e.Seat*1000+e.Skill);
+this.valorBy=e.Skill===Skill.ShaShen?e.Seat:(-1);
 (await own);
+return;
+}
+if(this.shownLimit.has(e.Seat*1000+e.Skill)){return;}
+if(e.Skill===Skill.BenSe&&this.valorBy===e.Seat){
+this.valorBy=(-1);
 return;
 }
 let limit=Roles.IsLimit(e.Skill);
@@ -6622,6 +6832,7 @@ if(this.shownRole!==Settings.LogRole){this.Relog();}
 this.logView.ScrollToEnd();
 if(this.v!=null&&!this.pumping&&this.panel==null){this.Render();}
 else {if(this.v!=null&&!this.pumping){this.RefreshAsk();}}
+this.StagePanel();
 }
  static SeatScale(n){
 return Math.min(Settings.TextScale*View.Ui,(n===7||n===9)&&GamePage.TW<1230?1.14:1.2);
@@ -8169,7 +8380,7 @@ return g;
 }
  async FxAim(e,who,tgt){
 let D=250;
-Sound.Play("技能_限定");
+GamePage.Play1("技能_限定");
 let a=new Point(GamePage.CX,325),b=this.SeatPos(e.Target);
 let side=b.X<GamePage.CX?1:(-1);
 let mid=new Point(GamePage.CX+side*260,190);
@@ -8193,7 +8404,7 @@ glass.Fade(o);
 calm.Fade(o);
 name.Fade(Math.min(1,x*5));
 }),false));
-Sound.Play("鎖定");
+GamePage.Play1("鎖定");
 let z=at(1);
 (await Anim.Run(520,((x)=>{
 let k=1-0.16*GamePage.Ease(x*2);
@@ -8238,7 +8449,7 @@ core.At(m);
 }),false));
 dot.Kill();
 core.Kill();
-Sound.Play("勝利_槍響");
+GamePage.Play1("勝利_槍響");
 let dx=p.X-gun.X,dy=p.Y-gun.Y;
 let l1=$init(new Line(),$o1=>{$o1.X1=gun.X;$o1.Y1=gun.Y;$o1.X2=p.X;$o1.Y2=p.Y;$o1.Stroke=Theme.B("#66FFC766");$o1.StrokeThickness=12;});
 let l2=$init(new Line(),$o1=>{$o1.X1=gun.X;$o1.Y1=gun.Y;$o1.X2=p.X;$o1.Y2=p.Y;$o1.Stroke=Theme.B("#FFF6DC");$o1.StrokeThickness=3.5;});
@@ -8274,7 +8485,7 @@ flash.Kill();
 muzzle.Kill();
 for(let k of $it(sparks)){k.S.Kill();}
 (await Anim.Wait(160));
-Sound.Play("勝利_碎裂");
+GamePage.Play1("勝利_碎裂");
 (await Anim.Run(620,((x)=>{
 br.Pose(9999,x);
 hole.Fade(1-Math.min(1,x*5));
@@ -8326,8 +8537,8 @@ return l;
 let c=new Point(GamePage.CX+5,360);
 let rnd=new Random();
 this.fx.ClipToBounds=true;
-Sound.Play("技能_限定");
-Sound.Play("特效_結霜");
+GamePage.Play1("技能_限定");
+GamePage.Play1("特效_結霜");
 let tint=this.Cover(new RadialGradientBrush(Color.FromArgb(150,9,26,40),Color.FromArgb(215,12,44,66)));
 let ice=$L.ToList($L.Select($L.Where($L.Select($L.Range(1,6),((i)=>GamePage.Tex("特效_冰霜"+i))),((i)=>i!=null)),((i)=>{
 i.Opacity=0;
@@ -8373,7 +8584,7 @@ for(let i of $it(split)){
 i.Opacity=0;
 this.fx.Children.Add(i);
 }
-Sound.Play("勝利_碎裂");
+GamePage.Play1("勝利_碎裂");
 (await Anim.Run(560,((x)=>{
 air(2250+x*560);
 for(let i=0;i<split.length;i++){split[i].Opacity=GamePage.Part(x,i*0.2,i*0.2+0.1);}
@@ -8412,7 +8623,7 @@ halo.Kill();
  async FxKiss(e,who,tgt){
 let a=this.SeatPos(e.Seat),b=this.SeatPos(e.Target),c=new Point(GamePage.CX+5,330);
 let rnd=new Random();
-Sound.Play("技能_限定");
+GamePage.Play1("技能_限定");
 let dark=this.Cover(new RadialGradientBrush(Color.FromArgb(205,46,6,22),Color.FromArgb(245,8,2,6)));
 let col=["#2B0710","#4D0A1B","#7A1028","#170308","#A01A38"];
 let pet=$L.ToList($L.Select($L.Range(0,46),((i)=>({A:rnd.NextDouble()*3.1415926535897931*2,R:130+rnd.NextDouble()*470,T:rnd.NextDouble(),W:rnd.NextDouble()*6,V:0.7+rnd.NextDouble(),S:this.Put(GamePage.Petal(Theme.B(col[i%5]),26+rnd.Next(0,34)),a,0.3)}))));
@@ -8447,7 +8658,7 @@ glow.Fade(0);
 let lips=this.Put(GamePage.Lips(300),c,1.5);
 lips.Fade(0);
 lips.Rot((-9));
-Sound.Play("技能_血染玫瑰");
+GamePage.Play1("技能_血染玫瑰");
 (await Anim.Run(900,((x)=>{
 let t=now+x*0.9,y=GamePage.Ease(x*4);
 for(let i=0;i<pet.length;i++){
@@ -8476,7 +8687,7 @@ turn(i,now+x*0.5,1-0.45*z);
 }
 }),false));
 now+=0.5;
-Sound.Play("鎖定");
+GamePage.Play1("鎖定");
 let thorn=this.Put(GamePage.Thorns(250),b,1.9);
 let ring=this.Ring(b,Theme.B("#E0284C"),240,420);
 let el;
@@ -8681,13 +8892,13 @@ let name=this.Put(this.Card3(role,e.Skill,who,176,78),p,0.95);
 name.Fade(0);
 let cue=$L.ToList($L.Select($L.Where($T.String_Split(cues,[" "]),((x)=>x.length>0)),((x)=>$T.String_Split(x,[":"]))));
 let next=0;
-Sound.Play("技能_限定");
+GamePage.Play1("技能_限定");
 let k0=this.keep;
 let nt=this.night;
 this.fx.ClipToBounds=true;
 (await Anim.Run(ms,((x)=>{
 let m=x*ms;
-while(next<cue.length&&m>=$T.Double_Parse(cue[next][0])){Sound.Play(cue[next++][1]);}
+while(next<cue.length&&m>=$T.Double_Parse(cue[next][0])){GamePage.Play1(cue[next++][1]);}
 nt.Opacity=GamePage.Part(m,0,280)*(1-GamePage.Part(m,ms-360,ms));
 let f=GamePage.Ease(GamePage.Part(m,120,380))*(1-GamePage.Ease(GamePage.Part(m,title-220,title)));
 name.Fade(f);
@@ -8767,7 +8978,7 @@ let shake=new TranslateTransform();
 this.fx.RenderTransform=shake;
 (await Anim.Run(5400,((x)=>{
 let m=x*5400,end=1-GamePage.Ease(GamePage.Part(m,4900,5400)),t=Math.max(0,m-2000)/1000;
-while(next<cue.length&&m>=$T.Double_Parse(cue[next][0])){Sound.Play(cue[next++][1]);}
+while(next<cue.length&&m>=$T.Double_Parse(cue[next][0])){GamePage.Play1(cue[next++][1]);}
 nt.Opacity=GamePage.Ease(GamePage.Part(m,0,350))*end;
 top.Fade(GamePage.Hold(m,250,550,1250,1450));
 let up=GamePage.Ease(GamePage.Part(m,150,650)),rip=GamePage.Ease(GamePage.Part(m,1120,1420)),split=GamePage.Part(m,1400,2250),jig=m<1380?Math.sin(m/17)*7*GamePage.Part(m,800,1380):0;
@@ -9583,7 +9794,7 @@ let shake=new TranslateTransform();
 this.fx.RenderTransform=shake;
 (await Anim.Run(3500,((x)=>{
 let m=x*3500,end=1-GamePage.Ease(GamePage.Part(m,3120,3500)),go=GamePage.Ease(GamePage.Part(m,2780,3160));
-while(next<cue.length&&m>=$T.Double_Parse(cue[next][0])){Sound.Play(cue[next++][1]);}
+while(next<cue.length&&m>=$T.Double_Parse(cue[next][0])){GamePage.Play1(cue[next++][1]);}
 nt.Opacity=GamePage.Ease(GamePage.Part(m,0,300))*end;
 core.Fade(GamePage.Hold(m,60,320,2650,2850));
 core.Scale(0.9+0.1*GamePage.Ease(GamePage.Part(m,60,420)));
@@ -10437,6 +10648,203 @@ stamp.Scale(2.8-1.8*k*k*k);
 stamp.Fade(k>=1?0.92:k*0.7);
 })));
 }
+ show=0;
+ stage=null;
+ acting=false;
+ leaving=false;
+ nowAct="";
+ nextAct="";
+ nextRun=null;
+ static Foe=3;
+ static Theater(r,close){
+let g=new GamePage(r);
+g.SetStage(close);
+return g;
+}
+ leave=null;
+ SetStage(close){
+this.leave=close;
+this.uiLayer.Visibility=Visibility.Collapsed;
+let l=["技能_限定"];
+for(let s of $it(this.SkillList())){if(s.Value!==Skill.None&&!Roles.IsLimit(s.Value)){l.push("技能_"+$s(Names.Of$5(s.Value)));}}
+Sound.Ready(l);
+this.Reset();
+this.StagePanel();
+}
+ SkillList(){
+let l=[];
+for(let line of $it($T.String_Split(Roles.Get(this.show).Skills,["\n"]))){
+let name=$T.String_Replace($T.String_Split(line,["："])[0],"（限定）","");
+let hit=Skill.None;
+for(let i=1;i<=72;i++){if(Names.Of$5(i)===name){hit=i;}}
+l.push(({Key:name,Value:hit===Skill.ChengFu?Skill.None:hit}));
+}
+return l;
+}
+ Reset(){
+let id=900;
+let card=((f,c)=>$init(new Card(),$o1=>{$o1.Id=id++;$o1.Func=f;$o1.Color=c;$o1.Trans=Trans.Cipher;}));
+let who=[this.show];
+$C.addRange(who,$L.Take($L.Where(GamePage.Extras,((r)=>r!==this.show)),6));
+if(!GamePage.Man(who[3])){
+let m=4;
+while(!GamePage.Man(who[m])){m++;}
+let t=who[m];
+who[m]=who[3];
+who[3]=t;
+}
+let w=$init(new PlayerView(),$o1=>{$o1.Me=0;$o1.Identity=Faction.Bystander;$o1.Turn=0;$o1.Started=true;$o1.UseRoles=true;$o1.DeckCount=60;$o1.DiscardCount=8;$o1.Stack=[];$o1.Setup=[3,3,1];$o1.Mix=$arr(15,0);$o1.Seats=[];});
+w.Hand=[card(Func.Lock,CardColor.Red),card(Func.Expose,CardColor.Blue),card(Func.Lure,CardColor.Black)];
+for(let i=0;i<7;i++){w.Seats.push($init(new SeatView(),$o1=>{$o1.Name=i===0?Settings.Name:"電腦"+i;$o1.Kind=i===0?SeatKind.Human:SeatKind.Ai;$o1.Level=AiLevel.Normal;$o1.HandCount=3;$o1.Alive=true;$o1.Connected=true;$o1.Identity=i===0?2:(-1);$o1.Role=who[i];$o1.RoleUp=true;$o1.RoleKnown=true;$o1.Spent=[];$o1.Probes=[];$o1.Intel=[card(Func.Decode,i%2===0?CardColor.Red:CardColor.Blue),card(Func.Burn,CardColor.Black)];}));}
+this.shownLimit.clear();
+this.valorBy=(-1);
+this.v=w;
+this.fx.Children.Clear();
+this.fx.Opacity=1;
+this.fx.Clip=null;
+this.fx.RenderTransform=Transform.Identity;
+this.Render();
+}
+ static Man(r){
+return Roles.Get(r).Sex!==Gender.Female;
+}
+ Find(man){
+return $L.First($L.Range(1,6),((i)=>Roles.Get(this.v.Seats[i].Role).Sex===(man?Gender.Male:Gender.Female)));
+}
+ StagePanel(){
+if(this.show===Role.None){return;}
+if(this.stage!=null){this.top.Children.Remove(this.stage);}
+let w=View.Side,x=18,bw=w-36,y=20;
+let c=this.stage=$init(new Canvas(),$o1=>{$o1.Width=w;$o1.Height=860;$o1.Background=Theme.Ink;});
+Theme.At(c,GamePage.TW,0,this.top);
+let r=Roles.Get(this.show);
+Theme.At(CardArt.RoleCard(this.show,84),x,y,c);
+Theme.At(Theme.Text(r.Name,30,Theme.Paper,true),x+100,y+14,c);
+let tip=Theme.Text("選一個動畫播放，播放中點一下牌桌可以跳過",15,Theme.Dim);
+tip.Width=bw-100;
+Theme.At(tip,x+100,y+56,c);
+y+=142;
+let head=((s)=>{
+Theme.At(Theme.Text(s,17,Theme.Brass,true),x,y,c);
+y+=29;
+});
+let row=((key,text,run)=>{
+let on=this.nowAct===key;
+let b;
+if(run==null){b=$init(new Border(),$o1=>{$o1.Width=bw;$o1.Height=40;$o1.CornerRadius=new CornerRadius(6);$o1.BorderBrush=Theme.Line;$o1.BorderThickness=new Thickness(1);$o1.Child=$init(new TextBlock(),$o2=>{$o2.Text=text;$o2.FontSize=15;$o2.Foreground=Theme.Dim;$o2.HorizontalAlignment=HorizontalAlignment.Center;$o2.VerticalAlignment=VerticalAlignment.Center;});});}
+else {b=Theme.Button($s((on?"播放中　":""))+$s(text),(()=>this.Act$1(key,run)),on?Theme.BrassDark:null,17,bw,40);}
+Theme.At(b,x,y,c);
+y+=46;
+});
+head("角色技能");
+for(let s of $it(this.SkillList())){
+let k=s;
+row(k.Key,k.Value===Skill.None?$s(k.Key)+"（被動，沒有動畫）":$s(k.Key)+$s((Roles.IsLimit(k.Value)?"（限定）":"")),k.Value===Skill.None?null:(()=>this.PlaySkill(k.Value)));
+}
+y+=8;
+head("機密任務勝利");
+if(this.show===Role.Perfume){row("任務","沒有機密任務",null);}
+else {row("任務",this.show===Role.Viper?"奪走勝利":this.show===Role.Beauty||this.show===Role.Tuxedo?"一同獲勝":"機密任務完成",(()=>this.PlayMission(false)));}
+if(this.show===Role.QiBai){row("風度勝利","和風度選中的女性一同獲勝",(()=>this.PlayMission(true)));}
+y+=8;
+head("其他特殊勝利（所有角色共通）");
+row("倖存","最後倖存",(()=>this.PlayLast(false)));
+row("殲滅","親手殺光所有對手",(()=>this.PlayLast(true)));
+row("敵方","陣營殲滅敵方",$m(this,"PlayWipe"));
+Theme.At(Theme.Button("返回圖鑑",$m(this,"Back"),Theme.Red,20,bw,52),x,790,c);
+}
+ async Act$1(key,run){
+this.nextAct=key;
+this.nextRun=run;
+if(this.acting){
+Anim.Hurry=true;
+return;
+}
+this.acting=true;
+while(this.nextRun!=null&&!this.leaving){
+let go=this.nextRun;
+this.nextRun=null;
+this.nowAct=this.nextAct;
+Anim.Hurry=false;
+this.Reset();
+this.StagePanel();
+let click=$init(new Border(),$o1=>{$o1.Width=GamePage.TW;$o1.Height=860;$o1.Background=Brushes.Transparent;$o1.Cursor=Cursors.Hand;});
+$ev(click,"MouseLeftButtonUp",((s,a)=>Anim.Hurry=true));
+this.top.Children.Add(click);
+this.fx.Clip=new RectangleGeometry(new Rect(0,0,GamePage.TW,860));
+try{
+(await go());
+(await Anim.Run(320,((x)=>this.fx.Opacity=1-x)));
+}catch($e){{let ex=$e;App.Log(ex);}}
+this.top.Children.Remove(click);
+this.Reset();
+}
+this.acting=false;
+this.nowAct="";
+Anim.Hurry=false;
+if(this.leaving){
+this.leave();
+return;
+}
+this.StagePanel();
+}
+ Back(){
+this.leaving=true;
+if(this.acting){Anim.Hurry=true;}
+else {this.leave();}
+}
+ async PlaySkill(s){
+let e=$init(new GameEvent(),$o1=>{$o1.Type=Ev.Skill;$o1.Seat=0;$o1.Target=3;$o1.Skill=s;$o1.Role=this.show;});
+(await this.FxSkill(e,"你"));
+let black=this.v.Seats[3].Intel[1];
+if(s===Skill.DianShe){(await this.FxSnipe($init(new GameEvent(),$o1=>{$o1.Type=Ev.Burned;$o1.Seat=0;$o1.Target=3;$o1.Skill=s;$o1.Role=this.show;$o1.Card=black;})));}
+if(s===Skill.HeJin){
+(await Anim.Wait(350));
+(await this.FxGuard($init(new GameEvent(),$o1=>{$o1.Type=Ev.Guarded;$o1.Seat=0;$o1.Target=0;$o1.Skill=s;$o1.Role=this.show;$o1.Card=black;$o1.Count=3;}),"你"));
+}
+}
+ Win(seat,thief,ways,me,flag){
+let f=$L.ToList($L.Select($L.Range(0,7),((i)=>i===0?me:i%2===0?Faction.Lurker:Faction.Bureau)));
+this.v.Over=true;
+this.v.Identity=me;
+for(let i=0;i<7;i++){this.v.Seats[i].Identity=f[i];}
+this.Render();
+return this.FxVictory($init(new GameEvent(),$o1=>{$o1.Type=Ev.GameOver;$o1.Seat=seat;$o1.Target=thief;$o1.Flag=flag;$o1.Count=6;$o1.Factions=f;$o1.Ways=$L.ToList(ways);$o1.Winners=$L.ToList($L.Where($L.Range(0,7),((i)=>ways[i]!==WinWay.None)));}),this.v,$L.ToList(ways));
+}
+ PlayMission(escort){
+let w=$arr(7,0);
+w[0]=WinWay.Mission;
+let seat=0,thief=(-1);
+if(this.show===Role.Viper){
+thief=0;
+seat=3;
+}
+else {if(this.show===Role.Beauty||this.show===Role.Tuxedo){
+seat=this.Find(this.show===Role.Beauty);
+w[0]=WinWay.Shared;
+w[seat]=WinWay.Faction;
+}
+else {if(escort){w[this.Find(false)]=WinWay.Escort;}}}
+return this.Win(seat,thief,w,Faction.Bystander,false);
+}
+ PlayLast(slay){
+let w=$arr(7,0);
+w[0]=WinWay.Last;
+for(let i=1;i<7;i++){
+this.v.Seats[i].Alive=false;
+this.v.Seats[i].Killed=true;
+}
+return this.Win(0,(-1),w,Faction.Bystander,slay);
+}
+ PlayWipe(){
+let w=$arr(7,0);
+for(let i=0;i<7;i++){if(i%2===0){w[i]=WinWay.Wipe;}
+else {
+this.v.Seats[i].Alive=false;
+this.v.Seats[i].Killed=true;
+}}
+return this.Win(0,(-1),w,Faction.Lurker,false);
+}
  static get VX(){
 return GamePage.TW/2;
 }
@@ -11238,7 +11646,8 @@ Theme.At(wait,GamePage.VX-330,768,g);
 Theme.At(Theme.Button("查看對局紀錄",$m(this,"OpenHistory"),Theme.B("#4A5F8C"),22,320,58),GamePage.VX+10,752,g);
 return g;
 }
- constructor(){super();this.Background=Theme.Felt;
+ constructor(demo=-1){super();this.show=demo;
+this.Background=Theme.Felt;
 this.Focusable=true;
 this.Children.Add(this.table);
 for(let l of $it([this.seatLayer,this.midLayer,this.handLayer,this.uiLayer,this.fx,this.top,this.talk])){this.Children.Add(l);}
@@ -11312,10 +11721,12 @@ this.pauseBar=$init(new Border(),$o1=>{$o1.Child=pt;$o1.Width=GamePage.TW;$o1.He
 this.top.Children.Add(this.pauseBar);
 $ev(this.timer,"Tick",((s,e)=>this.TickClock()));
 this.lastTick=$T.DateTime.UtcNow;
+if(demo===Role.None){
 this.timer.Start();
 $ev(App.Win,"PreviewKeyDown",$m(this,"Key"));
+}
 $ev(Settings,"TextChanged",$m(this,"ApplyText"));
-App.Win.SetDual(Settings.ChatSide);
+if(demo===Role.None){App.Win.SetDual(Settings.ChatSide);}
 $ev(View,"Changed",$m(this,"ApplyText"));
 this.ApplyText();}
 }
@@ -11328,6 +11739,7 @@ $lazy(GamePage,{
  AutoText:()=>Theme.B("#FF6B6F"),
  GoneText:()=>Theme.B("#737C84"),
  iceCut:()=>["M637,362 611,362 604,365 596,374 589,374 585,371 596,392 597,433 603,426 609,411 623,400 628,386 635,375Z","M565,341 562,354 550,361 546,366 545,413 554,420 567,425 576,436 591,442 597,434 595,390 590,384 581,364Z","M502,334 499,344 502,355 508,362 517,382 528,394 535,408 539,412 545,413 543,401 546,386 545,366 550,360 561,355 565,339 556,336 543,340 511,341Z","M568,287 524,290 513,299 497,306 493,310 501,332 513,341 540,340 552,336 562,336 565,338 568,331 569,316Z","M573,270 568,286 570,301 569,330 565,340 588,373 594,374 609,362 639,361 646,358 647,356 635,343 636,324 633,310 628,303 615,293 612,288 612,279 602,273 582,269Z","M556,185 545,192 536,193 527,199 512,202 497,217 472,222 457,237 455,251 471,275 467,286 472,293 489,307 494,308 513,298 524,289 563,288 568,285 571,274 568,245 574,234 571,224 573,213Z","M572,220 574,236 568,248 572,270 580,268 608,274 612,278 613,289 626,302 629,301 627,285 631,281 644,289 653,290 664,282 674,281 689,273 698,273 704,268 704,254 695,252 687,246 675,244 651,229 639,227 631,222 621,223 613,220 596,222 580,218Z","M707,257 705,257 705,267 700,273 688,274 673,282 663,283 655,290 642,289 633,282 628,284 629,303 633,308 636,319 636,344 648,357 675,364 689,364 699,367 716,358 742,330 746,319 746,312 737,296 727,288Z","M638,362 635,376 624,399 627,409 648,423 667,427 676,435 690,430 700,436 708,437 712,441 711,455 715,454 720,448 721,415 726,401 724,396 711,387 708,379 700,373 699,368 690,365 676,365 649,357Z","M591,443 592,452 598,464 602,481 611,476 624,479 639,477 663,478 683,471 693,470 704,464 712,464 710,454 712,444 708,438 698,436 692,431 687,431 677,436 666,427 649,424 629,412 625,407 624,400 610,411 603,427Z","M537,411 537,419 528,432 526,445 515,454 511,462 499,475 500,483 513,503 532,509 542,521 557,531 562,532 566,521 591,500 602,482 592,454 591,443 576,437 564,424Z","M499,345 485,351 471,369 445,384 432,396 422,399 427,413 419,432 419,442 431,467 431,477 434,482 438,482 445,476 453,477 464,483 478,478 492,479 510,462 514,454 526,444 528,430 536,420 536,410 527,394 518,385 509,365 500,353Z","M467,287 449,288 447,290 447,299 443,306 428,320 407,334 401,347 393,353 408,382 420,392 422,397 432,395 444,384 471,368 485,350 499,344 501,331 493,310 472,294Z","M366,177 353,186 342,187 328,197 305,205 293,218 299,233 300,244 318,279 320,299 314,303 314,310 317,311 329,305 341,307 348,317 365,331 385,338 393,352 401,346 405,336 410,331 427,320 443,305 446,300 447,289 452,286 466,286 470,280 470,275 454,250 457,227 455,216 443,207 392,190Z","M367,174 367,177 377,180 394,190 423,201 433,202 449,210 458,219 457,236 471,222 498,216 512,201 525,199 534,193 546,191 555,185 564,154 556,149 545,146 533,135 522,140 510,125 496,114 490,113 477,118 454,116 435,104 429,103 423,107 416,107 412,111 409,120 401,129 401,143 386,158 379,160Z","M626,66 615,92 590,117 579,137 564,154 556,184 573,211 572,218 592,221 612,219 619,222 633,222 641,227 650,228 677,244 686,245 704,254 720,238 727,223 726,209 728,198 722,186 722,180 739,151 736,132 723,122 711,120 703,114 685,112 666,96 655,82Z","M740,149 723,179 723,187 728,196 727,225 718,242 705,254 711,260 727,287 737,295 746,310 746,322 743,329 756,329 764,333 775,322 792,324 805,308 818,298 829,294 834,294 843,299 852,299 861,294 877,294 888,290 895,291 897,286 894,281 875,264 859,242 837,225 826,211 809,196 791,186 775,185 765,176 760,164 751,155Z","M902,309 894,291 886,291 880,294 863,294 851,300 828,295 816,300 806,308 792,325 774,323 765,333 754,329 743,330 716,359 704,364 699,370 709,379 711,386 720,391 726,400 732,403 737,403 754,393 766,392 777,387 792,390 800,396 810,396 823,388 836,386 850,377 863,374 904,356 907,353 894,339 894,326 902,313Z","M907,354 900,359 865,374 851,377 838,386 825,388 812,396 801,397 790,390 776,388 768,392 753,394 739,403 726,402 722,413 720,450 712,457 712,462 725,477 742,490 751,504 756,520 755,543 765,545 771,542 781,532 783,520 791,515 811,515 823,525 829,522 844,522 854,515 872,519 885,498 881,491 886,475 883,454 896,436 895,418 886,403 886,399 900,377 901,367Z","M752,508 742,491 711,464 703,465 695,470 682,472 668,478 621,479 610,477 601,484 592,500 565,524 562,533 562,546 566,576 570,583 624,582 636,575 648,574 666,584 676,584 709,569 721,570 729,566 738,566 744,569 746,556 755,543 756,522Z","M562,534 542,522 531,509 513,504 503,491 499,476 491,480 477,479 470,483 462,483 454,478 444,477 435,483 443,487 446,492 445,497 437,506 435,520 422,535 411,536 405,542 400,556 400,566 394,574 396,589 382,608 378,617 378,623 386,633 424,622 455,627 477,625 488,618 513,620 525,625 549,629 569,590 569,582 563,565Z","M275,437 269,443 276,448 296,500 312,520 316,537 324,547 329,559 340,568 343,575 355,586 358,599 377,622 382,607 396,587 393,576 399,566 400,553 406,539 412,535 421,535 433,522 437,505 445,495 444,489 432,481 430,466 421,449 397,451 386,456 374,456 353,448 326,446 302,434Z","M288,337 283,349 283,366 274,387 275,401 273,412 276,419 276,436 300,433 328,446 355,448 377,456 384,456 399,450 410,451 420,448 418,434 426,415 426,408 420,393 408,383 391,352 390,345 385,339 364,331 337,306 328,306 315,312Z","M1134,482 1127,474 1124,463 1106,437 1088,419 1085,412 1084,398 1069,382 1061,379 1046,364 1042,356 1024,340 1012,338 998,346 985,350 942,346 931,347 907,355 902,366 901,376 887,398 887,403 893,411 896,420 896,439 883,456 886,477 882,485 882,492 885,500 872,521 876,531 887,535 913,527 920,527 929,531 955,530 964,520 980,510 1003,507 1011,511 1025,511 1042,506 1055,494 1073,487 1091,486 1097,489 1104,489 1114,486 1125,486Z","M796,515 787,517 783,521 781,533 771,543 767,545 755,544 746,558 745,569 755,589 756,598 747,622 728,635 724,641 727,690 720,715 724,733 719,744 725,753 725,765 743,781 762,790 766,795 769,806 773,810 785,815 801,826 807,842 817,853 816,858 809,859 841,859 845,853 852,851 867,832 874,798 873,788 875,782 895,763 894,731 896,720 907,700 908,666 923,630 920,615 921,590 909,573 889,560 882,542 873,528 872,520 861,516 853,516 844,523 831,522 821,525 812,516Z","M744,569 736,566 723,570 711,569 688,581 674,585 664,584 645,574 638,575 622,583 596,584 585,582 570,584 569,592 551,629 556,631 564,641 571,677 580,687 588,691 594,699 594,711 600,721 603,738 625,762 641,756 664,757 676,763 696,756 717,758 724,761 724,752 718,744 723,734 723,725 719,716 727,686 723,643 728,634 747,621 755,600 754,588Z","M562,638 550,629 527,626 515,621 487,619 475,626 466,625 459,627 443,627 431,623 422,623 407,629 389,632 373,645 360,665 360,688 353,706 319,738 319,749 307,759 305,764 311,772 322,772 326,775 324,790 327,797 356,825 368,831 405,831 417,828 462,824 486,828 500,836 511,835 519,842 527,838 541,840 558,831 580,804 594,797 615,778 625,763 603,739 599,720 594,713 594,703 591,695 579,687 571,678Z","M257,443 251,447 245,460 234,466 213,472 187,497 173,502 159,503 150,510 145,532 139,542 139,553 120,575 117,587 133,591 148,599 170,604 188,625 202,622 207,626 219,629 224,634 235,657 237,680 242,684 261,684 274,689 281,697 290,715 304,728 319,737 352,706 359,689 358,672 360,663 373,644 385,633 358,600 355,587 343,576 339,568 328,559 322,545 314,534 309,516 299,507 275,448 268,443Z","M284,342 274,343 245,329 222,323 201,325 182,337 160,342 154,341 146,332 146,342 153,356 157,372 154,379 139,395 137,413 144,431 144,441 152,450 152,460 158,473 160,484 159,503 175,501 187,496 210,473 235,465 245,459 253,444 268,442 274,438 276,421 272,411 274,402 273,388 282,367Z","M119,139 112,150 95,165 91,191 96,199 97,207 108,232 109,248 126,280 132,287 136,300 144,313 146,331 154,340 161,341 183,336 199,325 225,323 244,328 273,342 284,342 314,312 313,303 319,299 318,281 299,243 299,235 293,218 283,213 260,216 245,205 208,193 197,178 175,168 168,157 158,151 156,141 148,136 136,133Z","M161,0 161,14 154,24 156,66 143,88 145,101 138,114 137,132 154,138 158,143 159,151 168,156 175,167 194,175 211,194 247,205 262,216 268,216 276,212 293,216 304,205 326,197 341,187 358,183 378,160 388,156 400,143 400,129 416,107 416,99 409,88 409,72 399,53 389,45 390,29 396,16 397,0Z","M398,0 396,19 391,27 389,43 399,52 410,73 410,89 417,100 418,107 431,102 456,116 479,117 487,113 495,113 504,118 521,139 529,135 535,135 546,146 564,153 578,137 589,117 606,102 621,80 625,66 607,41 606,13 602,0Z","M602,0 606,10 607,39 626,66 655,81 666,95 685,111 702,113 713,120 726,123 735,130 750,121 754,111 765,99 778,96 801,85 810,72 819,71 830,56 840,55 852,45 871,42 885,30 886,10 882,0Z","M886,30 870,43 851,46 842,55 830,57 820,71 808,74 801,86 777,97 766,99 754,112 751,121 736,130 740,148 752,155 760,163 765,175 776,185 791,185 809,195 830,214 838,225 854,236 876,264 899,285 908,277 926,253 930,242 935,236 937,229 936,197 941,182 984,145 990,129 990,119 986,109 980,102 982,84 977,79 983,71 983,64 975,62 955,72 938,55 934,46 918,35Z","M1129,235 1108,212 1080,205 1070,197 1056,192 1049,187 1043,170 1019,159 1013,152 998,150 987,142 971,159 948,175 940,185 936,201 938,220 936,235 924,257 908,278 896,289 896,294 902,307 902,315 895,325 895,340 907,353 933,346 988,349 1014,337 1022,338 1032,345 1039,338 1050,335 1054,331 1063,310 1079,291 1095,284 1120,258 1129,241Z","M862,838 886,828 894,828 910,834 924,833 950,815 966,810 979,810 988,806 1012,786 1022,785 1047,776 1065,760 1101,757 1116,752 1127,744 1137,741 1139,739 1139,660 1105,647 1083,648 1064,642 1053,630 1046,627 1019,629 1009,632 990,618 983,616 969,619 958,618 941,613 922,603 920,613 923,622 923,633 909,665 909,679 906,687 908,699 897,719 895,729 896,763 878,779 874,786 874,802 870,815 869,830Z","M517,859 815,858 817,855 806,842 804,833 797,823 772,810 768,806 765,794 761,790 742,781 722,761 699,756 680,763 674,763 666,758 643,756 626,762 624,768 615,779 595,797 581,804 570,815 558,832 543,840 523,840 520,843 520,852Z","M352,822 352,835 357,853 355,859 517,859 519,854 519,843 509,835 497,836 483,828 454,825 403,832 388,830 372,832 366,831Z","M318,738 290,716 279,695 274,690 264,685 240,684 236,680 237,665 225,637 218,629 208,627 201,622 191,626 186,625 177,612 167,603 149,600 131,591 114,588 102,595 62,591 46,595 32,603 0,605 0,859 137,859 155,827 160,822 185,811 192,804 207,795 218,791 228,791 250,801 286,782 303,767 306,759 317,751 319,747Z","M0,377 0,605 33,602 47,594 58,591 103,594 117,587 119,575 138,554 138,543 145,530 147,514 158,503 160,487 157,471 152,462 151,449 144,442 143,431 129,420 103,412 88,413 76,404 52,401 19,385 11,379Z","M0,196 0,377 10,378 51,400 75,403 91,413 102,411 128,419 142,428 137,417 138,397 140,391 154,378 156,367 145,341 144,315 136,302 132,288 125,280 109,249 107,231 90,190 94,167 80,174 68,177 33,201 25,199 11,200 7,196Z","M161,0 0,0 0,196 7,195 13,200 18,198 34,200 65,178 93,167 100,158 111,150 119,138 137,132 138,111 144,103 143,86 155,67 153,26 161,12Z","M882,0 887,11 885,19 886,29 917,34 932,43 938,54 954,71 961,70 976,61 984,63 991,52 1009,47 1013,38 1024,30 1035,17 1043,14 1052,14 1060,0Z","M1061,0 1052,15 1036,17 1024,31 1014,38 1007,49 993,52 987,57 984,63 984,70 978,77 983,84 980,100 988,111 991,121 987,141 993,147 1012,151 1022,160 1043,169 1046,172 1047,181 1051,188 1068,195 1082,205 1109,212 1131,237 1139,240 1139,0Z","M1131,237 1121,258 1096,284 1075,296 1064,310 1055,331 1050,336 1039,339 1032,346 1061,378 1069,381 1084,397 1087,416 1106,436 1125,463 1128,474 1139,484 1139,241Z","M1139,659 1139,485 1136,483 1102,490 1088,486 1072,488 1056,494 1046,505 1028,511 1012,512 998,507 979,511 969,517 954,531 927,531 921,528 912,528 891,535 884,535 875,531 881,539 889,559 914,577 922,591 922,602 943,613 961,618 989,617 997,621 1008,631 1044,626 1054,630 1069,644 1079,647 1108,647Z","M356,851 352,838 350,819 332,804 325,795 325,775 323,773 312,773 305,765 287,782 253,801 246,801 233,793 224,791 210,794 186,811 161,822 154,830 138,859 355,859Z","M1139,740 1125,746 1118,752 1100,758 1067,760 1060,764 1050,775 1040,780 1010,788 986,808 977,811 964,811 949,816 923,834 912,835 896,829 880,830 863,838 852,852 845,854 842,859 1139,859Z"],
+ Extras:()=>[Role.Beauty,Role.Holmes,Role.DaoFeng,Role.LiuJie,Role.Chief,Role.Killer,Role.Tuxedo,Role.XiaoMaGe],
  RoleTints:()=>["#A8463F","#3F8FA8","#7A5C3A","#C9A227","#8E7CC3","#C2577A","#7FA6A0","#5B6F8C","#8B1E2D","#4A4E69","#B5762A","#5E7F9B","#B0406A","#A67C37","#6A4C93","#7B4B3A","#3E8E5A","#7D1D3F","#4F9D9D","#C49A2C","#5C9E8B","#4B6584","#A9713C","#B565A7","#6C7A89"]});
 class GamePage_Sprite{
  E=null;
@@ -12245,7 +12657,7 @@ class NewsPage extends Canvas{
  constructor(close){super();this.Width=1440;
 this.Height=860;
 this.Background=Theme.Felt;
-Settings.SeenNews="4.5";
+Settings.SeenNews="4.6";
 Settings.Save();
 let t=Theme.Text("更新內容",46,Theme.Paper,true);
 t.FontFamily=Theme.Kai;
@@ -12280,7 +12692,7 @@ list.Children.Add($init(new Border(),$o1=>{$o1.Child=sp;$o1.Width=1000;$o1.Margi
 Theme.At($init(new ScrollViewer(),$o1=>{$o1.Content=list;$o1.Width=1020;$o1.Height=744;$o1.VerticalScrollBarVisibility=ScrollBarVisibility.Auto;}),220,96,this);}
 }
 $lazy(NewsPage,{
- All:()=>[new Update("4.5","2027-01-02",["角色技能與機密任務改以《風聲・黑名單》規則書為準，25 位角色逐一核對；v4.2 依另一篇網路整理做的技能改動全部還原","六姐的嚴刑恢復為棄掉對方全部手牌（限定）；小白收買 4 張；老金抽 6 放回 2；鋼鐵特工K 任務為集齊 4 張識破","職業殺手的預謀、貝雷帽的換日打出的鎖定可以被識破","大美女的愛情在自己回合傳遞情報時也能使用"]),new Update("4.4","2027-01-02",["老鬼亮出角色後，電腦不會再為了查身份去試探他；只有情報處長、六姐沒有別人可試探時，才會為了技能的好處對他使用"]),new Update("4.3","2027-01-02",["刀鋒的殺意、六姐的嚴刑改回限定技能，每局只能發動一次（嚴刑的效果仍是放置 1 張黑色情報）"]),new Update("4.2","2027-01-02",["身份自動標記：確定場上已經沒有醬油時（已死亡、換了陣營，或你自己就是醬油），「不是軍情」會直接標成潛伏，「不是潛伏」標成軍情","角色技能改照風聲黑名單：血染玫瑰最多放「翻出的黑色牌張數＋1」張；收買改為交出（6－自己情報顏色數）張手牌","老金：棄車保帥抽 5 放回 1；釜底抽薪改成獲得任何情報都能用、每回合一次、只放給另一人 1 張","譯電員：新增「解碼」，黑色密電手牌可當破譯；洞悉只對破譯有效；速譯每回合一次。老槍的合謀、柒佰的聯動、情報處長的偷龍轉鳳也是每回合一次","鋼鐵特工K：掩護改成把別人的 1 張黑色情報移到自己面前再蓋伏；任務改成集齊 4 張鎖定","六姐：嚴刑改成放 1 張黑色情報，不限次數。刀鋒：殺意不限次數。柒佰：風度改成讓他獲勝的情報若來自一位女性，她一同勝利","福爾摩斯的揭露也能翻直達；大美女的愛情在自己回合傳遞情報時也能用；禮服蒙面人的英雄可以放回任何 1 張手牌；貝雷帽的逆轉只對黑色情報觸發；怪盜九九的陽謀不含自己傳的情報","黃雀的黃雀在後：對方沒死就要蓋伏；致命香水的臨危受命之後可以把 1 張情報和牌庫頂調換","任務調整：大美女要面前沒有黑色情報；閃靈改成對方紅藍情報不超過 2 張；貝雷帽、老金的紅藍手牌不含混色牌"]),new Update("4.1","2027-01-02",["聊天室可以改成和對局紀錄左右並排，按聊天室上方的「左右並排／上下排列」隨時切換","回等候室的過場動畫：卷宗上的照片改成這一局的贏家，並寫上玩家名稱"]),new Update("4.0","2027-01-02",["對局紀錄：有人的情報數量變動時，會列出他目前的紅、藍、黑張數","修正電腦要殺人時的語音沒有即時播出、到結算才出現","新增四段過場動畫：房主按下開始、所有人選完角色（點一下可以跳過）、離開對局、結算後回等候室","全新卡背：功能卡、角色卡、陣營卡各有自己的圖案","勾選用角色名稱代替玩家名稱時，試探紀錄、提示文字、動畫等地方也一起套用","電腦更聰明：蝮蛇不會太早開合金裝備、開了也不會再浪費燒毀；不再重複燒毀、截獲或調離同一個目標"]),new Update("3.9","2027-01-02",["燒毀特效重做：情報從四周著火，越燒越小塊，音效也換新","選擇要燒毀的情報時，玩家名稱下方會顯示他的角色","選牌視窗蓋住牌桌時，可以按「查看牌桌」暫時收起，看完再回來選","單機對戰可以暫停","開房時勾選的特殊規則會反底高亮","5 人、7 人標準局的「換陣營」改成可以選擇開或關","由試探或公開文件確定身份的玩家，標記會固定，不能再手動更改","角色圖鑑戰績的「機密任務」改成「醬油勝利」"]),new Update("3.8","2027-01-02",["修正嚴重錯誤：禮服蒙面人發動「英雄」、選牌放回牌庫頂時，整局會中斷並跳出「主機發生錯誤」","主選單點右上角的版本號，可以看每一版的更新內容"]),new Update("3.7","2027-01-02",["陣營名稱改成潛伏、軍情、醬油；回合流程的「收尾」改成「結束回合」","公開文件推理出的身份會自動標記，和試探的結果一起推算","對局紀錄加上「第 n 輪」、關鍵字搜尋，玩家名字改成粗體","單機模式也有聊天室，並新增快速表情","電腦會防蝮蛇這類會奪走勝利的角色；關鍵時刻會說話","蝮蛇的合金裝備擋下死亡時，有專屬動畫","結算畫面標示中途換陣營的醬油","已使用技能後面的備註改成白色"]),new Update("3.6","2027-01-02",["新增線上聊天室","點開邀請連結就會直接進房，不用輸入房號","對局紀錄可以改成顯示角色名稱，已知身份的玩家名字會上陣營色","對局結束後可以回頭查看整局紀錄","陣營文字上色：潛伏紅、軍情藍、醬油綠"]),new Update("3.5","2027-01-02",["遊戲名稱改為「風聲」"]),new Update("3.4","2027-01-02",["技能名稱照規則書分色：藍色回應式、紅色自動式、黃色限定","已發動的技能改成暗灰色；整局都不能再用的，名稱再加刪除線"]),new Update("3.3","2027-01-02",["規則改照「黑名單」規則書：試探猜中抽 1 張、亮劍可鎖定任意人數等","5 人與 7 人標準局新增「換陣營」，附全場特效","畫面會自動填滿視窗，設定裡可以選畫面比例、介面大小和全螢幕"]),new Update("3.2","2027-01-02",["電腦更積極拿情報：比較敢收看不到內容的密電，看到己方顏色經過會用截獲去搶","也會看是誰傳的，隊友傳來的較放心收、可疑的人傳來的較提防"]),new Update("3.1","2027-01-01",["限定技能特效修改：螳螂捕蟬改成鏡頭一路後拉，獵人背後還有黃雀","殺意改成放大目標一刀斬斷，換新音效","咄咄逼人改成三次逼近的特寫","反擊改成鋼鐵鐵拳連砸兩下，換成沉重的鋼鐵音效"]),new Update("3.0","2027-01-01",["主頁改成三陣營角色對峙，每次載入換不同角色","25 個限定技能都有專屬特效和音效","開房可以分開選「出牌時間」（每回合 45／90／180 秒、無限制）與「回應時間」（每次 5／10／20 秒、無限制），無限制時等太久會提示，房主可以請電腦代為決定","彈孔改成寫實的玻璃裂紋"]),new Update("2.9","2027-01-01",["介面調整：傳遞方式移到牌的左上角，手牌重疊時也看得到，並補上牌名","差一張就獲勝或死亡時數字會發亮","桌面中央顯示輪到誰和回合階段","註記改成鉛筆按鈕、情報牌放大","音量等收進「設定」","「總是不回應」縮小","等候室分區，並記住上次的房間設定","手機直拿時提示轉橫"]),new Update("2.8","2027-01-01",["試探確定對方真實陣營時，跳出「身份曝光」特效（只有看得到試探內容的人會看到）","試探紀錄簡化成只顯示結果"]),new Update("2.7","2027-01-01",["新增「遊戲說明」：回合流程、傳遞方式、勝利與死亡、功能卡（14 張都有情境範例）、結算順序、身份與角色、模式與設定、常見問題","主選單與牌桌右側都能打開"]),new Update("2.6","2027-01-01",["蝮蛇勝利動畫的裂痕重做：卡圖沿著裂縫碎開，毒牙咬穿畫面時像玻璃被擊中"]),new Update("2.5","2027-01-01",["連線新增「出牌時間」：不限時、標準、快速，時間到由電腦代為決定"]),new Update("2.4","2027-01-01",["電腦推理加強：湊滿 3 張同色卻沒獲勝的人，所有難度都知道他不是那個陣營，不再把己方顏色傳給他","看得到的致勝或致死情報不再判斷錯誤"]),new Update("2.3","2027-01-01",["牌放大時一律留在畫面內，靠近上緣的玩家不會再被切掉","上排座位的「鎖定」「調離」標籤也不再被切到"]),new Update("2.2","2027-01-01",["電腦新增「瘋狂」難度：非常積極殺人","新增 4 人模式：4 人（潛伏 1、軍情 1、醬油 2）、4 人簡易（潛伏 2、軍情 2）"]),new Update("2.1","2027-01-01",["功能卡改照「黑名單 功能卡效果」文件：新增博弈、權衡、增援、調包、轉移、公開文件，拿掉退回，牌組改為 113 張","鎖定、調虎離山、截獲、破譯、真偽莫辨的規則一併修正","技能說明：已發動的註記移到該技能最後面","每回合一次的技能改成藍字"]),new Update("2.0","2027-01-01",["角色技能與任務改用新文件：23 位角色的技能更新，每位角色新增 1 個限定技能（每局一次，黃字標示，用過標紅）","貝雷帽的任務改為手牌 3 紅 3 藍"]),new Update("1.14","2027-01-01",["偷龍轉鳳改為每次傳遞只能發動一次"]),new Update("1.13","2027-01-01",["更新戴笠、情報處長的卡面"]),new Update("1.12","2027-01-01",["新增「專長補給」：開房可勾選，技能要用的牌起手一定有一張，之後每兩次回合抽牌至少進一張","網頁版修正：角色技能全部被標成「已發動」、「離開遊戲」按了沒有反應"]),new Update("1.11","2027-01-01",["結算畫面：滑鼠移到醬油玩家上，會顯示他的獲勝條件","網頁版修正打開試探紀錄時跳出的錯誤"]),new Update("1.10","2027-01-01",["選擇要燒毀的情報時放大顯示，直接點牌就能燒","自己傳的情報回到情報處長面前時，可以先用偷龍轉鳳調換，電腦也會這樣做"]),new Update("1.9","2027-01-01",["結算畫面改版：勝利者放大顯示在上方並標出獲勝方式，其他玩家排在下方，公布角色和陣營"]),new Update("1.8","2027-01-01",["電腦玩家：直達時不再對指定對象以外的人用【調虎離山】","鎖定某人後，不再無故把直達給別人"]),new Update("1.7","2027-01-01",["電腦玩家：情報下一個就會輪到自己時，不再浪費【截獲】"]),new Update("1.6","2027-01-01",["區網開房時，房主可以分別開放「全玩家自選陣營」和「全玩家自選角色」"]),new Update("1.5","2027-01-01",["功能牌連鎖時，牌的上方標示使用順序，最後使用的標「先生效」","【識破】會標出是對哪一張牌發動"]),new Update("1.4","2027-01-01",["勝利動畫更新：蝮蛇奪走勝利改成雙眼撲咬、殲滅敵方改成槍響與彈孔、最後倖存改成橢圓形熄燈","動畫結束時不再閃出牌桌"]),new Update("1.3","2027-01-01",["新增混色牌模式（紅黑、藍黑），在等候室勾選"]),new Update("1.2","2027-01-01",["角色技能的優先權高於功能牌：視為鎖定、識破、調虎離山、截獲的技能，都不會被功能牌無效"]),new Update("1.1","2027-01-01",["單機對戰可以自己指定陣營和角色","福爾摩斯用【真相】看過的試探，也會留下紀錄"]),new Update("1.0","2027-01-01",["第一個有版本號的版本","電腦三種難度改成不同個性","傳遞中的情報標示由誰傳出","刀鋒、職業殺手、譯電員換新圖"])]});
+ All:()=>[new Update("4.6","2027-01-02",["主選單的角色圖鑑可以觀看每位角色的技能動畫與特殊勝利動畫，播放中點一下牌桌可以跳過","限定技能播過專屬動畫後，不再重複跑通用的橫條動畫（冷血之後的每張鎖定、殺身成仁接著的英雄本色）","角色圖鑑試聽台詞時，播下一句會立刻停掉前一句","瘋狂難度更積極：會用調虎離山、調包把情報弄到自己手上；醬油依各自的機密任務主動出擊，致命香水會先存情報、找機會換身份當場獲勝"]),new Update("4.5","2027-01-02",["角色技能與機密任務改以《風聲・黑名單》規則書為準，25 位角色逐一核對；v4.2 依另一篇網路整理做的技能改動全部還原","六姐的嚴刑恢復為棄掉對方全部手牌（限定）；小白收買 4 張；老金抽 6 放回 2；鋼鐵特工K 任務為集齊 4 張識破","職業殺手的預謀、貝雷帽的換日打出的鎖定可以被識破","大美女的愛情在自己回合傳遞情報時也能使用"]),new Update("4.4","2027-01-02",["老鬼亮出角色後，電腦不會再為了查身份去試探他；只有情報處長、六姐沒有別人可試探時，才會為了技能的好處對他使用"]),new Update("4.3","2027-01-02",["刀鋒的殺意、六姐的嚴刑改回限定技能，每局只能發動一次（嚴刑的效果仍是放置 1 張黑色情報）"]),new Update("4.2","2027-01-02",["身份自動標記：確定場上已經沒有醬油時（已死亡、換了陣營，或你自己就是醬油），「不是軍情」會直接標成潛伏，「不是潛伏」標成軍情","角色技能改照風聲黑名單：血染玫瑰最多放「翻出的黑色牌張數＋1」張；收買改為交出（6－自己情報顏色數）張手牌","老金：棄車保帥抽 5 放回 1；釜底抽薪改成獲得任何情報都能用、每回合一次、只放給另一人 1 張","譯電員：新增「解碼」，黑色密電手牌可當破譯；洞悉只對破譯有效；速譯每回合一次。老槍的合謀、柒佰的聯動、情報處長的偷龍轉鳳也是每回合一次","鋼鐵特工K：掩護改成把別人的 1 張黑色情報移到自己面前再蓋伏；任務改成集齊 4 張鎖定","六姐：嚴刑改成放 1 張黑色情報，不限次數。刀鋒：殺意不限次數。柒佰：風度改成讓他獲勝的情報若來自一位女性，她一同勝利","福爾摩斯的揭露也能翻直達；大美女的愛情在自己回合傳遞情報時也能用；禮服蒙面人的英雄可以放回任何 1 張手牌；貝雷帽的逆轉只對黑色情報觸發；怪盜九九的陽謀不含自己傳的情報","黃雀的黃雀在後：對方沒死就要蓋伏；致命香水的臨危受命之後可以把 1 張情報和牌庫頂調換","任務調整：大美女要面前沒有黑色情報；閃靈改成對方紅藍情報不超過 2 張；貝雷帽、老金的紅藍手牌不含混色牌"]),new Update("4.1","2027-01-02",["聊天室可以改成和對局紀錄左右並排，按聊天室上方的「左右並排／上下排列」隨時切換","回等候室的過場動畫：卷宗上的照片改成這一局的贏家，並寫上玩家名稱"]),new Update("4.0","2027-01-02",["對局紀錄：有人的情報數量變動時，會列出他目前的紅、藍、黑張數","修正電腦要殺人時的語音沒有即時播出、到結算才出現","新增四段過場動畫：房主按下開始、所有人選完角色（點一下可以跳過）、離開對局、結算後回等候室","全新卡背：功能卡、角色卡、陣營卡各有自己的圖案","勾選用角色名稱代替玩家名稱時，試探紀錄、提示文字、動畫等地方也一起套用","電腦更聰明：蝮蛇不會太早開合金裝備、開了也不會再浪費燒毀；不再重複燒毀、截獲或調離同一個目標"]),new Update("3.9","2027-01-02",["燒毀特效重做：情報從四周著火，越燒越小塊，音效也換新","選擇要燒毀的情報時，玩家名稱下方會顯示他的角色","選牌視窗蓋住牌桌時，可以按「查看牌桌」暫時收起，看完再回來選","單機對戰可以暫停","開房時勾選的特殊規則會反底高亮","5 人、7 人標準局的「換陣營」改成可以選擇開或關","由試探或公開文件確定身份的玩家，標記會固定，不能再手動更改","角色圖鑑戰績的「機密任務」改成「醬油勝利」"]),new Update("3.8","2027-01-02",["修正嚴重錯誤：禮服蒙面人發動「英雄」、選牌放回牌庫頂時，整局會中斷並跳出「主機發生錯誤」","主選單點右上角的版本號，可以看每一版的更新內容"]),new Update("3.7","2027-01-02",["陣營名稱改成潛伏、軍情、醬油；回合流程的「收尾」改成「結束回合」","公開文件推理出的身份會自動標記，和試探的結果一起推算","對局紀錄加上「第 n 輪」、關鍵字搜尋，玩家名字改成粗體","單機模式也有聊天室，並新增快速表情","電腦會防蝮蛇這類會奪走勝利的角色；關鍵時刻會說話","蝮蛇的合金裝備擋下死亡時，有專屬動畫","結算畫面標示中途換陣營的醬油","已使用技能後面的備註改成白色"]),new Update("3.6","2027-01-02",["新增線上聊天室","點開邀請連結就會直接進房，不用輸入房號","對局紀錄可以改成顯示角色名稱，已知身份的玩家名字會上陣營色","對局結束後可以回頭查看整局紀錄","陣營文字上色：潛伏紅、軍情藍、醬油綠"]),new Update("3.5","2027-01-02",["遊戲名稱改為「風聲」"]),new Update("3.4","2027-01-02",["技能名稱照規則書分色：藍色回應式、紅色自動式、黃色限定","已發動的技能改成暗灰色；整局都不能再用的，名稱再加刪除線"]),new Update("3.3","2027-01-02",["規則改照「黑名單」規則書：試探猜中抽 1 張、亮劍可鎖定任意人數等","5 人與 7 人標準局新增「換陣營」，附全場特效","畫面會自動填滿視窗，設定裡可以選畫面比例、介面大小和全螢幕"]),new Update("3.2","2027-01-02",["電腦更積極拿情報：比較敢收看不到內容的密電，看到己方顏色經過會用截獲去搶","也會看是誰傳的，隊友傳來的較放心收、可疑的人傳來的較提防"]),new Update("3.1","2027-01-01",["限定技能特效修改：螳螂捕蟬改成鏡頭一路後拉，獵人背後還有黃雀","殺意改成放大目標一刀斬斷，換新音效","咄咄逼人改成三次逼近的特寫","反擊改成鋼鐵鐵拳連砸兩下，換成沉重的鋼鐵音效"]),new Update("3.0","2027-01-01",["主頁改成三陣營角色對峙，每次載入換不同角色","25 個限定技能都有專屬特效和音效","開房可以分開選「出牌時間」（每回合 45／90／180 秒、無限制）與「回應時間」（每次 5／10／20 秒、無限制），無限制時等太久會提示，房主可以請電腦代為決定","彈孔改成寫實的玻璃裂紋"]),new Update("2.9","2027-01-01",["介面調整：傳遞方式移到牌的左上角，手牌重疊時也看得到，並補上牌名","差一張就獲勝或死亡時數字會發亮","桌面中央顯示輪到誰和回合階段","註記改成鉛筆按鈕、情報牌放大","音量等收進「設定」","「總是不回應」縮小","等候室分區，並記住上次的房間設定","手機直拿時提示轉橫"]),new Update("2.8","2027-01-01",["試探確定對方真實陣營時，跳出「身份曝光」特效（只有看得到試探內容的人會看到）","試探紀錄簡化成只顯示結果"]),new Update("2.7","2027-01-01",["新增「遊戲說明」：回合流程、傳遞方式、勝利與死亡、功能卡（14 張都有情境範例）、結算順序、身份與角色、模式與設定、常見問題","主選單與牌桌右側都能打開"]),new Update("2.6","2027-01-01",["蝮蛇勝利動畫的裂痕重做：卡圖沿著裂縫碎開，毒牙咬穿畫面時像玻璃被擊中"]),new Update("2.5","2027-01-01",["連線新增「出牌時間」：不限時、標準、快速，時間到由電腦代為決定"]),new Update("2.4","2027-01-01",["電腦推理加強：湊滿 3 張同色卻沒獲勝的人，所有難度都知道他不是那個陣營，不再把己方顏色傳給他","看得到的致勝或致死情報不再判斷錯誤"]),new Update("2.3","2027-01-01",["牌放大時一律留在畫面內，靠近上緣的玩家不會再被切掉","上排座位的「鎖定」「調離」標籤也不再被切到"]),new Update("2.2","2027-01-01",["電腦新增「瘋狂」難度：非常積極殺人","新增 4 人模式：4 人（潛伏 1、軍情 1、醬油 2）、4 人簡易（潛伏 2、軍情 2）"]),new Update("2.1","2027-01-01",["功能卡改照「黑名單 功能卡效果」文件：新增博弈、權衡、增援、調包、轉移、公開文件，拿掉退回，牌組改為 113 張","鎖定、調虎離山、截獲、破譯、真偽莫辨的規則一併修正","技能說明：已發動的註記移到該技能最後面","每回合一次的技能改成藍字"]),new Update("2.0","2027-01-01",["角色技能與任務改用新文件：23 位角色的技能更新，每位角色新增 1 個限定技能（每局一次，黃字標示，用過標紅）","貝雷帽的任務改為手牌 3 紅 3 藍"]),new Update("1.14","2027-01-01",["偷龍轉鳳改為每次傳遞只能發動一次"]),new Update("1.13","2027-01-01",["更新戴笠、情報處長的卡面"]),new Update("1.12","2027-01-01",["新增「專長補給」：開房可勾選，技能要用的牌起手一定有一張，之後每兩次回合抽牌至少進一張","網頁版修正：角色技能全部被標成「已發動」、「離開遊戲」按了沒有反應"]),new Update("1.11","2027-01-01",["結算畫面：滑鼠移到醬油玩家上，會顯示他的獲勝條件","網頁版修正打開試探紀錄時跳出的錯誤"]),new Update("1.10","2027-01-01",["選擇要燒毀的情報時放大顯示，直接點牌就能燒","自己傳的情報回到情報處長面前時，可以先用偷龍轉鳳調換，電腦也會這樣做"]),new Update("1.9","2027-01-01",["結算畫面改版：勝利者放大顯示在上方並標出獲勝方式，其他玩家排在下方，公布角色和陣營"]),new Update("1.8","2027-01-01",["電腦玩家：直達時不再對指定對象以外的人用【調虎離山】","鎖定某人後，不再無故把直達給別人"]),new Update("1.7","2027-01-01",["電腦玩家：情報下一個就會輪到自己時，不再浪費【截獲】"]),new Update("1.6","2027-01-01",["區網開房時，房主可以分別開放「全玩家自選陣營」和「全玩家自選角色」"]),new Update("1.5","2027-01-01",["功能牌連鎖時，牌的上方標示使用順序，最後使用的標「先生效」","【識破】會標出是對哪一張牌發動"]),new Update("1.4","2027-01-01",["勝利動畫更新：蝮蛇奪走勝利改成雙眼撲咬、殲滅敵方改成槍響與彈孔、最後倖存改成橢圓形熄燈","動畫結束時不再閃出牌桌"]),new Update("1.3","2027-01-01",["新增混色牌模式（紅黑、藍黑），在等候室勾選"]),new Update("1.2","2027-01-01",["角色技能的優先權高於功能牌：視為鎖定、識破、調虎離山、截獲的技能，都不會被功能牌無效"]),new Update("1.1","2027-01-01",["單機對戰可以自己指定陣營和角色","福爾摩斯用【真相】看過的試探，也會留下紀錄"]),new Update("1.0","2027-01-01",["第一個有版本號的版本","電腦三種難度改成不同個性","傳遞中的情報標示由誰傳出","刀鋒、職業殺手、譯電員換新圖"])]});
 class Session{
  static room=null;
  static link=null;
@@ -12677,7 +13089,7 @@ Theme.At(t,264+dx/2,508,this);
 let tag=Theme.Text("潛伏與軍情的情報攻防",24,Theme.B("#F5DCA2"),true);
 tag.IsHitTestVisible=false;
 Theme.At(tag,298+dx/2,690,this);
-let fresh=Settings.SeenNews!=="4.5";
+let fresh=Settings.SeenNews!=="4.6";
 let vt=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
 vt.Children.Add(Theme.Text("版本 "+$s(GameVersion.Text)+"　更新內容",16,Theme.InkText,true));
 if(fresh){vt.Children.Add($init(new Border(),$o1=>{$o1.Child=Theme.Plain("新",13,Theme.Paper,true);$o1.Background=Theme.Red;$o1.CornerRadius=new CornerRadius(4);$o1.Padding=new Thickness(5,0,5,1);$o1.Margin=new Thickness(8,0,0,0);$o1.VerticalAlignment=VerticalAlignment.Center;}));}
@@ -12706,7 +13118,7 @@ box.Children.Add(MenuPage.Gap(books,14));
 let help=Theme.Button("遊戲說明",(()=>App.Win.Show(new HelpPage(menu))),Theme.BrassDark,22,233,52);
 help.Margin=new Thickness(0,0,14,0);
 books.Children.Add(help);
-books.Children.Add(Theme.Button("角色圖鑑",(()=>App.Win.Show(new CodexPage(menu))),Theme.BrassDark,22,233,52));
+books.Children.Add(Theme.Button("角色圖鑑",(()=>App.Win.Show(new CodexPage(menu,Role.LaoGui,true))),Theme.BrassDark,22,233,52));
 this.status.Text=(message??"");
 this.status.Height=52;
 box.Children.Add(MenuPage.Gap(this.status,12));
