@@ -1,6 +1,6 @@
-// 風聲 網頁版 v3.8
+// 風聲 網頁版 v3.9
 (()=>{'use strict';
-const IMAGES=new Set(["情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","特效_冰裂1.webp","特效_冰裂2.webp","特效_冰裂3.webp","特效_冰霜1.webp","特效_冰霜2.webp","特效_冰霜3.webp","特效_冰霜4.webp","特效_冰霜5.webp","特效_冰霜6.webp","特效_冰面.webp","特效_刀光.webp","特效_布料.webp","特效_彈孔1.webp","特效_彈孔2.webp","特效_彈孔3.webp","特效_煙.webp","特效_玻璃片1.webp","特效_玻璃片2.webp","特效_玻璃片3.webp","特效_玻璃片4.webp","特效_玻璃片5.webp","特效_玻璃片6.webp","特效_磚牆.webp","特效_軟木板.webp","特效_鏡圈冷.webp","特效_鏡圈金.webp","特效_鐵拳.webp","特效_震裂.webp","特效_鱗甲.webp","特效_黃雀現身.webp","特效_黃雀眼神.webp","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","換陣營","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","特效_加密","特效_吊燈","特效_噴霧","特效_對焦","特效_心跳","特效_心跳重","特效_披風","特效_拍桌","特效_撕裂","特效_散牌","特效_時鐘","特效_格擋","特效_殺意","特效_水滴","特效_煙霧","特效_窺視","特效_結霜","特效_縫線","特效_腳步","特效_落子","特效_蓄力","特效_金屬","特效_鎖鏡","特效_鐵拳","特效_鐵拳重","特效_點燃","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n"},ASSETV={"Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/特效_冰裂1.webp":"51ff8c","Images/特效_冰裂2.webp":"fa3919","Images/特效_冰裂3.webp":"545361","Images/特效_冰霜1.webp":"2ed279","Images/特效_冰霜2.webp":"5bbfd8","Images/特效_冰霜3.webp":"2e3f42","Images/特效_冰霜4.webp":"55c129","Images/特效_冰霜5.webp":"656ee4","Images/特效_冰霜6.webp":"eb4f42","Images/特效_冰面.webp":"164e81","Images/特效_刀光.webp":"6c1bd9","Images/特效_布料.webp":"015644","Images/特效_彈孔1.webp":"686f33","Images/特效_彈孔2.webp":"c0f71e","Images/特效_彈孔3.webp":"7f6f44","Images/特效_煙.webp":"c3a85a","Images/特效_玻璃片1.webp":"9ff9bf","Images/特效_玻璃片2.webp":"40d4b2","Images/特效_玻璃片3.webp":"8a6ac4","Images/特效_玻璃片4.webp":"2929b5","Images/特效_玻璃片5.webp":"1896e8","Images/特效_玻璃片6.webp":"f5dd6c","Images/特效_磚牆.webp":"f81da7","Images/特效_軟木板.webp":"0780f2","Images/特效_鏡圈冷.webp":"c8458b","Images/特效_鏡圈金.webp":"cfe599","Images/特效_鐵拳.webp":"315090","Images/特效_震裂.webp":"11a55e","Images/特效_鱗甲.webp":"7263fa","Images/特效_黃雀現身.webp":"f19eb0","Images/特效_黃雀眼神.webp":"45be72","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/換陣營.mp3":"daa6b7","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"088e31","Sounds/特效_加密.mp3":"aff5b9","Sounds/特效_吊燈.mp3":"702aa1","Sounds/特效_噴霧.mp3":"29128d","Sounds/特效_對焦.mp3":"26fcc9","Sounds/特效_心跳.mp3":"d93140","Sounds/特效_心跳重.mp3":"a106a7","Sounds/特效_披風.mp3":"6ebb6e","Sounds/特效_拍桌.mp3":"e37c4e","Sounds/特效_撕裂.mp3":"d92947","Sounds/特效_散牌.mp3":"bda837","Sounds/特效_時鐘.mp3":"36a197","Sounds/特效_格擋.mp3":"09e604","Sounds/特效_殺意.mp3":"1e1c8d","Sounds/特效_水滴.mp3":"c20b03","Sounds/特效_煙霧.mp3":"37c700","Sounds/特效_窺視.mp3":"502eb5","Sounds/特效_結霜.mp3":"4a7367","Sounds/特效_縫線.mp3":"66fd62","Sounds/特效_腳步.mp3":"468ff6","Sounds/特效_落子.mp3":"bf8a09","Sounds/特效_蓄力.mp3":"a9e791","Sounds/特效_金屬.mp3":"d2c291","Sounds/特效_鎖鏡.mp3":"36e046","Sounds/特效_鐵拳.mp3":"177210","Sounds/特效_鐵拳重.mp3":"776bcd","Sounds/特效_點燃.mp3":"17a60e","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
+const IMAGES=new Set(["情報卡_公開文件.jpg","情報卡_博弈.jpg","情報卡_增援.jpg","情報卡_截獲.jpg","情報卡_權衡.jpg","情報卡_燒毀.jpg","情報卡_真偽莫辨.jpg","情報卡_破譯.jpg","情報卡_試探.jpg","情報卡_調包.jpg","情報卡_調虎離山.jpg","情報卡_識破.jpg","情報卡_轉移.jpg","情報卡_退回.jpg","情報卡_鎖定.jpg","特效_冰裂1.webp","特效_冰裂2.webp","特效_冰裂3.webp","特效_冰霜1.webp","特效_冰霜2.webp","特效_冰霜3.webp","特效_冰霜4.webp","特效_冰霜5.webp","特效_冰霜6.webp","特效_冰面.webp","特效_刀光.webp","特效_布料.webp","特效_彈孔1.webp","特效_彈孔2.webp","特效_彈孔3.webp","特效_煙.webp","特效_燃燒.webp","特效_玻璃片1.webp","特效_玻璃片2.webp","特效_玻璃片3.webp","特效_玻璃片4.webp","特效_玻璃片5.webp","特效_玻璃片6.webp","特效_磚牆.webp","特效_軟木板.webp","特效_鏡圈冷.webp","特效_鏡圈金.webp","特效_鐵拳.webp","特效_震裂.webp","特效_鱗甲.webp","特效_黃雀現身.webp","特效_黃雀眼神.webp","角色_六姐.jpg","角色_刀鋒.jpg","角色_大美女.jpg","角色_小白.jpg","角色_小馬哥.jpg","角色_峨眉峰.jpg","角色_怪盜九九.jpg","角色_情報處長.jpg","角色_戴笠.jpg","角色_柒佰.jpg","角色_浮萍.jpg","角色_福爾摩斯.jpg","角色_禮服蒙面人.jpg","角色_老槍.jpg","角色_老金.jpg","角色_老鬼.jpg","角色_職業殺手.jpg","角色_致命香水.jpg","角色_蝮蛇.jpg","角色_譯電員.jpg","角色_貝雷帽.jpg","角色_鋼鐵特工K.jpg","角色_閃靈.jpg","角色_黃雀.jpg","角色_黑玫瑰.jpg"]),SOUNDS=new Set(["交牌","倒數","傳出密電","傳出文本","傳出直達","傳到下家","出牌","勝利","勝利_一同獲勝","勝利_全員殲滅","勝利_同時任務","勝利_撲咬","勝利_斬擊","勝利_最後倖存","勝利_槍響","勝利_機密任務","勝利_殲滅敵方","勝利_熄燈","勝利_碎裂","勝利_蝮蛇","回合開始","失效","截獲","技能_亮劍","技能_偷天","技能_偷龍轉鳳","技能_先機","技能_合謀","技能_嗜血","技能_城府","技能_就計","技能_彈藥無限","技能_後著","技能_愛情","技能_截上截","技能_拷問","技能_掩護","技能_換日","技能_揭露","技能_搜取","技能_收買","技能_攻守兼備","技能_敏銳","技能_救美","技能_棄卒保帥","技能_洞悉","技能_潛藏伏擊","技能_狙擊","技能_真相","技能_笑裡藏刀","技能_精明","技能_聯動","技能_聲東擊西","技能_臨危受命","技能_英雄","技能_英雄本色","技能_血染玫瑰","技能_計中計","技能_警覺","技能_速譯","技能_連擊","技能_運籌帷幄","技能_遺志","技能_釜底抽薪","技能_限定","技能_陰謀","技能_陽謀","技能_隔牆有耳","技能_預謀","技能_風度","技能_黃雀在後","抽牌","拒收","按鈕","接收_紅","接收_藍","接收_黑","換牌","換陣營","救援","棄牌","檔案打開","檔案滑入","檔案蓋章","死亡","洗牌","燒毀","特效_加密","特效_吊燈","特效_噴霧","特效_對焦","特效_心跳","特效_心跳重","特效_披風","特效_拍桌","特效_撕裂","特效_散牌","特效_時鐘","特效_格擋","特效_殺意","特效_水滴","特效_煙霧","特效_窺視","特效_結霜","特效_縫線","特效_腳步","特效_落子","特效_蓄力","特效_金屬","特效_鎖鏡","特效_鐵拳","特效_鐵拳重","特效_點燃","真偽莫辨","破譯","翻開角色","翻開身份","蓋伏角色","試探","試探_宣稱","語音_六姐_你好","語音_六姐_再見","語音_六姐_對不起","語音_六姐_生氣","語音_六姐_謝謝","語音_刀鋒_你好","語音_刀鋒_再見","語音_刀鋒_對不起","語音_刀鋒_生氣","語音_刀鋒_謝謝","語音_大美女_你好","語音_大美女_再見","語音_大美女_對不起","語音_大美女_生氣","語音_大美女_謝謝","語音_小白_你好","語音_小白_再見","語音_小白_對不起","語音_小白_生氣","語音_小白_謝謝","語音_小馬哥_你好","語音_小馬哥_再見","語音_小馬哥_對不起","語音_小馬哥_生氣","語音_小馬哥_謝謝","語音_峨眉峰_你好","語音_峨眉峰_再見","語音_峨眉峰_對不起","語音_峨眉峰_生氣","語音_峨眉峰_謝謝","語音_怪盜九九_你好","語音_怪盜九九_再見","語音_怪盜九九_對不起","語音_怪盜九九_生氣","語音_怪盜九九_謝謝","語音_情報處長_你好","語音_情報處長_再見","語音_情報處長_對不起","語音_情報處長_生氣","語音_情報處長_謝謝","語音_戴笠_你好","語音_戴笠_再見","語音_戴笠_對不起","語音_戴笠_生氣","語音_戴笠_謝謝","語音_柒佰_你好","語音_柒佰_再見","語音_柒佰_對不起","語音_柒佰_生氣","語音_柒佰_謝謝","語音_浮萍_你好","語音_浮萍_再見","語音_浮萍_對不起","語音_浮萍_生氣","語音_浮萍_謝謝","語音_神秘人_你好","語音_神秘人_再見","語音_神秘人_對不起","語音_神秘人_生氣","語音_神秘人_謝謝","語音_福爾摩斯_你好","語音_福爾摩斯_再見","語音_福爾摩斯_對不起","語音_福爾摩斯_生氣","語音_福爾摩斯_謝謝","語音_禮服蒙面人_你好","語音_禮服蒙面人_再見","語音_禮服蒙面人_對不起","語音_禮服蒙面人_生氣","語音_禮服蒙面人_謝謝","語音_老槍_你好","語音_老槍_再見","語音_老槍_對不起","語音_老槍_生氣","語音_老槍_謝謝","語音_老金_你好","語音_老金_再見","語音_老金_對不起","語音_老金_生氣","語音_老金_謝謝","語音_老鬼_你好","語音_老鬼_再見","語音_老鬼_對不起","語音_老鬼_生氣","語音_老鬼_謝謝","語音_職業殺手_你好","語音_職業殺手_再見","語音_職業殺手_對不起","語音_職業殺手_生氣","語音_職業殺手_謝謝","語音_致命香水_你好","語音_致命香水_再見","語音_致命香水_對不起","語音_致命香水_生氣","語音_致命香水_謝謝","語音_蝮蛇_你好","語音_蝮蛇_再見","語音_蝮蛇_對不起","語音_蝮蛇_生氣","語音_蝮蛇_謝謝","語音_譯電員_你好","語音_譯電員_再見","語音_譯電員_對不起","語音_譯電員_生氣","語音_譯電員_謝謝","語音_貝雷帽_你好","語音_貝雷帽_再見","語音_貝雷帽_對不起","語音_貝雷帽_生氣","語音_貝雷帽_謝謝","語音_鋼鐵特工K_你好","語音_鋼鐵特工K_再見","語音_鋼鐵特工K_對不起","語音_鋼鐵特工K_生氣","語音_鋼鐵特工K_謝謝","語音_閃靈_你好","語音_閃靈_再見","語音_閃靈_對不起","語音_閃靈_生氣","語音_閃靈_謝謝","語音_黃雀_你好","語音_黃雀_再見","語音_黃雀_對不起","語音_黃雀_生氣","語音_黃雀_謝謝","語音_黑玫瑰_你好","語音_黑玫瑰_再見","語音_黑玫瑰_對不起","語音_黑玫瑰_生氣","語音_黑玫瑰_謝謝","調虎離山","識破","輪到你","輸掉","退回","遊戲結束","重骰","鎖定","開局","需要回應"]),DECKS={"cards.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,8,,,\r\n鎖定,藍,密電,8,,,\r\n鎖定,黑,密電,2,,,\r\n調虎離山,紅,密電,5,,,\r\n調虎離山,藍,密電,5,,,\r\n調虎離山,黑,密電,4,,,\r\n截獲,紅,直達,3,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,6,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,3,,,\r\n調包,黑,文本,3,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,3,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,3,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,3,,,\r\n識破,黑,直達,6,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n","cards_混色.csv":"功能,顏色,傳遞方式,張數,試探猜測身份,試探猜中效果,試探沒中宣稱\r\n鎖定,紅,密電,6,,,\r\n鎖定,藍,密電,6,,,\r\n鎖定,紅黑,密電,3,,,\r\n鎖定,藍黑,密電,3,,,\r\n調虎離山,紅,密電,4,,,\r\n調虎離山,藍,密電,4,,,\r\n調虎離山,黑,密電,2,,,\r\n調虎離山,紅黑,密電,2,,,\r\n調虎離山,藍黑,密電,2,,,\r\n截獲,紅,直達,2,,,\r\n截獲,藍,直達,2,,,\r\n截獲,黑,直達,5,,,\r\n截獲,紅黑,直達,1,,,\r\n截獲,藍黑,直達,1,,,\r\n調包,紅,文本,2,,,\r\n調包,藍,文本,2,,,\r\n調包,黑,文本,2,,,\r\n調包,紅黑,文本,1,,,\r\n調包,藍黑,文本,1,,,\r\n轉移,紅,直達,2,,,\r\n轉移,藍,直達,2,,,\r\n轉移,黑,直達,1,,,\r\n破譯,紅,密電,2,,,\r\n破譯,藍,密電,2,,,\r\n破譯,黑,密電,2,,,\r\n破譯,紅黑,密電,1,,,\r\n破譯,藍黑,密電,1,,,\r\n燒毀,紅,直達,2,,,\r\n燒毀,藍,直達,2,,,\r\n燒毀,黑,直達,3,,,\r\n識破,紅,直達,2,,,\r\n識破,藍,直達,2,,,\r\n識破,黑,直達,5,,,\r\n識破,紅黑,直達,1,,,\r\n識破,藍黑,直達,1,,,\r\n真偽莫辨,紅,文本,1,,,\r\n真偽莫辨,藍,文本,1,,,\r\n博弈,黑,直達,2,,,\r\n權衡,黑,直達,2,,,\r\n增援,紅,密電,1,,,\r\n增援,藍,密電,1,,,\r\n增援,黑,密電,2,,,\r\n公開文件,紅,文本,1,,,\r\n公開文件,藍,文本,1,,,\r\n公開文件,黑,文本,1,,,\r\n試探,紅,密電,1,潛伏,棄1,我是一個好人\r\n試探,藍,密電,1,潛伏,棄1,我是一個好人\r\n試探,黑,密電,1,潛伏,棄1,我是一個好人\r\n試探,紅,密電,1,潛伏,抽1,我是臥底\r\n試探,藍,密電,1,潛伏,抽1,我是臥底\r\n試探,黑,密電,1,潛伏,抽1,我是臥底\r\n試探,紅,密電,1,軍情,棄1,我是一個好人\r\n試探,藍,密電,1,軍情,棄1,我是一個好人\r\n試探,黑,密電,1,軍情,棄1,我是一個好人\r\n試探,紅,密電,1,軍情,抽1,我是臥底\r\n試探,藍,密電,1,軍情,抽1,我是臥底\r\n試探,黑,密電,1,軍情,抽1,我是臥底\r\n試探,紅,密電,1,醬油,棄1,我是一個好人\r\n試探,藍,密電,1,醬油,棄1,我是一個好人\r\n試探,黑,密電,1,醬油,棄1,我是一個好人\r\n試探,紅,密電,1,醬油,抽1,我是臥底\r\n試探,藍,密電,1,醬油,抽1,我是臥底\r\n試探,黑,密電,1,醬油,抽1,我是臥底\r\n"},ASSETV={"Images/情報卡_公開文件.jpg":"bcb441","Images/情報卡_博弈.jpg":"708789","Images/情報卡_增援.jpg":"b637f2","Images/情報卡_截獲.jpg":"1bac5d","Images/情報卡_權衡.jpg":"ec44a7","Images/情報卡_燒毀.jpg":"3ff0f3","Images/情報卡_真偽莫辨.jpg":"eb8f36","Images/情報卡_破譯.jpg":"65eaa5","Images/情報卡_試探.jpg":"87a057","Images/情報卡_調包.jpg":"dd5cce","Images/情報卡_調虎離山.jpg":"cee49f","Images/情報卡_識破.jpg":"8a3c26","Images/情報卡_轉移.jpg":"dce78d","Images/情報卡_退回.jpg":"ffa7ef","Images/情報卡_鎖定.jpg":"47987a","Images/特效_冰裂1.webp":"51ff8c","Images/特效_冰裂2.webp":"fa3919","Images/特效_冰裂3.webp":"545361","Images/特效_冰霜1.webp":"2ed279","Images/特效_冰霜2.webp":"5bbfd8","Images/特效_冰霜3.webp":"2e3f42","Images/特效_冰霜4.webp":"55c129","Images/特效_冰霜5.webp":"656ee4","Images/特效_冰霜6.webp":"eb4f42","Images/特效_冰面.webp":"164e81","Images/特效_刀光.webp":"6c1bd9","Images/特效_布料.webp":"015644","Images/特效_彈孔1.webp":"686f33","Images/特效_彈孔2.webp":"c0f71e","Images/特效_彈孔3.webp":"7f6f44","Images/特效_煙.webp":"c3a85a","Images/特效_燃燒.webp":"d17a8b","Images/特效_玻璃片1.webp":"9ff9bf","Images/特效_玻璃片2.webp":"40d4b2","Images/特效_玻璃片3.webp":"8a6ac4","Images/特效_玻璃片4.webp":"2929b5","Images/特效_玻璃片5.webp":"1896e8","Images/特效_玻璃片6.webp":"f5dd6c","Images/特效_磚牆.webp":"f81da7","Images/特效_軟木板.webp":"0780f2","Images/特效_鏡圈冷.webp":"c8458b","Images/特效_鏡圈金.webp":"cfe599","Images/特效_鐵拳.webp":"315090","Images/特效_震裂.webp":"11a55e","Images/特效_鱗甲.webp":"7263fa","Images/特效_黃雀現身.webp":"f19eb0","Images/特效_黃雀眼神.webp":"45be72","Images/角色_六姐.jpg":"4b944b","Images/角色_刀鋒.jpg":"1b507a","Images/角色_大美女.jpg":"60c87d","Images/角色_小白.jpg":"3c0ec0","Images/角色_小馬哥.jpg":"1567e5","Images/角色_峨眉峰.jpg":"c8bd22","Images/角色_怪盜九九.jpg":"89626f","Images/角色_情報處長.jpg":"a45b71","Images/角色_戴笠.jpg":"9ea30e","Images/角色_柒佰.jpg":"52aacd","Images/角色_浮萍.jpg":"e0f30e","Images/角色_福爾摩斯.jpg":"863734","Images/角色_禮服蒙面人.jpg":"722b39","Images/角色_老槍.jpg":"c7391e","Images/角色_老金.jpg":"7fd1d1","Images/角色_老鬼.jpg":"616b50","Images/角色_職業殺手.jpg":"173fc6","Images/角色_致命香水.jpg":"e44847","Images/角色_蝮蛇.jpg":"ce05e2","Images/角色_譯電員.jpg":"48a92c","Images/角色_貝雷帽.jpg":"4d79cb","Images/角色_鋼鐵特工K.jpg":"fc3d4c","Images/角色_閃靈.jpg":"549185","Images/角色_黃雀.jpg":"39f392","Images/角色_黑玫瑰.jpg":"681c79","Sounds/交牌.mp3":"314ab4","Sounds/倒數.mp3":"b114d9","Sounds/傳出密電.mp3":"a68344","Sounds/傳出文本.mp3":"6dacf9","Sounds/傳出直達.mp3":"09fe14","Sounds/傳到下家.mp3":"a1d4ee","Sounds/出牌.mp3":"c69512","Sounds/勝利.mp3":"d8f2d8","Sounds/勝利_一同獲勝.mp3":"9ab851","Sounds/勝利_全員殲滅.mp3":"62a11a","Sounds/勝利_同時任務.mp3":"45f4da","Sounds/勝利_撲咬.mp3":"56740d","Sounds/勝利_斬擊.mp3":"da9775","Sounds/勝利_最後倖存.mp3":"27863e","Sounds/勝利_槍響.mp3":"305232","Sounds/勝利_機密任務.mp3":"63f594","Sounds/勝利_殲滅敵方.mp3":"061459","Sounds/勝利_熄燈.mp3":"67579f","Sounds/勝利_碎裂.mp3":"67b2e3","Sounds/勝利_蝮蛇.mp3":"a5fbe1","Sounds/回合開始.mp3":"e710be","Sounds/失效.mp3":"713ec1","Sounds/截獲.mp3":"d095cd","Sounds/技能_亮劍.mp3":"959cab","Sounds/技能_偷天.mp3":"55843e","Sounds/技能_偷龍轉鳳.mp3":"4f017a","Sounds/技能_先機.mp3":"45ee41","Sounds/技能_合謀.mp3":"27e06c","Sounds/技能_嗜血.mp3":"72af9d","Sounds/技能_城府.mp3":"869baa","Sounds/技能_就計.mp3":"b09e7d","Sounds/技能_彈藥無限.mp3":"036ec5","Sounds/技能_後著.mp3":"9f14bd","Sounds/技能_愛情.mp3":"139de7","Sounds/技能_截上截.mp3":"425dc2","Sounds/技能_拷問.mp3":"7a8cf6","Sounds/技能_掩護.mp3":"d6d96e","Sounds/技能_換日.mp3":"aa3eec","Sounds/技能_揭露.mp3":"71f40a","Sounds/技能_搜取.mp3":"c36def","Sounds/技能_收買.mp3":"29c15a","Sounds/技能_攻守兼備.mp3":"d42ea8","Sounds/技能_敏銳.mp3":"2261a2","Sounds/技能_救美.mp3":"1de80e","Sounds/技能_棄卒保帥.mp3":"544fd8","Sounds/技能_洞悉.mp3":"580963","Sounds/技能_潛藏伏擊.mp3":"d003b6","Sounds/技能_狙擊.mp3":"0edf14","Sounds/技能_真相.mp3":"5b8d5f","Sounds/技能_笑裡藏刀.mp3":"7eb834","Sounds/技能_精明.mp3":"00a9f0","Sounds/技能_聯動.mp3":"488dea","Sounds/技能_聲東擊西.mp3":"e3a27e","Sounds/技能_臨危受命.mp3":"661e8a","Sounds/技能_英雄.mp3":"fcfd34","Sounds/技能_英雄本色.mp3":"854167","Sounds/技能_血染玫瑰.mp3":"62e239","Sounds/技能_計中計.mp3":"9d80af","Sounds/技能_警覺.mp3":"607292","Sounds/技能_速譯.mp3":"42e338","Sounds/技能_連擊.mp3":"f36d1d","Sounds/技能_運籌帷幄.mp3":"6550f6","Sounds/技能_遺志.mp3":"cd5dd6","Sounds/技能_釜底抽薪.mp3":"cdb69f","Sounds/技能_限定.mp3":"563367","Sounds/技能_陰謀.mp3":"fa5453","Sounds/技能_陽謀.mp3":"d6b680","Sounds/技能_隔牆有耳.mp3":"f30f4a","Sounds/技能_預謀.mp3":"0c50ee","Sounds/技能_風度.mp3":"2de761","Sounds/技能_黃雀在後.mp3":"b34730","Sounds/抽牌.mp3":"4b5d25","Sounds/拒收.mp3":"a712dc","Sounds/按鈕.mp3":"5d71fb","Sounds/接收_紅.mp3":"7205b7","Sounds/接收_藍.mp3":"7f8680","Sounds/接收_黑.mp3":"20dac0","Sounds/換牌.mp3":"7762b3","Sounds/換陣營.mp3":"daa6b7","Sounds/救援.mp3":"6709c0","Sounds/棄牌.mp3":"171690","Sounds/檔案打開.mp3":"69f2f6","Sounds/檔案滑入.mp3":"7ea7d8","Sounds/檔案蓋章.mp3":"2f631e","Sounds/死亡.mp3":"2cacc4","Sounds/洗牌.mp3":"71c2f8","Sounds/燒毀.mp3":"916631","Sounds/特效_加密.mp3":"aff5b9","Sounds/特效_吊燈.mp3":"702aa1","Sounds/特效_噴霧.mp3":"29128d","Sounds/特效_對焦.mp3":"26fcc9","Sounds/特效_心跳.mp3":"d93140","Sounds/特效_心跳重.mp3":"a106a7","Sounds/特效_披風.mp3":"6ebb6e","Sounds/特效_拍桌.mp3":"e37c4e","Sounds/特效_撕裂.mp3":"d92947","Sounds/特效_散牌.mp3":"bda837","Sounds/特效_時鐘.mp3":"36a197","Sounds/特效_格擋.mp3":"09e604","Sounds/特效_殺意.mp3":"1e1c8d","Sounds/特效_水滴.mp3":"c20b03","Sounds/特效_煙霧.mp3":"37c700","Sounds/特效_窺視.mp3":"502eb5","Sounds/特效_結霜.mp3":"4a7367","Sounds/特效_縫線.mp3":"66fd62","Sounds/特效_腳步.mp3":"468ff6","Sounds/特效_落子.mp3":"bf8a09","Sounds/特效_蓄力.mp3":"a9e791","Sounds/特效_金屬.mp3":"d2c291","Sounds/特效_鎖鏡.mp3":"36e046","Sounds/特效_鐵拳.mp3":"177210","Sounds/特效_鐵拳重.mp3":"776bcd","Sounds/特效_點燃.mp3":"17a60e","Sounds/真偽莫辨.mp3":"b255c3","Sounds/破譯.mp3":"fdfece","Sounds/翻開角色.mp3":"f905e7","Sounds/翻開身份.mp3":"ca3fc1","Sounds/蓋伏角色.mp3":"fa7ffb","Sounds/試探.mp3":"df5217","Sounds/試探_宣稱.mp3":"f3cc47","Sounds/語音_六姐_你好.mp3":"3a6e7b","Sounds/語音_六姐_再見.mp3":"511748","Sounds/語音_六姐_對不起.mp3":"8ba1e1","Sounds/語音_六姐_生氣.mp3":"34383c","Sounds/語音_六姐_謝謝.mp3":"357f54","Sounds/語音_刀鋒_你好.mp3":"6cb4dd","Sounds/語音_刀鋒_再見.mp3":"8b5bdc","Sounds/語音_刀鋒_對不起.mp3":"5db44f","Sounds/語音_刀鋒_生氣.mp3":"1e2426","Sounds/語音_刀鋒_謝謝.mp3":"036367","Sounds/語音_大美女_你好.mp3":"0bb8c6","Sounds/語音_大美女_再見.mp3":"0b6a9f","Sounds/語音_大美女_對不起.mp3":"4f95a8","Sounds/語音_大美女_生氣.mp3":"316dd6","Sounds/語音_大美女_謝謝.mp3":"fa3637","Sounds/語音_小白_你好.mp3":"b8d54b","Sounds/語音_小白_再見.mp3":"f24337","Sounds/語音_小白_對不起.mp3":"3b08f6","Sounds/語音_小白_生氣.mp3":"a60ce5","Sounds/語音_小白_謝謝.mp3":"2c39b7","Sounds/語音_小馬哥_你好.mp3":"d31396","Sounds/語音_小馬哥_再見.mp3":"489b41","Sounds/語音_小馬哥_對不起.mp3":"c4988a","Sounds/語音_小馬哥_生氣.mp3":"fed957","Sounds/語音_小馬哥_謝謝.mp3":"bd5815","Sounds/語音_峨眉峰_你好.mp3":"a09427","Sounds/語音_峨眉峰_再見.mp3":"922106","Sounds/語音_峨眉峰_對不起.mp3":"0bca76","Sounds/語音_峨眉峰_生氣.mp3":"b308d0","Sounds/語音_峨眉峰_謝謝.mp3":"03e88e","Sounds/語音_怪盜九九_你好.mp3":"35e108","Sounds/語音_怪盜九九_再見.mp3":"a7ee56","Sounds/語音_怪盜九九_對不起.mp3":"32d366","Sounds/語音_怪盜九九_生氣.mp3":"89e88a","Sounds/語音_怪盜九九_謝謝.mp3":"335890","Sounds/語音_情報處長_你好.mp3":"55d4d1","Sounds/語音_情報處長_再見.mp3":"84104e","Sounds/語音_情報處長_對不起.mp3":"32a7ec","Sounds/語音_情報處長_生氣.mp3":"659bef","Sounds/語音_情報處長_謝謝.mp3":"2707c0","Sounds/語音_戴笠_你好.mp3":"29aa40","Sounds/語音_戴笠_再見.mp3":"9f7379","Sounds/語音_戴笠_對不起.mp3":"d944c2","Sounds/語音_戴笠_生氣.mp3":"90d3c4","Sounds/語音_戴笠_謝謝.mp3":"c3164b","Sounds/語音_柒佰_你好.mp3":"d8bd7c","Sounds/語音_柒佰_再見.mp3":"27908f","Sounds/語音_柒佰_對不起.mp3":"191c58","Sounds/語音_柒佰_生氣.mp3":"4f9c3f","Sounds/語音_柒佰_謝謝.mp3":"74a97f","Sounds/語音_浮萍_你好.mp3":"92f568","Sounds/語音_浮萍_再見.mp3":"fa3bd5","Sounds/語音_浮萍_對不起.mp3":"43bd98","Sounds/語音_浮萍_生氣.mp3":"647e8b","Sounds/語音_浮萍_謝謝.mp3":"be04d0","Sounds/語音_神秘人_你好.mp3":"dec1cc","Sounds/語音_神秘人_再見.mp3":"1df734","Sounds/語音_神秘人_對不起.mp3":"604278","Sounds/語音_神秘人_生氣.mp3":"0e8337","Sounds/語音_神秘人_謝謝.mp3":"506f52","Sounds/語音_福爾摩斯_你好.mp3":"6d0386","Sounds/語音_福爾摩斯_再見.mp3":"a2e9b9","Sounds/語音_福爾摩斯_對不起.mp3":"04b2b5","Sounds/語音_福爾摩斯_生氣.mp3":"7f9924","Sounds/語音_福爾摩斯_謝謝.mp3":"23c650","Sounds/語音_禮服蒙面人_你好.mp3":"bd8d8f","Sounds/語音_禮服蒙面人_再見.mp3":"d6a397","Sounds/語音_禮服蒙面人_對不起.mp3":"be5f8c","Sounds/語音_禮服蒙面人_生氣.mp3":"b78fa7","Sounds/語音_禮服蒙面人_謝謝.mp3":"d2798e","Sounds/語音_老槍_你好.mp3":"729361","Sounds/語音_老槍_再見.mp3":"99e911","Sounds/語音_老槍_對不起.mp3":"265940","Sounds/語音_老槍_生氣.mp3":"720015","Sounds/語音_老槍_謝謝.mp3":"980c0d","Sounds/語音_老金_你好.mp3":"371a45","Sounds/語音_老金_再見.mp3":"497925","Sounds/語音_老金_對不起.mp3":"06cd9d","Sounds/語音_老金_生氣.mp3":"8eeece","Sounds/語音_老金_謝謝.mp3":"25abc7","Sounds/語音_老鬼_你好.mp3":"5fdc0e","Sounds/語音_老鬼_再見.mp3":"a136e5","Sounds/語音_老鬼_對不起.mp3":"3cf528","Sounds/語音_老鬼_生氣.mp3":"e04f32","Sounds/語音_老鬼_謝謝.mp3":"c33052","Sounds/語音_職業殺手_你好.mp3":"dca4ca","Sounds/語音_職業殺手_再見.mp3":"016418","Sounds/語音_職業殺手_對不起.mp3":"fd89fa","Sounds/語音_職業殺手_生氣.mp3":"2eb267","Sounds/語音_職業殺手_謝謝.mp3":"e247fa","Sounds/語音_致命香水_你好.mp3":"0305b7","Sounds/語音_致命香水_再見.mp3":"2c6ed1","Sounds/語音_致命香水_對不起.mp3":"f10bc9","Sounds/語音_致命香水_生氣.mp3":"85fa1c","Sounds/語音_致命香水_謝謝.mp3":"f0c82f","Sounds/語音_蝮蛇_你好.mp3":"f69e02","Sounds/語音_蝮蛇_再見.mp3":"13a9ef","Sounds/語音_蝮蛇_對不起.mp3":"2924df","Sounds/語音_蝮蛇_生氣.mp3":"74b029","Sounds/語音_蝮蛇_謝謝.mp3":"68d111","Sounds/語音_譯電員_你好.mp3":"9996b7","Sounds/語音_譯電員_再見.mp3":"aefd57","Sounds/語音_譯電員_對不起.mp3":"49bdfb","Sounds/語音_譯電員_生氣.mp3":"8474dd","Sounds/語音_譯電員_謝謝.mp3":"6687f3","Sounds/語音_貝雷帽_你好.mp3":"3bccff","Sounds/語音_貝雷帽_再見.mp3":"33e6df","Sounds/語音_貝雷帽_對不起.mp3":"639b98","Sounds/語音_貝雷帽_生氣.mp3":"d83766","Sounds/語音_貝雷帽_謝謝.mp3":"18ee01","Sounds/語音_鋼鐵特工K_你好.mp3":"0a5bc8","Sounds/語音_鋼鐵特工K_再見.mp3":"8b3845","Sounds/語音_鋼鐵特工K_對不起.mp3":"c4b89f","Sounds/語音_鋼鐵特工K_生氣.mp3":"381ecf","Sounds/語音_鋼鐵特工K_謝謝.mp3":"9ecc8a","Sounds/語音_閃靈_你好.mp3":"bc1978","Sounds/語音_閃靈_再見.mp3":"07961a","Sounds/語音_閃靈_對不起.mp3":"d096bf","Sounds/語音_閃靈_生氣.mp3":"f74221","Sounds/語音_閃靈_謝謝.mp3":"d21b72","Sounds/語音_黃雀_你好.mp3":"4e6fe1","Sounds/語音_黃雀_再見.mp3":"021b38","Sounds/語音_黃雀_對不起.mp3":"e8805b","Sounds/語音_黃雀_生氣.mp3":"a030b3","Sounds/語音_黃雀_謝謝.mp3":"46dd40","Sounds/語音_黑玫瑰_你好.mp3":"c613c7","Sounds/語音_黑玫瑰_再見.mp3":"86da47","Sounds/語音_黑玫瑰_對不起.mp3":"0d67d3","Sounds/語音_黑玫瑰_生氣.mp3":"d66bb6","Sounds/語音_黑玫瑰_謝謝.mp3":"49f510","Sounds/調虎離山.mp3":"382984","Sounds/識破.mp3":"6845e2","Sounds/輪到你.mp3":"5be976","Sounds/輸掉.mp3":"2e6525","Sounds/退回.mp3":"eba6d5","Sounds/遊戲結束.mp3":"fc72df","Sounds/重骰.mp3":"a3c771","Sounds/鎖定.mp3":"f154f6","Sounds/開局.mp3":"ab8d8e","Sounds/需要回應.mp3":"d044ce"};
 // C# 基本類別與集合在瀏覽器中的對應。轉換後的程式（game.js 中自動產生的部分）會用到這裡的 $ 開頭函式。
 const $it = x => x instanceof Map ? Array.from(x, ([Key, Value]) => ({ Key, Value })) : x;
 const $arrOf = x => x instanceof Map ? $it(x) : Array.isArray(x) ? x : Array.from(x);
@@ -78,7 +78,7 @@ Object.defineProperty(Error.prototype, 'Message', { get() { return this.message;
 class FormatException extends Exception { } class IOException extends Exception { } class SocketException extends Exception { } class InvalidOperationException extends Exception { }
 class EventArgs { }
 class StringBuilder { constructor() { this.s = ''; } Append(x) { this.s += $s(x); return this; } ToString() { return this.s; } }
-class Stopwatch { constructor() { this.t = performance.now(); } static StartNew() { return new Stopwatch(); } get ElapsedMilliseconds() { return Math.floor(performance.now() - this.t); } get Elapsed() { return new TimeSpan(performance.now() - this.t); } }
+class Stopwatch { constructor() { this.a = 0; this.t = null; } static StartNew() { const w = new Stopwatch(); w.Start(); return w; } Start() { if (this.t === null) this.t = performance.now(); } Stop() { if (this.t !== null) { this.a += performance.now() - this.t; this.t = null; } } get $ms() { return this.a + (this.t === null ? 0 : performance.now() - this.t); } get ElapsedMilliseconds() { return Math.floor(this.$ms); } get Elapsed() { return new TimeSpan(this.$ms); } }
 const Guid = { NewGuid: () => ({ ToString: () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('') }) };
 const Interlocked = { Exchange(r, x) { const o = r.v; r.v = x; return o; } };
 /** 與 .NET 相同的亂數演算法：同一個種子會得到同一串結果。 */
@@ -122,7 +122,7 @@ const $px = v => v + 'px', $D = document;
 const HorizontalAlignment = { Left: 'start', Center: 'center', Right: 'end', Stretch: 'stretch' }, VerticalAlignment = { Top: 'start', Center: 'center', Bottom: 'end', Stretch: 'stretch' };
 const Visibility = { Visible: 0, Hidden: 1, Collapsed: 2 }, Orientation = { Vertical: 0, Horizontal: 1 }, Dock = { Left: 0, Right: 2 }, Stretch = { None: 0, Fill: 1, Uniform: 2, UniformToFill: 3 };
 const TextAlignment = { Left: 'left', Center: 'center', Right: 'right' }, TextWrapping = { NoWrap: 'pre', Wrap: 'pre-wrap' }, TextTrimming = { None: 0, CharacterEllipsis: 1 }, LineStackingStrategy = { BlockLineHeight: 1 };
-const FontWeights = { Normal: '400', Bold: '700' }, Cursors = { Hand: 'pointer', Help: 'help' }, ScrollBarVisibility = { Auto: 'auto', Hidden: 'hidden' }, PenLineCap = { Round: 'round', Triangle: 'butt', Flat: 'butt' }, PenLineJoin = { Round: 'round', Bevel: 'bevel' };
+const FontWeights = { Normal: '400', Bold: '700' }, Cursors = { Arrow: 'default', Hand: 'pointer', Help: 'help' }, ScrollBarVisibility = { Auto: 'auto', Hidden: 'hidden' }, PenLineCap = { Round: 'round', Triangle: 'butt', Flat: 'butt' }, PenLineJoin = { Round: 'round', Bevel: 'bevel' };
 const BitmapScalingMode = { HighQuality: 1 }, RenderOptions = { SetBitmapScalingMode() { } }, PixelFormats = { Pbgra32: 1 }, BitmapCacheOption = { OnLoad: 1 }, BrushMappingMode = { Absolute: 1, RelativeToBoundingBox: 0 }, WindowStartupLocation = { CenterScreen: 1 };
 const Key = { Enter: 'Enter', Escape: 'Escape', Space: ' ' };
 
@@ -130,7 +130,7 @@ class Point { constructor(X, Y) { this.X = X; this.Y = Y; } }
 class Vector extends Point { }
 class Size { constructor(Width, Height) { this.Width = Width; this.Height = Height; } }
 class Rect { constructor(x, y, w, h) { if (x instanceof Size) { w = x.Width; h = x.Height; x = y = 0; } this.X = x; this.Y = y; this.Width = w; this.Height = h; } }
-class Thickness { constructor(l, t, r, b) { if (t === undefined) t = r = b = l; this.l = l; this.t = t; this.r = r; this.b = b; } css() { return `${this.t}px ${this.r}px ${this.b}px ${this.l}px`; } }
+class Thickness { constructor(l, t, r, b) { if (t === undefined) t = r = b = l; this.l = l; this.t = t; this.r = r; this.b = b; } get Left() { return this.l; } get Top() { return this.t; } get Right() { return this.r; } get Bottom() { return this.b; } css() { return `${this.t}px ${this.r}px ${this.b}px ${this.l}px`; } }
 class CornerRadius { constructor(a, b, c, d) { this.v = b === undefined ? $px(a) : `${a}px ${b}px ${c}px ${d}px`; } }
 class FontFamily { constructor(s) { this.v = /DFKai/.test(s) ? '"DFKai-SB","BiauKai","Kaiti TC","Microsoft JhengHei UI","PingFang TC","Noto Sans TC","Noto Sans CJK TC",serif' : /Consolas/.test(s) ? 'Consolas,Menlo,"Courier New",monospace' : '"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif'; } }
 // ---------- 顏色與筆刷 ----------
@@ -2066,6 +2066,7 @@ if(turnDraw){this.SupplyDraw(p,got);}
 return got;
 }
  Supply=false;
+ NoSwap=false;
  dry=new Map([]);
  static SupplyFor(r){
 switch(r){
@@ -2735,6 +2736,7 @@ return p.Role!==Role.None&&p.RoleUp&&Roles.Get(p.Role).Male;
 return this.setup.Bystander===1&&(this.setup.Players===5||this.setup.Players===7);
 }
  async OfferJoin(dead){
+if(this.NoSwap){return;}
 let p=$L.FirstOrDefault(this.P,((x)=>x.Alive&&x.Identity===Faction.Bystander));
 if(p==null){return;}
 let f=Names.Of$3(dead.Identity),goal=dead.Identity===Faction.Lurker?"紅色":"藍色";
@@ -3631,10 +3633,10 @@ class Engine_Transit{
  Known=new Set([]);
 }
 class GameVersion{
- static Number="3.8";
+ static Number="3.9";
  static Date="2027-01-02";
  static get Text(){
-return "v"+$s("3.8");
+return "v"+$s("3.9");
 }
 }
 const SeatKind=$enum({Open:0,Human:1,Ai:2});
@@ -3803,6 +3805,7 @@ class Msg{
  Value2=0;
  Mixed=false;
  Supply=false;
+ NoSwap=false;
  PickFaction=false;
  Time=0;
  Reply=0;
@@ -3817,7 +3820,7 @@ class Msg{
 }
 Msg.$props={Lobby:"LCLobbySeat",Event:"CGameEvent",View:"CPlayerView",Ask:"CAsk",Answer:"CAnswer"};
 class Wire{
- static Version="3.8";
+ static Version="3.9";
  static ToLine(m){
 {let ms=new MemoryStream();{
 Wire.S.WriteObject(ms,m);
@@ -3876,7 +3879,7 @@ this.link=l;
 $ev(l,"Received",$m(this,"OnMsg"));
 $ev(l,"Closed",$m(this,"OnClosed"));
 l.Start();
-l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="3.8";}));
+l.Send($init(new Msg(),$o1=>{$o1.Kind="hello";$o1.Name=this.name;$o1.Token=this.token;$o1.Version="3.9";}));
 if(this.stop){l.Close();}
 }
  OnMsg(l,m){
@@ -4005,6 +4008,7 @@ class Room{
  roles=false;
  mixed=false;
  supply=false;
+ noSwap=false;
  pickFaction=false;
  pickRole=false;
  LoadMixed=null;
@@ -4022,7 +4026,8 @@ this.Hook(a);
 this.Resize(Variant.All[this.variant].Players);
 return b;
 }
- Preset(v,useRoles,mix,sup,tm,pf,pr,rp){
+ Preset(v,useRoles,mix,sup,tm,pf,pr,rp,off=false){
+this.noSwap=off;
 if(v>=0&&v<Variant.All.length){this.variant=v;}
 this.roles=useRoles;
 this.mixed=mix&&this.LoadMixed!=null;
@@ -4099,7 +4104,7 @@ continue;
 }
 if(s==null){
 if(x.M.Kind!=="hello"){continue;}
-if(x.M.Version!=="3.8"){
+if(x.M.Version!=="3.9"){
 this.Reject(x.Link,"遊戲版本不同：房主是 "+$s(GameVersion.Text)+"，你是"+$s((x.M.Version!=null&&$T.String_Contains(x.M.Version,".")?" v"+$s(x.M.Version):"更早的版本"))+"，請更新成相同版本");
 continue;
 }
@@ -4147,6 +4152,10 @@ else {if(x.M.Kind==="pickfaction"){
 this.pickFaction=x.M.Value===1;
 this.SendLobby(null);
 }
+else {if(x.M.Kind==="swap"){
+this.noSwap=x.M.Value!==1;
+this.SendLobby(null);
+}
 else {if(x.M.Kind==="supply"){
 this.supply=x.M.Value===1;
 this.SendLobby(null);
@@ -4184,7 +4193,7 @@ this.SendLobby("還有空位，請等待玩家加入，或改由電腦補位");
 continue;
 }
 return;
-}}}}}}}}}}
+}}}}}}}}}}}
 }
 }
  Resize(n){
@@ -4215,7 +4224,7 @@ t.Name="電腦"+n++;
  SendLobby(text,only=null){
 this.NameAis();
 let l=$L.ToList($L.Select(this.seats,((q)=>$init(new LobbySeat(),$o1=>{$o1.Kind=q.Kind;$o1.Name=q.Name;$o1.Level=q.Level;$o1.Host=q.Host;}))));
-for(let i=0;i<this.seats.length;i++){if(only==null||this.seats[i]===only){this.Send(this.seats[i],$init(new Msg(),$o1=>{$o1.Kind="lobby";$o1.Seat=i;$o1.Lobby=l;$o1.Text=text;$o1.Value=this.variant;$o1.Value2=this.roles?1:0;$o1.Mixed=this.mixed;$o1.Supply=this.supply;$o1.Time=this.time;$o1.Reply=this.reply;$o1.PickFaction=this.pickFaction;$o1.PickRole=this.pickRole;$o1.WantFaction=this.seats[i].WantFaction;$o1.WantRole=this.seats[i].WantRole;}));}}
+for(let i=0;i<this.seats.length;i++){if(only==null||this.seats[i]===only){this.Send(this.seats[i],$init(new Msg(),$o1=>{$o1.Kind="lobby";$o1.Seat=i;$o1.Lobby=l;$o1.Text=text;$o1.Value=this.variant;$o1.Value2=this.roles?1:0;$o1.Mixed=this.mixed;$o1.Supply=this.supply;$o1.NoSwap=this.noSwap;$o1.Time=this.time;$o1.Reply=this.reply;$o1.PickFaction=this.pickFaction;$o1.PickRole=this.pickRole;$o1.WantFaction=this.seats[i].WantFaction;$o1.WantRole=this.seats[i].WantRole;}));}}
 }
  static Clean(s){
 s=$T.String_Trim($T.newString($L.ToArray($L.Where(((s??"")),((c)=>!$T.Char_IsControl(c))))));
@@ -4271,7 +4280,7 @@ this.seats[i].Brain=new AiBrain(i,this.seats[i].Kind===SeatKind.Ai?this.seats[i]
 }
 this.paused=false;
 this.bankTurn=(-1);
-this.engine=$init(new Engine(ps,deck,this,this.rng,Variant.All[this.variant],this.roles),$o1=>{$o1.Supply=this.supply;});
+this.engine=$init(new Engine(ps,deck,this,this.rng,Variant.All[this.variant],this.roles),$o1=>{$o1.Supply=this.supply;$o1.NoSwap=this.noSwap;});
 (await this.engine.Run());
 }
  async AfterGame(){
@@ -4466,7 +4475,7 @@ this.Broadcast($init(new Msg(),$o1=>{$o1.Kind="emote";$o1.Seat=seat;$o1.Value=ki
 if(this.single){this.Answer1(kind);}
 }
  RunReplies(){
-if(this.replies.length===0){return;}
+if(this.replies.length===0||this.paused){return;}
 let now=this.life.Elapsed.TotalSeconds;
 for(let r of $it($L.ToList($L.Where(this.replies,((x)=>x.At<=now))))){
 $C.remove(this.replies,r);
@@ -4601,6 +4610,9 @@ break;
 case "chat":
 this.Chat(i,x.M.Text);
 break;
+case "hold":
+if(this.single){this.paused=x.M.Value===1;}
+break;
 }
 }
  Rejoin(x){
@@ -4609,7 +4621,7 @@ if(s==null){
 let n=Room.Clean(x.M.Name);
 let gone=$L.ToList($L.Where(this.seats,((q)=>q.Kind===SeatKind.Human&&!q.Host&&q.Link==null)));
 s=($L.FirstOrDefault(gone,((q)=>q.Name===n))??$L.FirstOrDefault(gone,((q)=>$T.String_StartsWith(q.Name,n))));
-if(s!=null&&x.M.Version==="3.8"){s.Token=x.M.Token;}
+if(s!=null&&x.M.Version==="3.9"){s.Token=x.M.Token;}
 else {s=null;}
 }
 if(s==null){
@@ -4709,10 +4721,17 @@ class Room_Reply{
  Kind=0;
 }
 class Anim{
+ static hold=false;
+ static Hold(on){
+if(Anim.hold===on){return;}
+Anim.hold=on;
+for(let t of $it(Anim.list)){if(on){t.W.Stop();}
+else {t.W.Start();}}
+}
  static Hurry=false;
  static Run(ms,f,ease=true){
 let g=ease?(((x)=>f(x<0.5?4*x*x*x:1-Math.pow((-2)*x+2,3)/2))):f;
-let t=$init(new Anim_T(),$o1=>{$o1.Ms=Math.max(1,ms/Settings.Speed);$o1.F=g;$o1.W=Stopwatch.StartNew();$o1.Done=new TaskCompletionSource();});
+let t=$init(new Anim_T(),$o1=>{$o1.Ms=Math.max(1,ms/Settings.Speed);$o1.F=g;$o1.W=Anim.hold?new Stopwatch():Stopwatch.StartNew();$o1.Done=new TaskCompletionSource();});
 g(0);
 if(Anim.list.length===0){$ev(CompositionTarget,"Rendering",$m(Anim,"Tick"));}
 Anim.list.push(t);
@@ -4845,6 +4864,12 @@ this.Refit(c.ActualWidth,c.ActualHeight);
 }));
 this.Show(new MenuPage(null));}
 }
+class BurnData{
+ static Cols=9;
+ static Rows=8;
+}
+$lazy(BurnData,{
+ Shape:()=>["M0,0 0,254.5 169.5,254.5 169.5,0Z","M0,0 0,254.5 169.5,254.5 169.5,0 148.5,0 147.5,1.5 146.5,0Z","M0,0 0,254.5 105,254.5 107,252 111.5,251.5 114,253 116,253 117,254.5 169.5,254.5 169.5,67 167,65 169.5,62.5 169.5,0 166,0 165,1.5 163.5,0 152,0 147,4 144.5,2 144,0Z","M0,0 0,254.5 82,254.5 83,253.5 84.5,254.5 88.5,254.5 90.5,252 91.5,252 93.5,254.5 103.5,254.5 105,251 108.5,250 114,251 117,252.5 118.5,254.5 169.5,254.5 169.5,68.5 166,68 164.5,65.5 166.5,62.5 167.5,58.5 169.5,57.5 169.5,7.5 165.5,8.5 164.5,7 165,4.5 162.5,3 160,0 153.5,0 153,1.5 148.5,6 146,6.5 145,8 142.5,6.5 143.5,3 140.5,0Z","M0,0 0,254.5 81,254.5 81,253 82,252 84.5,251.5 87.5,252.5 90,250.5 92.5,250.5 96.5,254.5 98.5,254.5 103.5,248.5 106,248.5 107.5,247.5 109.5,247.5 118.5,252 119.5,254.5 169.5,254.5 169.5,73 168,70.5 166.5,70 163.5,66.5 164,63 166,59.5 166,56.5 169.5,55.5 169.5,35.5 166,35.5 167,34 166,31 167,29 169.5,27.5 169.5,10 164.5,10 161.5,6 162,4.5 159.5,2.5 156,2.5 155,1 154,4.5 151.5,5 149,7.5 147,8 146.5,9.5 142.5,9.5 141,8 141.5,3.5 138.5,0Z","M0,0 0,254.5 79.5,254.5 80,252 85,248 87,248.5 87.5,250.5 89.5,249 92,249 93.5,248 95.5,250 96,252 98,252 98,249.5 95.5,247.5 96.5,246.5 98.5,247.5 98,245 100.5,244 104.5,244.5 106.5,246.5 108.5,246 112,248.5 117,250.5 119.5,249.5 121,251.5 121,254.5 169.5,254.5 169.5,218 168.5,217 169.5,216 169.5,208 168.5,207.5 167.5,204.5 167.5,202.5 169.5,201.5 169.5,75 166.5,73 166,71 162.5,66.5 163.5,60.5 159.5,57.5 160,55 165.5,54 167,52.5 167.5,50.5 169.5,49.5 169.5,39.5 165,37.5 163.5,35.5 166,24.5 169.5,25.5 169.5,15.5 166,12 161.5,11 158,5.5 155,7 151,7 150,8.5 150,11.5 142,10.5 140,8.5 138,3 136,1.5 135.5,0Z","M0,0 0,254.5 78.5,254.5 79,251.5 81,248.5 80.5,245 82,243 84.5,243.5 86,246.5 91.5,247.5 94.5,245.5 95,243.5 96.5,242 100,242 103.5,243.5 106,243 114,248.5 117,248.5 120,246.5 122.5,248.5 122,252 123.5,254.5 169.5,254.5 169.5,219.5 167.5,218 167,215 169.5,212 169.5,210 168,209 165.5,204.5 166,202.5 169.5,200 169.5,105 168,103 169.5,101 169.5,89.5 167.5,86 167.5,77 165,73.5 164.5,70.5 160.5,65 161,60.5 158.5,58.5 157.5,55 159.5,53 164,52.5 167.5,48.5 169.5,48 169.5,41 164.5,39 160.5,33 163.5,30 163.5,25 162,22.5 169.5,22.5 166,15 164,13 160.5,12.5 157.5,9 155,8 153,8 152,9 153,12 151,13.5 142.5,11.5 139,8.5 138.5,6.5 136,4 134,0Z","M0,0 0,155 2.5,157 1.5,159.5 0,160.5 0,254.5 77,254.5 79,248.5 79.5,243.5 81,242 85,242 87.5,244.5 90,245.5 92.5,244.5 96.5,240.5 100,241 102.5,242.5 107.5,242.5 113.5,247.5 115.5,247.5 118.5,245 122,246 123.5,248 123.5,251 125.5,254.5 169.5,254.5 169.5,226.5 167.5,224.5 169.5,221.5 167.5,220 165,215.5 166.5,211.5 164.5,205 165,201 169.5,198.5 169.5,161.5 167.5,162.5 165,160 165,158.5 167,156.5 167,154.5 169.5,153 169.5,108 164,102 164,100.5 165,99.5 166.5,100.5 168,99.5 167,96.5 168,93.5 167,87.5 165,84 165,82 166,81 166,77 163.5,75 163.5,70.5 159.5,66 157.5,62 158,60.5 156.5,55.5 157,50.5 161.5,51 161.5,48.5 162.5,47.5 166,48.5 169.5,47 169.5,41.5 165.5,41.5 162,39 161.5,36 159.5,34 159.5,32 162,28 162,25.5 160.5,24.5 160.5,21.5 158.5,18.5 159.5,17.5 161,17.5 162.5,14.5 160,14 158.5,12 156.5,11.5 155,10 154,10 155,11.5 155,14.5 154,15.5 142,12 135,5 135,3.5 133,0ZM160,43.5 162,44 162.5,46.5 161.5,47.5 159.5,46.5Z","M164.5,44 164.5,45 166.5,47 169.5,46 169.5,42.5 166.5,42.5ZM0,0 0,154 2,154.5 4,158 4,160 2,162 0,162.5 0,169.5 1.5,171 2.5,174 2,177 0,178 0,254.5 76.5,254.5 77,247 78,246 78.5,243 80,241.5 85,241 87,242.5 89,242.5 90,241.5 92.5,242 96.5,239 102,241.5 108,241.5 113,246.5 114,246.5 117,243.5 122.5,245 125,248 125.5,251.5 127,252 128.5,254.5 169.5,254.5 169.5,228 166.5,225.5 167,221.5 165,218 163,216.5 162,212.5 164,207 163,200.5 164.5,198.5 167,198.5 169.5,197 169.5,164 166,164 163,160 163,157.5 165.5,155 165.5,153.5 168,151.5 169.5,152 169.5,113 168,112 166,106.5 162,101.5 163,98 164,97 165.5,97 165.5,94.5 166.5,93 166,88 163.5,83.5 164,78 160,74 162,72 162,70.5 155.5,62.5 156.5,57.5 153.5,52 153.5,50.5 158,47 158,43 160,41 158.5,36.5 158.5,30.5 160.5,28.5 159,22.5 157.5,21 155,20.5 151.5,15.5 149.5,15.5 139.5,11.5 134.5,6 132,0Z","M0,0 0,152.5 4,155 5.5,160 1.5,164.5 1.5,168.5 6.5,177.5 5.5,178.5 4,178 0,179.5 0,254.5 75.5,254.5 75.5,247 77.5,243 80,240.5 85.5,240 88,241 90.5,239 93.5,239.5 96,238 98.5,238 101.5,240.5 108,240.5 112.5,245 114,244.5 115.5,242 119.5,242 125,245.5 126.5,249.5 130,254.5 169.5,254.5 169.5,229.5 165.5,226.5 165,221 163.5,219.5 161.5,219.5 160,217 160.5,211.5 162.5,206 161.5,199.5 163,197.5 169.5,195.5 169.5,165.5 165,165 163,163 161.5,159.5 162,156 164,154.5 165,152 167,150.5 169.5,150 169.5,115 167,113 164,106 160,102 161.5,96 159.5,92.5 164,88 164,86.5 162.5,84 162,78 159,75 160.5,70.5 157.5,66 154.5,63.5 154.5,59.5 155.5,57 152.5,53 152.5,49.5 157,45 156,41 157.5,39.5 156.5,36.5 157.5,32.5 157,31 158.5,28.5 158.5,25.5 157,22.5 153.5,21.5 151,16.5 140.5,13 137.5,11 133.5,6.5 131,0Z","M0,0 0,150 4.5,154 6,157 6,160.5 3.5,164.5 3.5,166 6,168.5 5.5,174 7,176 8.5,176 9.5,177 9,179.5 7.5,180.5 4,179.5 0,180.5 0,189 1,189.5 1,191 0,191.5 0,254.5 74,254.5 75,252.5 74.5,247 77.5,241.5 81.5,239 82.5,237 87.5,237.5 89,236 92.5,238 97.5,236.5 103,240 110,240 111.5,243 119,239 120.5,239 122.5,242 126.5,245.5 128,250 131,253.5 131,254.5 169.5,254.5 169.5,238 168,237 168.5,233 165,230 163.5,223.5 158.5,218.5 159.5,210 161,207 161,204.5 159.5,201 164,195.5 165.5,195.5 167.5,194 167.5,192 169.5,190.5 169.5,175 167,173 169,168.5 167,166.5 163.5,166 161.5,163 161,155 166,149.5 169.5,148 169.5,128.5 166.5,128 166.5,124 169.5,121 169.5,116.5 166.5,115.5 166,112.5 163,107 159.5,103.5 160,97 157.5,93 159,90 162.5,87.5 162.5,85.5 161,83.5 161,80.5 158,74 159,70.5 156.5,66.5 153.5,64 154.5,57.5 151,53 151,49.5 152.5,46 150.5,44 153,42 154,45 155,45 155,43 153.5,42 155,38.5 155,35 153,33 156,30.5 157,28.5 156.5,25 151.5,22 151,18 150,17 136.5,12 135,9 131,5 130.5,1.5 129,0 99,0 97,2.5 95.5,2.5 94.5,1.5 94.5,0ZM156.5,84 158,84 159,85 158,88.5 154.5,88 154.5,86Z","M0,0 0,33 1.5,35.5 0,37.5 0,90 1.5,90 2.5,91 1.5,93 0,93 0,147 3,151.5 8,156 5,165 8.5,168 6.5,173.5 10.5,175.5 11.5,180.5 9.5,186.5 7.5,188 5.5,181.5 3,181 1.5,183 2,184.5 3.5,183 5.5,184 4.5,186 5,189 7,189 8,190.5 6.5,192 3.5,191.5 0,193 0,254.5 73,254.5 74,252.5 73,248 77,240.5 80,238.5 80,236 83,234 86.5,234.5 88,233.5 89.5,233.5 93,235.5 96.5,234.5 103,239 107.5,238.5 110.5,237 112.5,238 113.5,240 115,240 118,237.5 121,237.5 124.5,240.5 125,242.5 129,248 129.5,251 132,253 132.5,254.5 169.5,254.5 169.5,239.5 168.5,239.5 166.5,237.5 166.5,233.5 164,232.5 162,230.5 163.5,227.5 163,225 158,220.5 157,214.5 158.5,212.5 158.5,209 160,207 160,205.5 157,200.5 159.5,199 163,195 166,194 166.5,191 169.5,189.5 169.5,176 167,175.5 165,173.5 165,169 161.5,167 159.5,155 164,150 164,148.5 161.5,146.5 161.5,144.5 162.5,143.5 169.5,143.5 169.5,141.5 168.5,140.5 169.5,139 169.5,132.5 166,131.5 164.5,129.5 165,123.5 168,118.5 166,118.5 165,117.5 165,113 158,104.5 159,98 156.5,95 157,90.5 154,89.5 152,87.5 155,82 157,81.5 159,82.5 157.5,75.5 157.5,70.5 152.5,64.5 153.5,58.5 153,56.5 149.5,53 148,50 150,48 149,45 150,40.5 153.5,36.5 152,35 152,32 155,29 155,26 150.5,22.5 149,18 145,16 141.5,16 136,13 134.5,13 134,9.5 130.5,7.5 129.5,3 126.5,0 106.5,0 105.5,1.5 103,1.5 100,6.5 98,6.5 96,8.5 95,7.5 96,4.5 93.5,2.5 90,2.5 89.5,0 39.5,0 39,1 37.5,1 37,0Z","M0,0 0,31.5 2.5,34 2.5,37 0,39 0,44 1,44.5 1,45.5 0,46 0,88 3,88.5 4.5,90 4,92.5 2,94.5 0,95 0,101.5 3,100.5 4,101.5 3.5,104 0,105.5 0,144.5 9.5,156 9.5,157.5 6.5,162 7,165 11,166 12,167 12,168 9.5,170 9.5,173 13,172.5 14,173.5 14,174.5 12,176 12,178.5 13.5,180.5 11,185 11,190.5 5.5,194 3.5,194 2.5,196 0,196 0,254.5 72,254.5 72,246 75.5,241.5 75.5,240 78.5,238 79,235 81.5,233 86,233 89,231.5 92,232.5 96,232 103,238 105,238 109.5,235.5 115,237 118,235.5 120.5,235.5 128.5,244 130.5,247 130.5,250.5 133.5,254.5 169.5,254.5 169.5,241 166,238.5 165,235.5 161.5,232 161,229 162.5,226 159.5,223 156.5,222 155,215.5 157.5,212 158.5,205 156,202 156,199.5 159,198 162.5,194 164.5,193.5 166,190 169.5,188.5 169.5,177 167,177 164,174 163,170 160.5,167.5 160,160.5 158,156 162.5,150 162.5,149 159.5,146.5 159.5,144.5 161,141.5 158.5,139 162,134.5 164,135.5 164.5,135 163,124 164,121 162.5,119 164,114 163,112.5 159.5,113 158.5,112 159,108 157,105 158,98 156,96 155.5,91.5 154.5,91 153,92 150,89.5 151,83 157,78.5 156.5,71.5 152,66.5 152.5,57.5 146.5,50.5 148,43.5 147.5,40.5 150.5,36 151,32 153.5,28.5 153.5,26.5 148.5,23 148,21 144.5,17 141.5,18 137.5,16.5 136,14.5 133,14 132,13 132,10.5 130,9.5 128,3.5 125,0 108.5,0 108.5,2 107,4 104,3.5 100.5,8.5 94.5,11.5 93.5,11.5 92.5,10 92.5,5.5 90,5 88,3 87.5,0 41.5,0 39,2.5 35,2 33.5,3.5 30,3.5 25.5,0 20.5,0 18.5,2 15.5,1.5 13.5,0Z","M0,0 0,30.5 4,34 4,39 2,41 3,44.5 3,51.5 2.5,53 0,55 0,87 3.5,87 6.5,90.5 6.5,92.5 4,95 4,97 6.5,101 6,104 1.5,108 0,108 0,142.5 1.5,143.5 5,149.5 7.5,151.5 10,155.5 10,158.5 8.5,160 7.5,163.5 14,166.5 15,168.5 15,170 14,171 15.5,172.5 15.5,174 13.5,177 15.5,180.5 13,183.5 12,187.5 13,191 6.5,194.5 2,201.5 0,202.5 0,254.5 69.5,254.5 70,248 69,246 72.5,243 74,239.5 78,236 79,233.5 81.5,231.5 87,231.5 88.5,230.5 93.5,230 98,232 103.5,237 108.5,234.5 116,234.5 117.5,233 120.5,233 123.5,237.5 127.5,241 129,241 131,238.5 132,238.5 133.5,240 130,242.5 130,243.5 132,245.5 131.5,250 133.5,252 134,254.5 169.5,254.5 169.5,242 167,241 165.5,239.5 164.5,236.5 161,233.5 160,230.5 160.5,227 156,226.5 154,224.5 154,215.5 156.5,212 157.5,205.5 154.5,202 154,200 156.5,197.5 158.5,197 160.5,194 163.5,192 164.5,188.5 166.5,188.5 168.5,186.5 167,184.5 168,183.5 168,179 166.5,178.5 163,174.5 159.5,167.5 159.5,161.5 157,157 157,155 160,151 160,149 158,147.5 156.5,137.5 157,135.5 161,133 163,130.5 161.5,123.5 159,121.5 161,119 161.5,116 160.5,116 158.5,118 156.5,114.5 157,107 156,104.5 157,99 154.5,94 152,93.5 149,90 149.5,82.5 156,77.5 155,71.5 151,66.5 151.5,58 145,50.5 146.5,45 146.5,39.5 150,34 150,31.5 152.5,27.5 152,26.5 147.5,25 146.5,24 146.5,22 144.5,20.5 142,21 140,19.5 138.5,20 136.5,18.5 134.5,18.5 133,16 130.5,16.5 129.5,15.5 130.5,12.5 128.5,9.5 128,5.5 123.5,0 111,0 109.5,3 107,5 105.5,5 101.5,10.5 97.5,11.5 94.5,13.5 92,13.5 90.5,12 91.5,10 91,6.5 86.5,3 85.5,0 42.5,0 40.5,3 34.5,5 29,4.5 25.5,2 23,2.5 20,4.5 17.5,4.5 13,2 11.5,0Z","M0,0 0,29.5 4,32 5.5,34.5 8.5,37 7.5,39.5 4.5,42 4.5,44 7.5,47.5 7.5,49 5,50.5 4.5,53.5 0,57.5 0,85.5 5,86 9,92.5 9,93.5 6,95.5 9,102.5 3.5,108 3.5,109.5 0,112 0,140 5.5,146 5.5,147.5 10.5,151.5 11,160 10,161 10,163 11,164 14.5,164 16,165.5 16,168.5 18,171 18,172.5 15.5,176 16.5,181 15,182.5 13.5,187 14.5,192 10.5,193.5 8,195.5 4,200.5 3.5,202.5 0,204.5 0,254.5 66,254.5 68.5,251.5 68.5,249.5 67,248 67.5,246 72,241.5 73,239 77.5,235 79.5,231.5 81.5,230.5 85,230.5 87.5,229.5 89,230 93.5,228.5 96.5,229.5 103,235.5 107,233.5 112,232.5 115.5,233 119.5,231 122.5,231.5 123.5,232.5 124,236 127.5,239 134.5,235.5 136,237 133.5,243.5 133.5,247 132.5,249.5 135,252 135.5,254.5 169.5,254.5 169.5,243.5 166,241.5 163.5,237.5 160.5,235.5 158.5,229 156.5,227.5 155,227.5 152,224 153.5,219.5 153,216 156,210 156,206 153.5,205.5 151.5,203.5 151.5,200 156,195 158.5,194.5 160.5,191.5 160.5,189.5 165,185 165.5,181 162.5,179.5 163.5,177 160.5,174 160,170.5 158,169 158,161 156,157.5 156,154 157.5,152 157.5,150 155.5,148 156,141 155,136.5 158,131 161,129 160,124.5 154.5,120.5 155.5,117.5 154.5,114 155.5,110 155.5,104 154,99.5 154.5,96 151.5,95 150,93.5 146.5,87.5 146.5,86.5 148,85.5 148,83.5 149.5,80.5 154,77 153.5,71.5 150,67 150.5,60 144.5,52.5 143.5,47 142,45.5 142.5,43 144.5,41.5 149,34 149,31 150.5,28 136.5,21 132.5,21.5 132,19 130,18.5 127,15 128,11 126.5,5.5 125,4.5 124,5 121,0 119.5,0 118.5,1.5 116.5,2 115,1 112.5,1.5 110,4.5 106,6 104,10 102,12 97,13 91.5,19 89,19 88,17.5 90.5,15 88.5,13 89.5,7.5 86,5 82,1 82,0 43.5,0 41.5,4 38,6 29,6 26,4.5 17.5,6 13,4 9,0Z","M0,0 0,22.5 2.5,24.5 3,29.5 6,32 7.5,34.5 10,36 13,45 11,49 0,60 0,83.5 7,83.5 10.5,92.5 10.5,96.5 9,98 11,101 10,103.5 6,107.5 5,110.5 2.5,113 0,113.5 0,132.5 1.5,134 0.5,137.5 3.5,139.5 4.5,143 12.5,150 12,156.5 16.5,161 20,170.5 19.5,173 17,176.5 17.5,181.5 16,183.5 17,194 15.5,195 12,194 9.5,197 8.5,197 6,200.5 4.5,206 1.5,207 1.5,209.5 0,210.5 0,254.5 63,254.5 64,252.5 64,248.5 65.5,247.5 66,245.5 71,241 72,238.5 76,235 79.5,230 86.5,228.5 90,229 92,227.5 96.5,228 102.5,233 111.5,230.5 116.5,231 118,230 123,229.5 125.5,228 127.5,230.5 127.5,232 126,234 126,235.5 127.5,236.5 131.5,235.5 132,233.5 134,232.5 138,237.5 135.5,242 134.5,249 137.5,250 137,254.5 157.5,254.5 158.5,253.5 159,254.5 169.5,254.5 169.5,246.5 162,238 160,237.5 158.5,236 158,230.5 156.5,229 151.5,227 150,224.5 150,222 152.5,218.5 152,215 154.5,210.5 154.5,208.5 152,208.5 150,206.5 150,197 152,196 151,195 154,191.5 157.5,190.5 162.5,184.5 159.5,184 159.5,180 158,178 157.5,174.5 155,171 157,165.5 157,162 155.5,160.5 154.5,157.5 155,150.5 154,149.5 154.5,148 153.5,144.5 154,134 155.5,132 155,130 157,127 155.5,123.5 151.5,121 153,112 154.5,108.5 154.5,104 152.5,97 149.5,95 147,90.5 144.5,88.5 143.5,85.5 144.5,84 146.5,84 147.5,83 148,80 150,77.5 149.5,73.5 151,72 148.5,67 149.5,63.5 149,60.5 144,54 140.5,45 141,43 147.5,35 148,29 143.5,26 139.5,25.5 136.5,23.5 132.5,24 130,23 128.5,21.5 128.5,20 126,16 125.5,9 120,5.5 114.5,9.5 112,8.5 110,6 107,7 103,12.5 97.5,14 92.5,20 90.5,21.5 89,21.5 84.5,15 84.5,13.5 86.5,12 87,8 83.5,4.5 80.5,3.5 80,0 78.5,0 77.5,4 76.5,5 73.5,3.5 73.5,0 45,0 45,2 43.5,4 44.5,6.5 43.5,7.5 32.5,7.5 30,10.5 27.5,10.5 26.5,8 23,6 15.5,7 9.5,3.5 6.5,0Z","M0,0 0,21 3.5,23 4,26 6,28 8,33 11,35.5 13.5,42.5 15.5,45.5 12.5,51.5 9.5,52.5 8,54 7,57 0,62.5 0,73 2.5,76.5 2.5,80.5 4.5,81.5 8,80.5 9.5,83 9.5,87 12,90.5 11.5,99.5 12.5,101 12.5,102.5 6.5,109.5 5,112.5 5.5,114.5 2,116 1.5,119.5 2.5,126.5 0,128.5 3,132 3.5,134.5 6,137 6.5,143 9.5,141 14,141 17,143 15,146 16.5,150 14,153.5 14,155.5 15,158 19.5,161 21.5,161 20,163.5 21,165.5 25.5,169.5 23,171 18.5,176.5 18.5,182 17.5,184.5 19,191.5 18.5,195.5 14,196.5 11.5,199 8,199.5 7.5,202 8.5,206 7,209 0,213.5 0,223 2.5,226.5 1.5,228.5 2.5,232 0,233.5 0,254.5 13,254.5 15,250.5 17,250.5 20.5,254.5 57,254.5 57.5,252.5 61,251 61.5,249 65,244.5 71,239.5 78,230 80.5,228 89.5,228 93,225.5 96.5,226.5 99.5,229.5 102.5,230.5 104.5,228.5 110,229.5 121,228.5 123,227.5 125.5,224.5 127.5,225 130,224 132,225 132.5,228.5 135.5,230 136.5,233.5 141.5,238.5 141.5,240 139.5,242 137,242.5 139.5,248 140,254.5 142,254.5 143.5,251.5 148,252 148,254.5 149,254.5 149.5,253 151,253 152.5,254.5 156,254.5 156,248.5 159,246.5 161.5,248.5 161.5,254.5 169.5,254.5 168,252 169.5,251 169.5,248 167,247.5 164,244.5 163,241 161,239 157,237 157.5,232 156,230 153,229 150,230 148.5,232.5 145,235 144.5,240.5 143,241 141.5,239.5 143,235 144.5,233.5 144.5,231.5 149,227.5 148,226 148,221.5 150.5,219 151,214 152.5,212.5 152.5,211.5 148.5,207 149,199.5 147.5,198.5 147.5,196.5 150,192 152,191.5 157.5,187 157.5,180.5 156,178.5 156,175.5 152,172.5 152,169.5 149,166 149.5,164 151,163 151,160.5 153.5,157 153,147 151,143.5 152,133.5 153.5,130.5 153.5,128 151.5,127.5 150,126 149.5,117 153.5,108 153.5,104.5 152,99.5 148.5,96.5 148,93.5 143.5,90.5 142.5,83.5 146,82 145,76.5 148,70.5 147,68.5 147.5,60.5 143,54.5 142,50.5 139.5,46.5 140,42.5 146.5,34.5 146.5,30 143,29 142,27.5 138,27 136,25 129,25 128,26 126,26 125,25 126,22.5 124.5,16 125,11 124,9.5 120.5,8 119,8 119,11.5 117,14 113.5,14 108.5,8 104,13 98,15 93,21 89.5,23 88,22.5 82.5,16 80.5,8 78,8.5 78.5,10.5 77.5,11.5 76.5,11.5 71.5,5 71.5,0 48.5,0 48,2 45.5,4 46.5,7 44,11 42.5,11 39,9 33.5,9 32,11 28,12 26.5,11.5 23,7.5 16,8.5 13.5,6.5 9.5,5 5,1.5 4.5,0ZM145,220 144.5,221 141.5,222 138,222 137,221 137.5,219.5 141.5,218 143,219.5ZM19,149.5 21,149.5 24,152.5 24.5,155.5 23.5,156.5 22,155.5 20,152 18.5,152 17.5,151ZM67,22.5 66.5,24.5 65,25.5 59,25 56.5,24 55.5,22.5 59,19 60.5,19 62.5,17.5Z","M140,245 141.5,247 141.5,249 142.5,249.5 146.5,248 148.5,250 152.5,250 148,246 144,247 142.5,244ZM150.5,232.5 147.5,236.5 147.5,239 154,244 159.5,244 161,242.5 159,239.5 157,239.5 156,238.5 155.5,232.5ZM135.5,224.5 135,226 138,229.5 138,232.5 139,233.5 141,233.5 142.5,232 144,228 140.5,229 138.5,227 137.5,224.5ZM109.5,11 107.5,11 105,14 98.5,16 96.5,19.5 91.5,23.5 84.5,24 81.5,22 79.5,17 73,12.5 73.5,10.5 71.5,9 69,4.5 69.5,3 67.5,1.5 64,2 62.5,1 62.5,0 53.5,0 53.5,1 48.5,5.5 46.5,9.5 46.5,12.5 48,14.5 47.5,15 42.5,14 39.5,10.5 36,10.5 34.5,12.5 29,12.5 24,14.5 23,13.5 23.5,10.5 22.5,9.5 20,10.5 15.5,10 12.5,7.5 9.5,7.5 6,3.5 3,2.5 1.5,1 1,1.5 2.5,4.5 2.5,8 1.5,11.5 0,12.5 0,19 2.5,19 5,21 5.5,24 8,27.5 8.5,30.5 12,35.5 18,47.5 15,50 14.5,52 13,53.5 10.5,54 7,59 6,62.5 5,63.5 3.5,63.5 1.5,66.5 1.5,68 3.5,68.5 2.5,72.5 4,75.5 9,78.5 11,81 11.5,87.5 13.5,90 13,99 14.5,101 14,103 7.5,110.5 8,116 4,118.5 3.5,123.5 7,126 7,132.5 9,139 15.5,140 17,139.5 19,141 20,144.5 25,145 25.5,147.5 24,150 26,153 26.5,156.5 25,160 22.5,162.5 22.5,164.5 24.5,166.5 28,166.5 28.5,168 26.5,171.5 20.5,176 19.5,178 19.5,183 20.5,184 20,196.5 15.5,200.5 10,200 9.5,202 10.5,203 10.5,207 9,208.5 8.5,210.5 6,212 4,215 0,216 0,219.5 3,222.5 3,224 4.5,226 4,229 5,231 3.5,233.5 0,235 0,250.5 1,251.5 0,254.5 2,254.5 3,253 6,253 7.5,254.5 10,254.5 12,252 12,249.5 14.5,247 16.5,247 21.5,252 22,254.5 55.5,254.5 57,250.5 61,248 64,243 66.5,242 70.5,238.5 74.5,232 80,226.5 83.5,227 90,226 92,224.5 97,225 100.5,228.5 104,227.5 120.5,227.5 125,223 131,223 133.5,219 132.5,216 133,213 134.5,213 137,216 146.5,216 148.5,215.5 149,211.5 146.5,206.5 147.5,202 144.5,200 144.5,198 147,195 148.5,190 150,188.5 156,186.5 156.5,182.5 153.5,176.5 150,173.5 148.5,171 147,163 149,158.5 152.5,156 151,154 151.5,149 149.5,142 149.5,136 151,133.5 151.5,129 149,127 148.5,116 149.5,113 152,110 152.5,107 151,101 147,97.5 146.5,93.5 144.5,93 142,90.5 141.5,82 143.5,78.5 144,73.5 145,72.5 144.5,67 145.5,65.5 145,64.5 146,60.5 141.5,55 141,51 138.5,47 139,38.5 138,37 139,35 140.5,36 143,36 144.5,35 145,32 143.5,31 141,31 139.5,29 135,30 134.5,27 133.5,26 130.5,26 124.5,29.5 120.5,29.5 119.5,27 121,25.5 122.5,25.5 122,19 116.5,17.5 115.5,16.5 111.5,16 110.5,15 110.5,12.5ZM142.5,204 144.5,207.5 140.5,211.5 138.5,212 137,210.5 137,209 139.5,207.5 141,204ZM79.5,24 81,24 83,25.5 84,28 82.5,30 81,29.5 79,25.5ZM71.5,10 73,12 72.5,16 70,20 70,25.5 72,29.5 71.5,35 69,36.5 66.5,34.5 63.5,27.5 61,26 56,25.5 54,23.5 53.5,20.5 58.5,16 61.5,15 68,16 70,13.5 70,10.5Z","M73,25 74,29 77,29.5 74.5,25ZM74.5,17 73,18.5 73.5,21.5 75.5,22 76,23.5 77,23.5 78,22.5 77,17.5ZM131,27.5 126,30.5 122,30.5 120,31.5 116,30.5 112.5,28 112.5,25 111,20 108.5,19 106,16 102,15.5 99,17 97,23 94,23 91.5,25 87.5,26.5 83.5,32.5 82.5,33 79,31 80,35 77,38 68.5,38 65,35.5 60.5,27.5 55,27 50.5,20 50.5,19 52,18.5 54,15.5 57,13.5 59.5,13.5 62.5,11 66.5,13 68,12.5 68.5,7.5 67.5,5.5 66,4.5 63.5,5 59.5,1 57,3.5 53.5,3 49.5,6.5 48,12 50,14 50,18 48,18 42,15.5 38.5,12 34.5,14 30,14 22.5,16 16.5,12 14,12 11,9.5 8.5,9 5.5,5.5 5,7.5 6,10 3,13.5 3,15 5.5,17 8,17 9,18 8,19.5 8,22 10.5,24 10,29.5 11,32.5 13,35 15.5,41 17.5,42.5 19,46.5 19,49 17.5,50.5 17,52.5 15,54.5 12,55 9,58.5 9,63.5 5.5,67 4,70.5 4,72 7.5,74 12,73.5 14,75.5 12.5,77.5 11,78 12.5,80.5 13,87 15.5,92.5 14,96 15.5,103 9.5,110 10,115.5 8,121.5 9,130.5 11,126 13,127 16,127 17,128 16.5,130 11.5,134.5 11.5,138 16,138 19,139 21.5,142.5 25,142.5 26,143.5 27,147 26.5,151.5 28,155.5 26,159.5 25,164.5 29,165.5 30,166.5 30,168.5 28,173 21.5,177.5 21,181 23,182.5 21,189.5 21.5,196 17,203.5 16.5,206.5 11,209 10.5,213 11.5,214.5 10,215 11,216 11,217.5 5,223 6.5,226 5.5,234 2,235 1,237.5 0,238 0,249 2.5,251.5 9.5,251 10.5,248.5 15,245 19,246 20,248 22.5,249.5 23,254.5 54,254.5 55,251 53,249 53,247 55,245.5 59,246.5 61,243 68.5,239 72,234.5 72.5,230 74,228.5 75.5,228.5 78.5,225.5 83,226 92,223.5 97,223.5 100,226.5 103,227 107.5,226.5 109,225.5 113,226.5 119.5,226.5 123.5,222 126,220.5 130.5,221 131.5,218.5 130.5,213.5 131,211.5 135,211 133.5,207 135,205.5 138,204.5 137.5,202 139.5,200 138,197.5 140,194 144,194.5 146,193 145,190.5 140.5,191.5 139.5,190 142,184 144,182.5 146,182.5 149.5,186.5 154,186.5 155.5,185.5 155.5,182.5 152.5,177.5 146.5,172 146,166 145,164 145,160.5 149,155 148.5,147 149.5,145.5 147.5,139.5 147.5,137 145.5,134.5 145.5,128.5 148,125 147,120.5 147.5,115 151.5,108 150,105 149.5,101.5 145.5,98.5 145,95.5 141,91 141.5,87 140.5,85.5 140.5,81 143,76.5 142,74 143.5,71.5 142.5,65 144.5,62.5 144.5,60.5 139.5,55 139,49.5 137.5,47 138,43 136.5,40.5 134.5,40.5 133,39 133.5,34.5 130.5,32.5Z","M14,13.5 10.5,16 10.5,19.5 13,24.5 11.5,28.5 15,34 14.5,36.5 16,39.5 19.5,43 20.5,49 16.5,56.5 12.5,56.5 10.5,59 10.5,62 11.5,64 7.5,67 5.5,70.5 6.5,72 14,71 15.5,72.5 16.5,76 14.5,83 14.5,86 17.5,91.5 15,97 16.5,100.5 16.5,103.5 11.5,108 10.5,110 10.5,112 12,115 10.5,119 15.5,119 19,120 22.5,124 21.5,128 18,130.5 17.5,132.5 15,134 14.5,136 20,137 22.5,140.5 26.5,141.5 27.5,142.5 27.5,151 29,153.5 27.5,163.5 30.5,165.5 31,170 29,174 25,176 23,178 24.5,182 24.5,184.5 23,186 22,190 22.5,196 18.5,205 18.5,207.5 14.5,210.5 16.5,214.5 15,217.5 11.5,219 8.5,222.5 8.5,228 7,231.5 7,234.5 6,236 3,237 2.5,242.5 3.5,245 2,248 4.5,250 11,247 13,244.5 15.5,243.5 20.5,244.5 23,247 24.5,247 25.5,248 24.5,250.5 25,254.5 51,254.5 52.5,252 51.5,249 52.5,245.5 56.5,243 57,240.5 59,238.5 61,238.5 63,240 65.5,238 68.5,237.5 70.5,234.5 71,229.5 77,224.5 86,224.5 89.5,223 98,222 100,223.5 103,223.5 104.5,224.5 113.5,223.5 118,225 119,223 117.5,220.5 119,218.5 126,219 128,217 129.5,213 129,210 132,205 135.5,202 134.5,197.5 137,194.5 138.5,185 143,181.5 146.5,181.5 151.5,185.5 154.5,185 154.5,183 152,181 150.5,177.5 146.5,174 144.5,171 143,164.5 143,161.5 147.5,154.5 146.5,138 144,134 143.5,129 146.5,125 146.5,123 145.5,122 146,115 150,108.5 148.5,103 147.5,102 143,101.5 140.5,99.5 141.5,95 140,91.5 140.5,87 139.5,85.5 139.5,81 141.5,78 141.5,75 140.5,73 141.5,70.5 141,65 143,62.5 143,60.5 138.5,57 137.5,49 136.5,48 136.5,43 132,39.5 132,37 129.5,34 125.5,31.5 122.5,31.5 120.5,33 117.5,33 114,31 110.5,27 109.5,21.5 105,17.5 101.5,17 100,18.5 99.5,23.5 98,26 89.5,28.5 87.5,31 87.5,34.5 86,36 81,37.5 78.5,39.5 75,40 69.5,39 65,39.5 64,38.5 64.5,37 62.5,35 62,32 59,29 56.5,29 53,27.5 51.5,25 51.5,23 49,20.5 46.5,19 41,18 39.5,15.5 37.5,14.5 22,17 16.5,13.5ZM61,6 56,6 53.5,10 50.5,11 52,13.5 54,13.5 56,11 59.5,11.5 61,10Z","M103,19 102,19 101.5,21 103.5,24 105.5,24.5 105,26.5 97.5,27.5 93,29.5 89,33.5 88.5,35.5 87,37 76,42.5 74,41 63,41 61.5,39.5 61,34.5 54.5,32.5 50,26 49.5,23.5 47,23 45,20.5 38,19 34.5,16.5 28,16.5 26.5,17.5 22,18 18.5,15.5 14,15 12,17.5 15,27.5 18,32.5 16,36.5 21.5,44.5 23.5,53 17.5,58.5 15,58 14,59 14,60 18.5,65 17.5,68 17.5,72.5 19,74 18.5,77.5 19.5,82 22,84.5 20,86 18.5,84.5 16,85 17,88 19,90.5 19,93.5 16.5,96 16.5,98.5 18.5,103 17.5,105 12,109.5 11.5,111.5 13,114 13.5,117.5 17,117.5 18,118.5 19.5,118.5 24,123 24.5,126.5 23.5,130.5 20,132 22.5,134.5 22.5,138.5 25,140 30.5,141 31.5,142 31.5,144 29.5,145 31.5,148.5 29,149.5 29,151.5 30.5,157 30,162 31.5,164.5 32.5,169.5 30,174.5 25,178 25.5,187.5 23,191 23,198 20,206.5 21.5,209.5 21,214 20,215 18,215 11,223 8,236 5,239 5.5,245 6.5,246 9.5,246 15,242 18,243 22,243 26.5,246.5 27,252 30.5,251.5 33,254.5 47,254.5 48,251.5 50.5,250 50.5,246.5 51.5,244.5 55.5,241 56,239.5 61,236.5 63,237 64.5,235.5 68,235.5 69.5,233 70.5,228.5 76.5,222.5 79.5,223.5 86,223.5 89,221.5 93.5,221.5 94.5,220.5 96,220.5 100,217 101.5,217.5 101.5,221 103,222 107,222 108,221 114.5,222 115.5,221 114.5,215 115.5,214 124.5,217 128,212.5 128,209 133.5,201 133,196 136.5,190 137.5,182.5 139,180.5 142,181 144,179.5 144,177 145.5,175.5 145.5,174 142,169.5 141,167 141,163 146.5,154.5 146.5,147 144.5,143 145,137.5 142.5,134 141.5,129 144,125.5 144.5,115.5 147,111.5 148,108 146.5,105 145.5,105 145,106 140.5,106 139.5,105 139,97 138,95.5 139,91.5 138.5,81.5 140.5,77.5 139.5,71 140.5,69.5 139.5,64 141,61 137.5,58 136.5,51.5 135,48.5 135.5,44 132,41 131,38 124.5,32.5 122.5,33 120.5,35 114.5,33 110,29 108,26 108,22ZM25,136 26.5,132.5 28,132.5 29,133.5 29,135 28,136ZM28.5,52 30.5,54 30,57 24.5,61.5 22,62 20.5,60.5 21.5,58.5 25.5,56.5 26.5,55 26,53.5Z","M15.5,16 13.5,17.5 13.5,19.5 15,23.5 17,25.5 19,32.5 19,39 22.5,43.5 25,50 28.5,51 32,53.5 32,58 25.5,63 20,63.5 19,68.5 21.5,72 24.5,72.5 21.5,76 21,78.5 22,80.5 24,80.5 26,82 26,85.5 25,86.5 21,87.5 21,94 18,96.5 20.5,103 19.5,105.5 13.5,111 15,112.5 14.5,115.5 19.5,117 26.5,124.5 28,128 28,130.5 30,130 31,131 29.5,139 34,141.5 35.5,143.5 35.5,145.5 34.5,147 34.5,149.5 31,152.5 32,157 34,157 35,158 34,161.5 32.5,163 33.5,170 31,175 29,177 28.5,180 26.5,183.5 26.5,189 24,193 24.5,197.5 22.5,202 22,206 23,209 25,210 26.5,213 26.5,218.5 25.5,219.5 24,218 17,218 13.5,222.5 15.5,232 14.5,233 12,231.5 11,232 9.5,235 9,239 7,240.5 7,242.5 8,244 9,244 15,239.5 19,240.5 21,239 23,239 24,240 24,243 27.5,245.5 29,249.5 36.5,252.5 37,254.5 43,254.5 45.5,250 49,248.5 49,245.5 50,243.5 53.5,241 54,239 56.5,236.5 59,236 59,233.5 60,232.5 62.5,234 67,233.5 68.5,231.5 68.5,229.5 70.5,225.5 72,224 74,223.5 75.5,221.5 77,221 79.5,222.5 85.5,222.5 88,220 91,220 95.5,218.5 98,213.5 102.5,213 105.5,216.5 106,218.5 108.5,218.5 112,217 113.5,212.5 117,213 119,211.5 120.5,212.5 120.5,213.5 125.5,213 126.5,211 126,209 132,201.5 132,197 130.5,193 133,192 135.5,188.5 135.5,181 139.5,177.5 139,173.5 140.5,171 139.5,168 139.5,163.5 145.5,154.5 145,147 142.5,144.5 143.5,137 141.5,134 140.5,130.5 142,122 143.5,118.5 143.5,114 145,111 142,110.5 138,105.5 138,101 136.5,98 136.5,94.5 138,89 135.5,86.5 135.5,85 139,77.5 138,73 139,68 137.5,64.5 135.5,64.5 134.5,63.5 134.5,61 136.5,58.5 136,53 134,50 134,44 130.5,40.5 130.5,39 124.5,34.5 123,34.5 121,37 114,34.5 108,28.5 103,28 93.5,31 88,38 85,38.5 82.5,41 80.5,41.5 76.5,44.5 74,43 72,43.5 72,44.5 74,46.5 73,48 72,48 68.5,45 67.5,43 62,44 59.5,41 59,36 54,34.5 52,32.5 50.5,28 49,26.5 47.5,26.5 44,22 40,22 34,18 31.5,18.5 28.5,17.5 22,19.5 19.5,17Z","M21.5,64.5 21,67 22,68.5 23,68.5 24.5,67 24.5,65.5ZM16,17.5 15,18.5 15.5,21.5 19,24.5 20,27.5 20,38 23,42 25,48 31,51 33.5,54 34,60.5 33,61.5 29.5,61.5 29,63.5 32,67.5 33.5,67 34.5,68.5 33,69 33,73 28,80 27.5,87 22.5,90 22.5,95 20.5,98.5 21,101.5 23.5,105 26.5,107 30.5,106.5 32.5,109 30.5,112 32,115.5 28.5,118.5 26.5,116.5 25,112 22,112.5 21,111.5 20,112.5 20,115 24,120 28.5,120.5 29,127 33,131.5 32,137 33,138.5 35,138.5 36,139.5 36,141.5 37.5,144 37.5,148 36,151.5 33.5,154 36,156 37.5,161 36,161.5 34,164 34,168.5 35,170.5 33,174.5 30.5,177 30.5,180 28,182.5 27.5,189.5 25,193 25.5,199 24.5,200.5 25,205 24,207 28,209 28,214 29.5,219 25.5,221.5 20.5,219 17,220 15.5,223.5 16.5,225.5 16.5,230 18,232 18,235.5 15,237.5 18.5,238 20.5,237 23.5,237 26,239.5 25.5,243 27.5,243.5 30,247.5 37,250.5 39.5,253 40.5,253 47,246.5 48.5,240 59.5,231 61.5,231 63,232.5 65.5,232.5 67,231 67,228 68.5,227 69,224.5 71,222.5 73.5,222 75.5,220 79.5,221.5 85,221.5 86,221 87,218.5 90,218.5 93.5,215.5 93.5,212.5 95,211 108,212 109.5,210.5 116,211 117.5,209.5 119.5,209 123.5,209.5 124,207.5 130.5,202 131,197.5 129.5,195.5 129.5,192.5 133,189 134.5,186 132.5,180 135,178.5 137.5,175 139,162 144.5,154 144.5,150.5 143.5,148 140.5,145.5 142,137 139.5,131 140,125.5 142.5,116 139.5,112.5 139.5,110 136.5,105.5 136.5,101 134.5,95.5 134.5,93 136.5,91.5 136.5,90 135.5,89 133.5,91 132,89.5 134.5,83 137,80 137.5,68 133.5,64.5 133,61 135.5,56 135,53.5 133,50.5 132.5,45.5 129.5,42 129,39 125,37 119.5,39 115.5,36.5 113,36 107,29.5 104,29 94.5,32.5 91.5,35.5 90,38.5 86.5,39 82.5,42.5 79,44 73,50 69.5,48.5 66.5,45.5 65.5,45.5 65,47 63,48.5 60,48.5 58.5,46.5 58,41 56,37 49.5,31.5 48.5,28.5 46.5,29.5 43,24.5 39.5,24 34,19.5 25,20 22,21.5 19,18Z","M25,21.5 21.5,24 21.5,36.5 23,38.5 26,47 34.5,52.5 35,59 36.5,60.5 35.5,63.5 37,67 43,71 43,73 39,75.5 35.5,76.5 34.5,78.5 32,79 32,80.5 34,83 30.5,85 27,89.5 24.5,90.5 24.5,96.5 23,98 22.5,101 26.5,105 27.5,105 28.5,103 24.5,101 24,99.5 25,98 27.5,99 29.5,98.5 32,101 33.5,101 36.5,103 35.5,108 34,110 34.5,116 33.5,119.5 31,121 30,125.5 33.5,129.5 35,133 33.5,136.5 36.5,137 39.5,142 38.5,147 40,150.5 39.5,153 38,155 39.5,162 35.5,165 36.5,172 35.5,174.5 32,177.5 32,180.5 29,183.5 28.5,190 26,193 27,198.5 25.5,200.5 25.5,202.5 26.5,205.5 30,210 30,215 31.5,219.5 26,222.5 22,221 19,221 18,223.5 18,230 19.5,231.5 20,234.5 25,236.5 27,238.5 27.5,241 32.5,246 36.5,246 41.5,249.5 45.5,246 45.5,240 46.5,237.5 48.5,235.5 52.5,234.5 55.5,231 63,228.5 63,226.5 69.5,221 73.5,220.5 75,219 79.5,220.5 84,220.5 86,217.5 89,217 92,215 92,211.5 93.5,210 98.5,210 101,209 105.5,209.5 103,207 103.5,205 105.5,203.5 110,204 113.5,208 117,207.5 119,206 121.5,206 123.5,204.5 126,204.5 129.5,202 129.5,199 128,196.5 128.5,188.5 132,184 131,181 131.5,179.5 135,176.5 136,174.5 138,165.5 138,162 140,158 143,154.5 143.5,151 142,148.5 139,146 139,144.5 137.5,142.5 138,138 139.5,136.5 138.5,133 138.5,125.5 140,122 140.5,116.5 138,114 138,111 135.5,107.5 135.5,104.5 134,102 134.5,98.5 129.5,88.5 129.5,86 133,83.5 133.5,81.5 135.5,79.5 136,75.5 135.5,71 132.5,66 132,60.5 134,57 134,55.5 131.5,53.5 131.5,47 129,44.5 127.5,41 124,40 119,40.5 115,39.5 112,38 110.5,35 105.5,30.5 103,30.5 99.5,33 97,32.5 94,35 92.5,39 91,40.5 87,40.5 71,52.5 66,49 61.5,50.5 58.5,49.5 57.5,48.5 56,41.5 51.5,35 47,31 43,29.5 39.5,29.5 38.5,28 38.5,25.5 36.5,23 34,21.5 31,22.5Z","M24.5,23.5 23.5,31.5 25.5,42 27.5,46 29.5,48 36,51.5 35.5,57 38,61 38,65 41,68.5 43,68.5 44.5,70 44,74 37.5,79.5 36,82 36,84.5 33.5,85.5 31,88.5 26.5,91.5 26,94 33,99 39,101.5 39,105 38,106.5 38.5,108.5 39,106.5 41.5,104 42.5,104 46,108 46,109.5 40,114.5 38.5,118.5 34.5,121.5 32,122 31.5,124.5 36.5,131.5 36.5,133.5 39,136 39.5,139.5 42,142.5 40,146.5 41,148.5 47.5,156 46,159 42.5,159.5 41,161 40.5,165 37,165.5 38,169 37,176 35,178.5 33.5,179 32.5,182 30,185 30,191 29,192 30,195.5 27,200.5 27,203.5 31.5,210 31.5,213.5 34,219 31.5,222 24.5,224 22.5,227 20,227.5 19.5,229.5 22,232 22,233.5 26,235.5 29,239.5 31.5,240.5 34.5,243.5 40.5,246.5 42.5,246.5 44,245.5 43,239 46.5,234.5 46.5,233 47.5,232 51,232.5 53.5,229.5 55.5,229.5 61,226.5 66,222 69,218 76,217 80,219.5 83,219 86,216 88.5,216 90.5,214.5 91,211 93,209 100.5,207.5 102.5,204 105,202 111,202.5 113.5,205 117.5,205 122.5,203 127,202.5 128,201.5 128,200 126,198.5 126,195 127,193 126,187.5 129.5,184 131,178.5 135,173.5 137,166 137.5,160 142,151.5 137,146 137,141.5 134.5,135 137.5,130.5 137.5,123.5 139,119 136,116 136.5,112 134.5,108.5 134,104.5 130.5,102 130.5,100 131.5,99 130.5,93 128.5,90.5 128,87.5 126.5,86.5 126.5,85.5 128.5,83.5 132,82.5 133,79.5 134.5,78 134,70.5 130.5,63.5 130.5,61 132.5,56 130,54 130,48.5 126.5,42.5 123.5,41 117,41.5 111.5,39.5 108.5,34.5 104.5,32 103,32 100,36 97.5,37 95.5,36.5 93,40.5 84.5,43 72.5,54 70,54.5 68,52.5 65,51.5 60,52 58,50.5 56,47.5 56,44.5 54,40.5 48.5,33.5 42.5,31 37.5,31 36,29.5 36,26.5 34.5,24.5 30.5,25 27.5,23.5Z","M106,34.5 103.5,34.5 101.5,37 97,38.5 93,42 85,43.5 76,51.5 73,55.5 67.5,58 63.5,53.5 59.5,53 55.5,49 53,40.5 50,38.5 49.5,36.5 48,35 41.5,34 40.5,33 36,32 34,30 30.5,29 28,25.5 26.5,26 25.5,31.5 28.5,35.5 27,38.5 27,41 28.5,43 28.5,44.5 30.5,47 35,48.5 37,50.5 38,54 37,57 41,63 40.5,66 41.5,67 44,67 45.5,68 45.5,73 44.5,76 40.5,79 39,83.5 34,88 35.5,91 33.5,92 32,90.5 30.5,90.5 28.5,93 32.5,95.5 34,97.5 40,99.5 48.5,108 47.5,110 42,114.5 43,117.5 41,120.5 41.5,123.5 45,125 43,129 46,133.5 45,136 42,137 41,138.5 43.5,142.5 43.5,144.5 42,146 42,147.5 46.5,150.5 48.5,156.5 47,159.5 44,161 43,162.5 42.5,165.5 40.5,167 40.5,169.5 37,178.5 31.5,185 31,189.5 34.5,192.5 35,194 32.5,198 32.5,201 31.5,201.5 30,200 29,201.5 29,204.5 33.5,210.5 33.5,214.5 35.5,217.5 35.5,223 36.5,225 30.5,227.5 26,225 23,229 23.5,232 26,233.5 30,238 32.5,238.5 35.5,242 40.5,241.5 40.5,240 39,238.5 39.5,234 43,233 45.5,230 48.5,231 51,230 53,219.5 55,220.5 54.5,222.5 58,222.5 59.5,221.5 63,222.5 64,222 65.5,218.5 66.5,218.5 69,216 75,214.5 81,218 85,215 87.5,215 92,208.5 98.5,207 104.5,201 110,201 115.5,203 119,200.5 120.5,201.5 123,200.5 124.5,196.5 124.5,188 125.5,186 128,184 129,180.5 136,167 136.5,158 139,154 139,152.5 137.5,151.5 137.5,149.5 135.5,146 136,142 133.5,137.5 133.5,134 136,130.5 136.5,126 136,121 134.5,119 135,112 127.5,97.5 129,95 129,93 127.5,90.5 123,87 124.5,84.5 124.5,81 127.5,79 129.5,81 131,81 131.5,78.5 133,77 133,72 129.5,65 129.5,60.5 130.5,57 127,49.5 125.5,43 123.5,42 117.5,43 112,41ZM43,216.5 45.5,216 47,217.5 47,219.5 44,220.5 43,219.5Z","M42,227.5 35,227.5 33,228.5 30.5,231 31,234.5 33,235 37,234 42,231.5ZM28.5,29.5 27.5,31.5 30,36 29.5,41 30.5,42 30.5,44 33,46.5 36,47.5 38.5,52 42,55 43,57 41.5,58.5 42.5,63 47.5,67.5 46,77 41,80.5 40,84.5 36.5,87.5 37,91.5 36,93 36,96 46.5,101 47.5,102 48,105 51,107 50.5,109 44.5,115 43.5,120 46.5,124.5 45,129.5 47.5,132.5 47.5,135.5 45,139 45,140.5 48.5,146 49.5,157 48,160.5 45,162.5 44.5,167.5 41,171.5 37,182 33,186 33,189.5 36,192 36,195.5 34,203.5 32,205.5 35,210 39.5,211.5 37,214 36.5,216 38.5,218.5 40,219 41.5,215.5 44,214 47.5,215.5 49.5,218.5 57,217.5 60,219.5 61.5,219.5 66.5,214.5 70.5,214 73.5,211.5 74.5,211.5 77.5,214.5 81,214.5 82.5,213.5 85.5,214 89,210.5 90.5,207.5 94.5,206 98,206 103,200.5 115,200.5 121,197.5 123,193.5 123,187.5 127.5,182 135,167 135.5,156 134,150 134.5,142 132,137.5 132,135 133,131.5 135,129.5 135.5,124.5 133,121 133,118 131,116 131,114.5 132.5,113.5 133,110 130,105 125.5,100 126,96 127.5,93.5 126,91 121.5,88 122,82 124,78.5 126.5,77 129.5,77 132,74 132,72.5 130,70 130,67.5 128.5,66 128.5,61 129.5,57.5 126,51.5 125,44.5 124,43.5 114.5,43.5 109,40.5 107.5,38 104,38 98,39.5 96.5,41 96,43 90.5,43 85,44.5 77.5,52 74.5,56.5 70,59.5 67.5,59.5 65,58.5 62.5,55 59,54 55,50.5 52,42 49,42.5 40,34 34.5,33 32.5,31ZM66,209 67,209 69,211.5 68,213.5 67,213.5 64.5,211ZM51,57.5 52,59 52,61.5 53.5,63.5 53.5,66 52.5,67 50.5,67 46.5,64.5 46.5,60.5Z","M38.5,230.5 36,229 32.5,232 35.5,233 38.5,231.5ZM31,32.5 31,36 33,40 34,40 35,38.5 37,38.5 39,40 39,41 37,43 35,43 35,45 40,49.5 42.5,49 51,52.5 54,56.5 55.5,62.5 54.5,66.5 48,71.5 46.5,78 42,81 41,85 38,88 38,95.5 44.5,99 48.5,100 53,104 53,106 48.5,114.5 45.5,116.5 45.5,119.5 48.5,126 47.5,129.5 49.5,134 49.5,137.5 51.5,143.5 51.5,147 50.5,149 51,160.5 47,163.5 46,168.5 41.5,173.5 41,177 38.5,180 38.5,182.5 35,186.5 35,188.5 38,193.5 36,202 36.5,207.5 40.5,208.5 42.5,213 45.5,213 50,215.5 54,215 57,213.5 59.5,218 61.5,217.5 63.5,215.5 63.5,214 61.5,212.5 61.5,210.5 66.5,205.5 69,205.5 72,207 78,213 85,212.5 87.5,210 89,207 94,204.5 97.5,204.5 103.5,199.5 108,198.5 114.5,198.5 120.5,196 121.5,194 121.5,187 126.5,181.5 134,166.5 134.5,160 132,148.5 133,143.5 132.5,142 131,142 129.5,140 132,133 132,130.5 134,128.5 134,124 129,117 129,115 131.5,112 131.5,110.5 129.5,106.5 124.5,101 125,96 120.5,89 121.5,80 125.5,74.5 127.5,75.5 129,74.5 129,73 127.5,72 128,67.5 127,66 128,56.5 125.5,53 122,45 114,45 107.5,41 101,40.5 99.5,42 99,44 96.5,46 93.5,44.5 85.5,45 81,49.5 78.5,54.5 74,59 74,60.5 70,62 67.5,60.5 63,60 62,59 62,57 55,52.5 53,50.5 52.5,47.5 45,40.5 41.5,39 39,35 36.5,35ZM73.5,204.5 75.5,205.5 75.5,207 74,208.5 72.5,206.5Z","M104.5,41.5 103,41.5 100,45.5 96,47.5 92.5,46 91.5,46.5 89.5,45.5 86,45.5 81.5,50 80,56 75.5,59.5 75.5,61.5 74.5,62.5 69,63 67,61.5 64,61.5 61.5,63.5 60.5,61.5 58.5,61.5 58,63.5 55,67.5 49,73 47.5,78.5 42.5,82 42,85 39,88 39,93 40,95 45,98 47.5,97.5 54.5,102 53.5,108.5 51,111.5 50.5,115 49,117 47,117.5 47,119.5 49,119.5 50,121 49,131 50.5,134 50.5,137.5 53.5,144.5 52,148.5 52.5,160.5 49.5,166 47.5,167.5 47,169.5 43.5,173.5 43,177 40.5,179.5 39.5,184 36.5,188.5 39,193 38.5,197 39,201 40,202.5 39.5,205.5 45,207.5 44,211.5 48,212.5 48.5,212 50.5,214 53,212 57,211.5 59,208.5 63.5,206 63,201.5 64,200 71,200 72.5,202.5 75.5,202.5 78.5,205.5 78,211 81.5,211.5 85,211 88.5,206 93.5,203.5 96.5,203.5 103,199 107.5,197.5 113,197.5 119,195.5 120.5,193 120.5,185 123.5,184 127.5,178.5 133,164.5 133,157.5 132,156 131,145 128.5,141 128.5,138.5 131,133.5 131,129.5 132.5,128.5 132.5,124.5 128,117 130,110.5 128.5,107 124,102 124,96 118.5,90.5 119.5,88.5 120,81 123.5,74.5 126,72 125.5,66 127,61.5 127,56.5 122,49.5 119.5,49 118,46.5 113,46.5 109.5,43.5 107.5,43.5ZM39,44.5 39.5,46 49.5,49 49.5,48 46.5,46 45,42.5 43,41.5 41.5,41.5Z","M104,42.5 102.5,44.5 102.5,46 99.5,49 86,46.5 83,49 81.5,52.5 81,57 78,59.5 76,63.5 68.5,64 66.5,62.5 65,62.5 60.5,68.5 56,68.5 52.5,70.5 48.5,76 48,81.5 44.5,82 43,85.5 40,88.5 40.5,93.5 43,96 45.5,96.5 48,95.5 56,102 54.5,109 51.5,113.5 51.5,116.5 50.5,118 51.5,126 50,128.5 50,131.5 52,133.5 52,138.5 55,146 53.5,151 54,159.5 51.5,164.5 51.5,167 48,170 41,182.5 41.5,185 43,186.5 42,187.5 41,186 40,186 38,189 39.5,191 40,194.5 41.5,197 41,199.5 43,203.5 46.5,204 48.5,206.5 52.5,208 54,209.5 56.5,209.5 61.5,205.5 61.5,199.5 64,197 70.5,198.5 73,201 75.5,201 78.5,202.5 81,205.5 81.5,207.5 84,208 85.5,206 89,205 93,202.5 97.5,202 100,199.5 105.5,197 112,196.5 118.5,194 119.5,191 119.5,188 118.5,186 119,184 120,183 122.5,183 127.5,177 129,167 132,163.5 130.5,158.5 130.5,149.5 127,140 130,133 129.5,130 130.5,127.5 130.5,124 127,117.5 128.5,109.5 123.5,103 122.5,95.5 120.5,94.5 117.5,91 119,85 119,81 124,71.5 124,67 126,59.5 125,58 125,55.5 123,52 117.5,51 114.5,48 110.5,48 108.5,45.5 106,44.5Z","M114,49.5 111.5,50 107,48.5 105.5,46.5 103.5,47.5 101,51 98,51 96,49.5 92.5,49.5 87.5,47.5 85.5,48 83,50.5 82,55.5 82.5,58 79.5,61 78,64.5 68.5,65 65.5,63.5 61,70 57,70 53,72 50,75 49.5,79 50.5,80 50.5,82 49,84 48.5,86.5 41.5,88 42,93 44.5,95.5 49.5,94 57,101.5 55.5,111.5 52.5,114.5 52,120.5 53,126 51,128.5 51,131 54,134 53.5,137 55.5,144 57,146 57,149 55,152 55.5,158.5 52.5,165.5 52.5,168 49.5,170 48.5,173 45,177.5 44,183 45.5,187.5 41,191.5 43,199.5 49,205.5 52,206.5 54,206 55.5,207 58.5,206.5 60,205 61,197.5 64,196 72,197.5 74,199.5 77.5,200.5 82,204 89.5,203.5 92,201.5 97.5,201 99,199 104.5,196 109,196 112,195 114,193 117,193 118.5,190 117,186 118,183 124.5,179 127,176 127.5,169 126.5,166 127,164 129.5,163.5 130,162.5 130,155 129,153.5 129,149.5 127,148 126.5,138 128.5,134.5 129,127 127.5,122 124.5,119.5 127,112 127,109 125.5,106 123,103.5 122,96.5 116.5,91.5 118,87 118,81 121.5,74.5 121.5,71 124,65 125,60 122.5,58 121.5,55.5 119.5,53.5 116.5,52Z","M112.5,51 108,50.5 104.5,53.5 101.5,53.5 100,52.5 95.5,53.5 90.5,49.5 87,50.5 85,50 84,51 83,56 84,58 82.5,61 77.5,66.5 74.5,65.5 66,65.5 62.5,70.5 63.5,74 62,75.5 57,72.5 54.5,73.5 53.5,75.5 51.5,75.5 50.5,76.5 50.5,78 52,80 50.5,84 50.5,88 49,89.5 47,89.5 47,91 52,93.5 57,100 58.5,103.5 56.5,113 54,115 55.5,119 53.5,120.5 54,126.5 52,130 53,131.5 57.5,134 56.5,135.5 56,140 58.5,145.5 58.5,148.5 56,154 56.5,158.5 54,163.5 53.5,168 50,171.5 46,177.5 46,182 49,185.5 49,186.5 45,191 43.5,194 43.5,197 44.5,199.5 49.5,204.5 58.5,204.5 60,196.5 61,195.5 70,195 82,202.5 84.5,202.5 86.5,201 90.5,201.5 91.5,200.5 97,200 103,194.5 106.5,195.5 109,195 113.5,191.5 116,191 117,189 115.5,187 115.5,185.5 117,182.5 122,178.5 124,178 126,175.5 126.5,172 124.5,166.5 125,164 128.5,161 128.5,155.5 125,150 125,147 126,144 125.5,139 128,128 123.5,120.5 123.5,117 125,114.5 125.5,110 124.5,106 122,103 121,97 116,92 116,89 117,87.5 117,81 120,74 123,62 118.5,62.5 117.5,61.5 120,57 116,53Z","M111,52 109,51.5 101,57 98,55 95,54.5 90,51 85.5,52 84.5,54.5 85,59 84,61.5 79,67 77,68 74.5,66.5 66.5,67 64,71.5 69,76 69,78 66.5,81 65,80.5 63.5,82 61.5,82 58,78.5 56,81 54,80 51.5,84.5 54,88 54,89 52.5,90 52.5,91.5 54,93 56,92.5 57.5,89 58.5,89 60.5,91 56.5,94.5 56.5,98 58,100 59.5,105.5 56.5,115.5 57,120 55.5,121.5 56.5,126 54,129 54,130.5 57.5,130.5 59.5,132 58,138.5 59.5,142 59.5,148 60.5,150.5 57.5,154 57.5,158.5 55,163 54.5,167.5 47,177.5 47,181 51,184 51,187 50,189.5 46.5,192 46,194 44.5,195.5 44.5,197 47.5,200 48,202 51,203.5 57,202 59,195 60,194 63,193.5 65,194.5 73,194.5 78,199 83,201.5 85,201 86.5,199.5 95.5,199 102.5,193.5 106,194.5 109,194 111,192.5 113,186.5 115,184.5 116,182 119.5,179.5 125,173.5 125,171.5 123.5,169 124,163.5 126.5,161 127,156 124,150.5 124,147.5 125,143.5 125,134 127,128.5 122.5,122.5 122,117.5 123.5,115 123,105.5 121.5,103.5 121,100 116.5,94.5 115,91 116.5,86.5 116.5,78 118.5,75 121,63.5 118.5,64 116,61.5 116.5,57.5 115.5,55Z","M111,53.5 108,54 101.5,58.5 100,58.5 92,53.5 87.5,53.5 86,56 86.5,58.5 84,64.5 84,66 86,66.5 86.5,68.5 84,71 82,71 80.5,68.5 77.5,69 73.5,67 70.5,68 69.5,69 69.5,70.5 72.5,78 72.5,80.5 68.5,84 66,83.5 65.5,85.5 67,87 67,88.5 65.5,89.5 63.5,88.5 62.5,91.5 58,95 57.5,96.5 58.5,100.5 60.5,104.5 59.5,107.5 60,112 58,118 60.5,124.5 62.5,126 61,129 60.5,135.5 62,137 62.5,141 61,143.5 60.5,146.5 61.5,151.5 58.5,155 58,159.5 56,163 54.5,169 50,174 48,178 48.5,180.5 51,182 54,187.5 51.5,191.5 46.5,194.5 46,197 49.5,201 51.5,202 55.5,201.5 56.5,200.5 57,196.5 55.5,194 57,192 59,192 61.5,190 66,193.5 72.5,192.5 81,199.5 83.5,199.5 87.5,197.5 94,198 103,192.5 107,193.5 109.5,191.5 110.5,187.5 114,184 115,181 119,178.5 123,173 123,172 121,171 121,169.5 122.5,167.5 122.5,164 125.5,159.5 125.5,156 123,151 124,143.5 123,135.5 124.5,133 125,128 122,124.5 121.5,119.5 120.5,117.5 122.5,112.5 122,106 120,100.5 116.5,97 114.5,91.5 115.5,87 115,76 118,73.5 119,66.5 116.5,64.5 114.5,60.5 115,57.5 114,55.5Z","M51,195.5 49.5,198.5 52,200.5 54.5,200.5 55.5,199.5 54.5,196.5 52.5,195ZM112,57 110,58 110,60.5 107,59 103.5,60.5 96.5,58.5 93,55 91.5,55 90,56.5 88.5,56.5 86,62 86,63.5 88.5,67 88.5,69 86,71.5 82,73 74.5,68.5 71.5,69 71,71 74,76.5 73,83.5 71,84 69,86 70.5,89 70.5,91 67,94 61.5,94 59,96 59.5,101 61,103 61.5,112 61,115 59.5,117.5 64,123 64,128.5 62.5,130 61.5,133 63.5,137.5 63.5,141.5 62,143.5 62.5,151.5 59,156 59,159.5 56,167.5 51.5,173 50.5,177 53,179 53,181.5 55,181.5 56,182.5 55,185.5 57.5,188 61,188 66.5,191.5 69,192 72.5,191 76,193 80.5,197.5 83,197.5 88,195.5 94.5,196 95.5,193.5 99,193.5 103,191.5 107.5,191.5 109,189.5 109.5,187 113,183.5 114.5,179.5 119,176.5 116.5,174 118,170.5 120,168.5 121.5,163.5 124,159 124,156 122,150.5 123,145 122.5,140 121.5,138.5 121.5,134 123.5,132 124,129 120.5,124.5 121,122 119.5,117.5 121.5,108 119.5,102 115,96.5 114,92 115,80.5 113,76 114.5,73.5 116.5,72.5 118,68 115,65.5 115,63.5 112.5,60Z","M93,57 90,58.5 87.5,61 87,62.5 89.5,65.5 90,70 85,74.5 82.5,75 80.5,73.5 78.5,73.5 76.5,72.5 75.5,70 74.5,69.5 73,70.5 73.5,73 75,74 75,80 77.5,81.5 76.5,85.5 74.5,88 72.5,88.5 71.5,92 69.5,94.5 67.5,95.5 62,95 60,96.5 62.5,110 62,116.5 63.5,120 65.5,122 65,129 63,131 63,134.5 64.5,137.5 64.5,141 63,143.5 63.5,151.5 60,156 59.5,161 55.5,170 52,174 52.5,176 57.5,181.5 57.5,186 62.5,187 67.5,190.5 75.5,190.5 79,193.5 81,193.5 87,190.5 91.5,193.5 99.5,191 105.5,190.5 112,183 113,178 115,176.5 114.5,174 119,167.5 120.5,164 120.5,161.5 123,157.5 121.5,152.5 122,145 120,137 120,134 122.5,131.5 122.5,128.5 119.5,124.5 120,121.5 118.5,117 120.5,107 118.5,102.5 114,98 113,86 114,80.5 111.5,76.5 112.5,72 111,71 108.5,71 109.5,69 107,64.5 104,63.5 101,61 96,60Z","M92.5,59 90,60.5 90,61.5 92.5,63 91,65.5 91,68 92,69.5 91.5,71 89.5,72 82.5,79 78,78.5 79,83 77.5,86.5 73,90.5 70.5,95 67,96.5 62,96 61,97 61,99.5 62.5,102.5 62,106 63.5,109 63.5,116 65,119.5 68,122 68,123.5 66.5,125.5 66.5,128 64,131.5 64,135 65.5,137.5 65.5,141.5 64,143.5 64,153 60.5,157 60.5,161.5 53.5,174.5 55.5,175 55.5,177 58.5,181 58.5,183.5 60,185.5 64,185.5 66,188.5 68,189 76.5,188.5 79.5,191.5 83,191 86.5,187 89,187.5 91,190.5 93.5,191.5 96.5,191.5 99.5,189 101.5,190 105,189.5 110,184 110,179 112,177 117,167 118.5,165.5 119,160.5 121,157.5 121,146 118.5,138.5 118.5,135 122,129.5 118.5,124.5 119,121.5 117.5,117.5 118.5,113.5 118,109 119,106.5 116.5,101.5 114.5,100.5 112.5,98 112.5,80 109.5,76 109.5,74 102.5,69.5 102.5,68 104,66 102,64 102,63 99.5,61.5 95.5,62Z","M100.5,63 96.5,64 94,67 94,70.5 92.5,73 86,76.5 83.5,80 81,80.5 78,87.5 70.5,96 66.5,97.5 63,97 62,98 62,99.5 63,100.5 63,106.5 65.5,112 65.5,117.5 70,121.5 70.5,123 68,126 67.5,128.5 65,132 65,135.5 67,140.5 65,144 65,152.5 61.5,157 61.5,161.5 59.5,164 58.5,168.5 61,171 61,173.5 60,174.5 57.5,174.5 57,177.5 61.5,184 66.5,182 70.5,187.5 80,187.5 82.5,188.5 85.5,185 87,184.5 94,190.5 97,190 98.5,187.5 104,189 108,185 109,183 108.5,178.5 114.5,171 115,167.5 117.5,164 117.5,159.5 118.5,158 118,154.5 120,150.5 120,147 117,139 117,136.5 121,129 117.5,125 118,122 116,115 117,112.5 116.5,108 115.5,107 116,103.5 115,102.5 110.5,102 111.5,99.5 111.5,94 112.5,92 111,88 111.5,84.5 110.5,79.5 108,77 107,74 102.5,72.5 100.5,70.5Z","M98.5,69.5 96,70 94.5,73.5 91.5,76 87,77 85.5,80 79.5,86 74,93.5 71,96.5 65,99 64,101 64,105.5 67.5,112 67,118 71,119.5 72.5,121.5 72.5,123 70.5,127 65.5,133 68.5,142 67,144 66,152.5 62.5,157 62.5,162 60.5,165.5 63.5,175 60.5,177 60.5,180.5 62,182 63.5,182 65,180 66.5,180 71.5,186.5 82.5,187 85.5,183.5 89,182.5 90.5,184 91.5,187 94.5,189.5 96,188.5 96.5,186 101.5,186.5 102.5,188 103.5,188 107,184 107,179 109.5,172.5 113,171 114,169.5 113,165 115.5,163.5 116.5,161 116.5,158.5 115,155 115.5,153.5 118.5,151 119,149 118,144 116,139.5 116,136.5 119.5,130.5 119.5,128.5 116.5,125 116,117.5 114,115.5 114,114 115.5,112 115,109 111.5,104.5 108.5,104 108.5,101.5 110.5,98 111.5,92.5 110,88.5 110.5,84.5 109,80 106,75 100.5,74Z","M104.5,75.5 96,75 90.5,78 88,78 87,80 79.5,87.5 74.5,95 72.5,97 68,99 64.5,103 65.5,106 69,110 68.5,117.5 71,118 76,122.5 77,125.5 77,129 76,130.5 70,129.5 67,132 66.5,135 69,138 70.5,142 68.5,144.5 68,150.5 64.5,157 65.5,159 64.5,160.5 65,164 64.5,166 63,167.5 63.5,172.5 67,176.5 71,184.5 73,186 82,186 86,182 91.5,180.5 97.5,185 102.5,185 105,182.5 105,179.5 107.5,175 107.5,172.5 109.5,170.5 112.5,170 112,164 115.5,160.5 115.5,159 113.5,156.5 114,151 117,150.5 117.5,149.5 115,138.5 117.5,129 116.5,128 115.5,124 115.5,118.5 112,114.5 112,112.5 113.5,110 110,106.5 106.5,105 110,96 110.5,91.5 109,89.5 109,85.5 107,78.5Z","M103.5,76.5 100.5,76.5 98,78 93,77.5 91,79 89,79 87.5,81.5 79.5,89 78.5,91.5 76.5,93.5 76,96 74.5,97.5 70,99 65.5,103.5 66,105 71,109.5 70.5,116.5 72,116.5 76,120.5 78.5,126.5 78.5,129 76.5,132 72,132 68,134 70.5,136.5 71.5,143 69.5,147 69.5,151 67,155 67.5,163.5 64,170 64.5,172 69.5,177.5 69.5,179.5 72,181.5 72,183.5 73,184.5 80,185.5 81.5,185 84,182 90.5,179.5 93,179.5 99,184 100,182.5 102.5,181.5 103,179.5 105,177.5 106,175.5 106,171.5 107.5,170 110.5,169 110.5,164.5 114,159.5 111,157 109.5,153 115.5,147.5 114,137.5 116,133.5 116,130 115,128.5 115.5,126 114,123.5 114.5,119 110,113 110,109.5 105.5,105.5 105.5,103 109.5,95 109.5,92 108,90 108,86 105.5,82.5 105.5,78.5Z","M102,78.5 94,79 91,80.5 90,80 87,85 85,85 80,90 77.5,94.5 77,97.5 73.5,100 70.5,100.5 68,103.5 68,104.5 72.5,109 72,112.5 74,115.5 74,117 77,120.5 79.5,127 79.5,129.5 76,133.5 72.5,134 72.5,142 71,147 71,150.5 68,157.5 69,165 66,168.5 65.5,171.5 74,180.5 77,180.5 78.5,184.5 81.5,183.5 82.5,180 87,180 93,177 94.5,177 95.5,180 96.5,180.5 101,180 103,176.5 101.5,173.5 99,172 99,171 100.5,170 102.5,172 104.5,169.5 103,168.5 103,166.5 104.5,165.5 107,166 109,164.5 109.5,157 106.5,153.5 106,151.5 107,150 111.5,149.5 114,147 113.5,135.5 115.5,132 114,129 114.5,126.5 113,124 113.5,120 109,114 108,109 104.5,105 106,98 108,96 108.5,93.5 107.5,91 107.5,87 105.5,85 104,81Z","M99.5,80 94.5,80 92,81 88.5,87 85.5,87.5 80.5,91 80,93 78.5,94.5 78,98.5 76.5,100 69.5,103 69.5,104 72.5,106.5 74,109 73.5,112.5 76,118 77.5,119.5 80.5,127.5 79.5,131 75.5,134.5 73.5,138 73,148 69,158 70,162.5 69,169 71,170.5 70.5,173.5 74.5,178.5 79.5,179.5 83,177 85,177 86,178 87.5,177 89.5,177.5 94.5,174.5 97,177.5 100,178 100,175.5 97,172.5 95.5,169 96.5,168 100,168 102.5,165 105.5,164 107.5,162 108,157.5 105,154 105,149.5 108,148 110.5,148 113,146 112.5,135.5 114,131.5 112,124 112,120 111,117.5 107.5,114.5 106.5,109 104.5,107 103.5,103 104,99.5 106.5,95.5 106.5,87 104.5,84Z","M98.5,81 92.5,82 92,89 86.5,88.5 82.5,90 79.5,95 79.5,99 75,103.5 75,105 76.5,106.5 76.5,109.5 75,111 75,113.5 80.5,124 81,129.5 74.5,138 74.5,148 71,155 70,160 71,162 71,167 74,172 77,173 78.5,174.5 78.5,177 82.5,175 86,175.5 91.5,173 93.5,168.5 95.5,166.5 99,166 105,162.5 107,159 103.5,154 104,149 106,147.5 111,146 112,144.5 111.5,135.5 112.5,134 112.5,130.5 111.5,128.5 110.5,119 105,114.5 102,100.5 99.5,98.5 100,97 103,95.5 105,93 105.5,87.5 102.5,83.5Z","M99,82.5 96,83 94.5,84.5 95,88 93,91 90,90 83.5,90.5 82,92.5 82,94.5 81,95 81,98 77,104.5 78,111 76.5,113 76.5,115 81.5,123.5 82.5,129 75.5,138.5 76,148 74,150.5 72,155.5 71.5,161 72,166 74.5,170.5 79.5,173.5 82.5,173 84.5,171.5 88.5,172 92,168.5 94.5,162.5 96,161 96,159.5 98,157.5 100.5,156.5 103,151.5 103,148 107.5,146 110.5,143.5 109.5,139.5 111.5,134 111.5,131.5 110.5,129.5 110,121 103.5,115 101.5,112 98.5,110 97.5,108 100,105.5 100,102 98,100 98,97.5 104,91 103,86 101.5,85.5Z","M91,166 88,166 88,168.5 90.5,168ZM90.5,91.5 87,92.5 84,92 84.5,94 78.5,104 78.5,109.5 79.5,112.5 78,115.5 83,123.5 83.5,129.5 77.5,138 79,139.5 79,142.5 77.5,144 78,147 74.5,152 73.5,157.5 74.5,158.5 73,159.5 73,165 75.5,169.5 77.5,171 79.5,169 81,170 85,169.5 85,167 86.5,165.5 86.5,162 87.5,161 90,161.5 92,164 92.5,163.5 91.5,161 97,157 101.5,151 103,146 102.5,144 103.5,143.5 106,144.5 108.5,142.5 108.5,137.5 110.5,134 109,122.5 106.5,120.5 106.5,119 94.5,107.5 95.5,105.5 98,105 98,103.5 96.5,101.5 96.5,97.5 95.5,95ZM101,88 98,89.5 98,92.5 99.5,92.5 100.5,91.5Z","M90,93.5 86.5,94 82,99.5 79.5,104.5 79.5,109.5 81,113 81,115.5 83.5,117 84.5,122 88,125.5 88.5,127.5 85.5,127.5 84.5,128.5 85.5,131.5 82,132.5 80,135.5 80.5,139 82,140.5 82.5,142.5 79,144.5 79.5,147.5 75.5,153 75.5,154 77.5,156 77,159 78,160 74.5,163 77.5,165.5 78,167 80,167 82.5,165 84,165 86,160.5 92,157 91.5,155 92.5,154 95,156 96.5,155.5 96.5,154 101,149 101,146 100,145 100.5,142 102,141 105.5,141.5 107.5,139.5 107.5,137.5 109,135 108.5,125 105.5,122 104,118 95.5,109.5 93,108 94.5,104 94.5,97.5 93,95 91,95Z","M87.5,95.5 83.5,99 82.5,102 81,103.5 81,110.5 82.5,114.5 86,115.5 88.5,117.5 87,121.5 92.5,129 91.5,130.5 90,130.5 87.5,134 84.5,134.5 82,137 83,140.5 88,146 87,147 84,145 81,145.5 80.5,148 77.5,152 77.5,154 79,157 78.5,158 80,160 79,163 79.5,164 82.5,164 85.5,159 89,156.5 89,154 90.5,152 93.5,152 94.5,150.5 99.5,148 98.5,145 99,142 102,139.5 106,139 108,135 108,132.5 107,131 107,125.5 104,122 101.5,117 98.5,115.5 96.5,112 92,108.5 93,103.5 92.5,98 91.5,96.5Z","M83,148 79.5,151.5 80,156 82.5,158 84.5,158 87,155.5 90,150 89,149ZM85,99.5 82,104 82,109.5 84,113.5 88,113 90,116 93.5,117 91,123 95,127.5 95,130 88.5,135.5 85.5,135.5 84,137.5 84,139 86.5,139.5 91.5,146.5 96.5,148.5 98,147 97,141.5 97.5,140.5 104,137 105.5,137 106.5,135.5 106.5,133 103.5,129.5 101.5,129 102,124.5 103,123.5 101,121.5 101,119.5 100,118.5 98.5,118.5 95,115 95.5,112.5 91,108.5 90.5,100.5 88.5,99.5Z","M87,151 84.5,150.5 83,152 83,154.5 84.5,155 87,152.5ZM95.5,132.5 93.5,133 91,136.5 88.5,137.5 89,141 94,146 96,145.5 95.5,139 97.5,137.5 100.5,137 100.5,135.5 99,133.5 96.5,133.5ZM94,112.5 92,111.5 90.5,112.5 90.5,114 92,114.5ZM86,102 84,103 82.5,107.5 84.5,112 87.5,110.5 90,110.5 89.5,106.5 86,104Z","M90.5,138 90,140.5 92.5,142 94,139 93.5,138ZM87,107 84.5,106.5 83.5,107.5 84.5,110 87,108Z","","","","","","","","","","","","","","","","","","","","",""]});
 class CardArt{
  static W=200;
  static H=300;
@@ -5304,7 +5329,7 @@ row.Children.Add(b);
 }
 CodexPage.Way(p,s,"潛伏勝利",s.Count(Faction.Lurker,[WinWay.Faction]),s.Count(Faction.Lurker,[WinWay.MateFaction]),Theme.Red);
 CodexPage.Way(p,s,"軍情勝利",s.Count(Faction.Bureau,[WinWay.Faction]),s.Count(Faction.Bureau,[WinWay.MateFaction]),Theme.Blue);
-CodexPage.Way(p,s,"機密任務",s.Count(null,[WinWay.Mission]),(-1),Theme.Of$2(Faction.Bystander));
+CodexPage.Way(p,s,"醬油勝利",s.Count(null,[WinWay.Mission]),(-1),Theme.Of$2(Faction.Bystander));
 CodexPage.Way(p,s,"共同獲勝",s.Count(null,[WinWay.Shared,WinWay.Escort]),(-1),Theme.Good);
 CodexPage.Way(p,s,"最後倖存",s.Count(null,[WinWay.Last]),s.Count(null,[WinWay.MateLast]),Theme.Dim);
 CodexPage.Way(p,s,"殲滅敵方",s.Count(null,[WinWay.Wipe]),s.Count(null,[WinWay.MateWipe]),Theme.Bad);
@@ -5902,36 +5927,35 @@ f.ScaleX(k*x,k);
 return f;
 }
  async FxBurn(e){
-let p=new Point(GamePage.CX,285),to=this.IntelPos(e.Target);
-let c=this.Put(CardArt.Front(e.Card,150),to,0.25);
+let W=170,H=255,FW=340,FH=500;
+let p=new Point(GamePage.CX,305),to=this.IntelPos(e.Target);
+let c=this.Put(CardArt.Front(e.Card,170),to,0.25);
 (await Anim.Run(280,((x)=>{
 c.Scale(0.25+0.75*x);
 c.At(new Point(Anim.Lerp(to.X,p.X,x),Anim.Lerp(to.Y,p.Y,x)));
 })));
-let mask=new LinearGradientBrush(Colors.Transparent,Colors.Black,new Point(0,1),new Point(0,0));
-c.E.OpacityMask=mask;
-let rnd=new Random();
-let fl=$L.ToList($L.Select($L.Range(0,7),((i)=>({X:(i-3)*24,P:rnd.NextDouble()*6,S:this.Put(CardArt.Icon(Func.Burn,i%2===0?Theme.B("#F08A24"):Theme.B("#E5482D"),74),p)}))));
-let ash=$L.ToList($L.Select($L.Range(0,22),((i)=>({X:rnd.Next((-80),80),D:rnd.NextDouble()*0.6,S:this.Put($init(new Ellipse(),$o1=>{$o1.Width=6;$o1.Height=6;$o1.Fill=i%3===0?Theme.B("#F7B347"):Theme.Dim;$o1.Opacity=0;}),p)}))));
-(await Anim.Run(1050,((x)=>{
-let y=p.Y+100-200*x;
-mask.GradientStops[0].Offset=Math.max(0,x*1.15-0.12);
-mask.GradientStops[1].Offset=Math.min(1,x*1.15);
-for(let f of $it(fl)){
-f.S.At(new Point(p.X+f.X,y-10));
-f.S.ScaleX(1,0.9+0.35*Math.sin(x*34+f.P));
-f.S.Fade(x>0.85?(1-x)/0.15:1);
+let fire=CardArt.Art("特效_燃燒",3060,4000);
+let hot=null;
+if(fire!=null){
+let box=$init(new Canvas(),$o1=>{$o1.Width=340;$o1.Height=500;$o1.ClipToBounds=true;$o1.IsHitTestVisible=false;});
+box.Children.Add(fire);
+hot=this.Put(box,new Point(p.X,p.Y-67.5));
 }
-for(let a of $it(ash)){
-let k=(x-a.D)/0.4;
-if(k<0||k>1){
-a.S.Fade(0);
-continue;
-}
-a.S.Fade(1-k);
-a.S.At(new Point(p.X+a.X+Math.sin(k*6)*12,y-30-110*k));
+let n=BurnData.Shape.length,last=(-1);
+(await Anim.Run(n*1000/30,((x)=>{
+let i=Math.min(n-1,Math.trunc((x*n)));
+if(i===last){return;}
+last=i;
+let d=BurnData.Shape[i];
+if(d.length===0){c.Fade(0);}
+else {c.E.Clip=Geometry.Parse(d);}
+if(fire!=null){
+Canvas.SetLeft(fire,(-340)*(i%9));
+Canvas.SetTop(fire,(-500)*(Math.trunc(i/9)));
 }
 }),false));
+c.Kill();
+if(hot!=null){hot.Kill();}
 }
  async FxSkill(e,who){
 let own=Roles.IsLimit(e.Skill)?this.LimitFx(e,who,""):null;
@@ -6357,6 +6381,7 @@ return Theme.B(GamePage.Tints[i%GamePage.Tints.length]);
  alwaysPass=false;
  picks=[];
  panel=null;
+ peek=false;
  notes=new Map([]);
  noteBox=null;
  table=$init(new Ellipse(),$o1=>{$o1.Height=400;$o1.Stroke=Theme.Line;$o1.StrokeThickness=2;$o1.Fill=Theme.B("#1B2E34");});
@@ -6388,7 +6413,10 @@ Canvas.SetTop(this.six[i],730+Math.trunc(i/3)*52);
 }
 Canvas.SetLeft(this.chat,x);
 this.chat.Wide(side-30);
-this.turnText.Width=side-96;
+this.turnText.Width=side-(Session.Single?158:96);
+Canvas.SetLeft(this.haltBtn,x+side-148);
+Canvas.SetTop(this.haltBtn,18);
+this.haltBar.Width=GamePage.TW;
 Canvas.SetLeft(this.findBtn,x+side-86);
 Canvas.SetTop(this.findBtn,18);
 this.find.Width=side-30;
@@ -6407,7 +6435,20 @@ Canvas.SetTop(this.logView,60+d);
 Canvas.SetTop(this.chat,60+h+8);
 this.logView.ScrollToEnd();
 }
+ haltBtn=null;
+ haltBar=$init(new Border(),$o1=>{$o1.Height=860;$o1.Background=Theme.B("#A80E141A");$o1.Visibility=Visibility.Collapsed;});
+ halted=false;
+ Halt(on){
+if(on&&(this.v==null||this.v.Over)){return;}
+this.halted=on;
+this.haltBar.Visibility=on?Visibility.Visible:Visibility.Collapsed;
+(this.haltBtn.Child).Text=on?"繼續":"暫停";
+this.haltBtn.Background=on?Theme.Red:Theme.PanelHi;
+Anim.Hold(on);
+Session.Send($init(new Msg(),$o1=>{$o1.Kind="hold";$o1.Value=on?1:0;}));
+}
  Dispose(){
+Anim.Hold(false);
 this.closed=true;
 this.timer.Stop();
 $evoff(App.Win,"PreviewKeyDown",$m(this,"Key"));
@@ -6607,9 +6648,8 @@ this.talk.Children.Remove(b);
  marks=new Map([]);
  MarkBox(seat){
 let m;
-let has=$C.tryGet(this.marks,seat,{get v(){return m;},set v($){m=$;}},0);
 let real=GamePage.Sure(seat,this.v);
-let auto=!has&&real!==Faction.None;
+let auto=real!==Faction.None,has=$C.tryGet(this.marks,seat,{get v(){return m;},set v($){m=$;}},0)&&!auto;
 let g=$init(new Grid(),$o1=>{$o1.Tag="note";$o1.Width=38;$o1.Height=54;$o1.Background=Brushes.Transparent;$o1.Cursor=Cursors.Hand;});
 if(has||auto){
 let im=CardArt.Identity(auto?real:m,32);
@@ -6625,8 +6665,12 @@ t.Margin=new Thickness(4,0,0,9);
 t.VerticalAlignment=VerticalAlignment.Bottom;
 g.Children.Add(t);
 }
+if(auto){
+g.Cursor=Cursors.Arrow;
+g.ToolTip="已經由試探或公開文件確定身份";
+}
 $ev(g,"MouseLeftButtonUp",((o,e)=>{
-if(this.choosing!=null){return;}
+if(this.choosing!=null||auto){return;}
 e.Handled=true;
 Sound.Play("按鈕");
 let n=has?m+1:0;
@@ -6849,7 +6893,7 @@ this.RefreshAsk();
 let now=$T.DateTime.UtcNow;
 let dt=($op("op_Subtraction",now,this.lastTick)).TotalSeconds;
 this.lastTick=now;
-if(this.ask==null||this.ask.Timeout<=0||this.paused){return;}
+if(this.ask==null||this.ask.Timeout<=0||this.paused||this.halted){return;}
 this.remain-=dt;
 let s=Math.max(0,Math.trunc(Math.ceil(this.remain)));
 this.clock.Text=$T.Int32_ToString(s);
@@ -6870,7 +6914,7 @@ this.CloseAsk();
 else {this.Reply(null,(-1));}
 }
  Key(s,e){
-if(this.ask==null||this.noteBox!=null||this.chat.Typing||this.find.IsKeyboardFocused){return;}
+if(this.ask==null||this.halted||this.noteBox!=null||this.chat.Typing||this.find.IsKeyboardFocused){return;}
 if(e.Key===GamePage.Key_Esc){
 if(this.ask.Kind===AskKind.Target){return;}
 this.selected=(-1);
@@ -6914,6 +6958,17 @@ this.RefreshAsk();
 }
 }
 else {this.FillAsk();}
+if(this.panel==null||this.ask.Kind===AskKind.Role){this.peek=false;}
+else {
+if(this.peek){
+this.panel.Visibility=Visibility.Collapsed;
+this.prompt.Text="正在查看牌桌";
+}
+this.AddButton(this.peek?"回到選擇":"查看牌桌",(()=>{
+this.peek=!this.peek;
+this.RefreshAsk();
+}),this.peek?Theme.Red:Theme.B("#4A5F8C"));
+}
 Theme.Colour(this.prompt,this.prompt.Text);
 this.buttons.LayoutTransform=Transform.Identity;
 this.buttons.Measure(new Size(2000,100));
@@ -7138,7 +7193,8 @@ let all=play?$L.ToList($L.SelectMany(this.choosing.Targets,((s)=>$L.Select($L.Wh
 let groups=$L.ToList($L.OrderBy($L.GroupBy(all,((x)=>x.Seat)),((x)=>(x.Key-this.v.Me+this.v.Seats.length)%this.v.Seats.length)));
 Theme.At(Theme.Center(Theme.Text(play?"選擇要燒毀的情報":this.ask.Text,28,Theme.Paper,true),GamePage.TW),0,20,g);
 Theme.At(Theme.Center(Theme.Text(play?"點一張牌就會對那位玩家使用【燒毀】":this.ask.Max>1?"點選要燒毀的牌，已選 "+this.picks.length+"／"+this.ask.Max+" 張":"點選後按「確定」",16,Theme.Dim),GamePage.TW),0,60,g);
-let pad=12,gap=16,head=40,top0=92,room=486;
+let pad=12,gap=16,top0=92,room=486;
+let head=this.v.UseRoles?64:40;
 let w=0;
 let cut=null;
 for(let rows=1;rows<=Math.min(3,groups.length);rows++){
@@ -7149,7 +7205,7 @@ let n=Math.trunc((groups.length-at+rows-r-1)/(rows-r));
 c.push(n);
 at+=n;
 }
-let best=Math.min(200,((486-16*(rows-1))/rows-40-12)/1.5);
+let best=Math.min(200,((486-16*(rows-1))/rows-head-12)/1.5);
 at=0;
 for(let n of $it(c)){
 let k=$L.Sum($L.Take($L.Skip(groups,at),n),((x)=>$L.Count(x)));
@@ -7161,7 +7217,7 @@ w=best;
 cut=c;
 }
 }
-let gh=40+w*1.5+12,y=92+(486-cut.length*gh-(cut.length-1)*16)/2;
+let gh=head+w*1.5+12,y=92+(486-cut.length*gh-(cut.length-1)*16)/2;
 let from=0;
 for(let n of $it(cut)){
 let row=$L.ToList($L.Take($L.Skip(groups,from),n));
@@ -7178,6 +7234,11 @@ name.TextTrimming=TextTrimming.CharacterEllipsis;
 name.TextWrapping=TextWrapping.NoWrap;
 name.MaxWidth=gw-24-62;
 Theme.At(name,x+12,y+8,g);
+if(this.v.UseRoles){
+let ro=Theme.Text(s.Role===Role.None?"角色未公開":Names.Of$6(s.Role),16,s.Role===Role.None?Theme.Dim:Theme.Brass,true);
+ro.TextWrapping=TextWrapping.NoWrap;
+Theme.At(ro,x+12,y+34,g);
+}
 let tally=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.Width=62;});
 for(let col of $it([CardColor.Red,CardColor.Blue,CardColor.Black])){
 let b=Theme.Center(Theme.Text($T.Int32_ToString($L.Count(s.Intel,((c)=>c.Has(col)))),13,Brushes.White,true),18);
@@ -7205,7 +7266,7 @@ if(!this.BurnChoosing){return;}
 this.burnCard=i.Card.Id;
 this.Reply(this.choosing,seat);
 }));
-Theme.At(c1,cx,y+40,g);
+Theme.At(c1,cx,y+head,g);
 cx+=w+8;
 }
 x+=gw+16;
@@ -7244,7 +7305,7 @@ return s<0||s>=this.v.Seats.length?"":s===this.v.Me?"你":this.v.Seats[s].Name;
 return this.choosing!=null&&this.choosing.Kind!==OptKind.Send&&this.choosing.Func===Func.Expose;
 }
  MarkTargets(){
-for(let kv of $it(this.seatEl)){GamePage.SetGlow(kv.Value,this.choosing!=null&&!(this.Exposing)&&$C.has(this.choosing.Targets,kv.Key));}
+for(let kv of $it(this.seatEl)){GamePage.SetGlow(kv.Value,this.choosing!=null&&!this.peek&&!(this.Exposing)&&$C.has(this.choosing.Targets,kv.Key));}
 for(let kv of $it(this.stackEl)){GamePage.SetGlow(kv.Value,this.choosing!=null&&this.Exposing&&$C.has(this.choosing.Targets,kv.Key));}
 }
  static SetGlow(e,on){
@@ -7547,8 +7608,8 @@ if(s.Secret){Theme.At($init(new Border(),$o1=>{$o1.Child=Theme.Text("密",12,The
 }
 if(mark){
 Theme.At(this.MarkBox(i),w-42,72,c);
-let mk;
-if(!$C.tryGet(this.marks,i,{get v(){return mk;},set v($){mk=$;}},0)){mk=GamePage.Sure(i,this.v);}
+let mk=GamePage.Sure(i,this.v),mine=0;
+if(mk>2&&$C.tryGet(this.marks,i,{get v(){return mine;},set v($){mine=$;}},0)){mk=mine;}
 if(mk<3){Theme.At($init(new Border(),$o1=>{$o1.Width=7;$o1.Height=h-24;$o1.CornerRadius=new CornerRadius(3);$o1.Background=Theme.Of$2(mk);}),0,12,c);}
 }
 if(this.notes.has(i)){Theme.At(this.NoteTag(i,w-16-(ptag==null?0:120)),8,125,c);}
@@ -7569,7 +7630,7 @@ let g=$init(new Grid(),$o1=>{$o1.Width=w;$o1.Height=h;$o1.RenderTransform=new Tr
 g.Children.Add(c);
 g.Children.Add(GamePage.GlowBorder());
 $ev(g,"MouseLeftButtonUp",((o,e)=>{
-if(this.choosing!=null&&!this.Exposing&&$C.has(this.choosing.Targets,i)){this.Reply(this.choosing,i);}
+if(this.choosing!=null&&!this.peek&&!this.Exposing&&$C.has(this.choosing.Targets,i)){this.Reply(this.choosing,i);}
 }));
 let sk=me?1:this.seatK;
 if(!me){g.LayoutTransform=new ScaleTransform(sk,sk);}
@@ -10632,6 +10693,17 @@ this.ToggleFind();
 }
 }));
 this.uiLayer.Children.Add(this.find);
+this.haltBtn=Theme.Button("暫停",(()=>this.Halt(!this.halted)),Theme.PanelHi,14,56,30);
+if(Session.Single){this.uiLayer.Children.Add(this.haltBtn);}
+let hp=$init(new StackPanel(),$o1=>{$o1.VerticalAlignment=VerticalAlignment.Center;});
+let ht=Theme.Text("遊戲已暫停",44,Theme.Paper,true);
+ht.HorizontalAlignment=HorizontalAlignment.Center;
+hp.Children.Add(ht);
+let go=Theme.Button("繼續遊戲",(()=>this.Halt(false)),Theme.Red,24,260,62);
+go.Margin=new Thickness(0,24,0,0);
+hp.Children.Add(go);
+this.haltBar.Child=hp;
+this.top.Children.Add(this.haltBar);
 this.findBtn=Theme.Button("搜尋",$m(this,"ToggleFind"),Theme.PanelHi,14,56,30);
 this.uiLayer.Children.Add(this.findBtn);
 this.find.Visibility=Visibility.Collapsed;
@@ -10871,7 +10943,7 @@ Theme.At(Theme.Text("同時達成的時候",20,Theme.Brass,true),22,y+10,this.bo
 this.Points(22,y+46,620,20,["達成條件就立刻結束，不需要宣告。","同時達成時，輪到回合的玩家優先，再依座位順序。","幾位醬油同時完成任務，會一起獲勝。"]);
 Theme.At(HelpPage.Box(688,400,Theme.Bad),688,244,this.body);
 Theme.At(Theme.Text("死亡與輸掉",24,Theme.Bad,true),710,260,this.body);
-this.Points(710,308,640,20,["面前有第 3 張黑色情報就死亡出局，並公開身份。","第 3 張黑色到手當下就死，來不及用【燒毀】，要提早燒。","如果同一張牌剛好也讓他達成勝利條件，算獲勝，不算死亡。","輪到自己卻沒有牌可以當情報傳出，會直接輸掉，這種情況不公開身份。","有些角色的技能會在有人死亡時發動，也有角色的任務和死亡有關。","換陣營（5 人、7 人標準）：第一位潛伏或軍情的人死亡時，醬油可以加入他的陣營。加入後不能再靠機密任務獲勝，而且大家都會知道。"]);
+this.Points(710,308,640,20,["面前有第 3 張黑色情報就死亡出局，並公開身份。","第 3 張黑色到手當下就死，來不及用【燒毀】，要提早燒。","如果同一張牌剛好也讓他達成勝利條件，算獲勝，不算死亡。","輪到自己卻沒有牌可以當情報傳出，會直接輸掉，這種情況不公開身份。","有些角色的技能會在有人死亡時發動，也有角色的任務和死亡有關。","換陣營（5 人、7 人標準，房主可以關閉）：第一位潛伏或軍情的人死亡時，醬油可以加入他的陣營。加入後不能再靠機密任務獲勝，而且大家都會知道。"]);
 }
  Chain(){
 Theme.At(HelpPage.Box(1376,340),0,0,this.body);
@@ -11571,7 +11643,7 @@ class NewsPage extends Canvas{
  constructor(close){super();this.Width=1440;
 this.Height=860;
 this.Background=Theme.Felt;
-Settings.SeenNews="3.8";
+Settings.SeenNews="3.9";
 Settings.Save();
 let t=Theme.Text("更新內容",46,Theme.Paper,true);
 t.FontFamily=Theme.Kai;
@@ -11606,7 +11678,7 @@ list.Children.Add($init(new Border(),$o1=>{$o1.Child=sp;$o1.Width=1000;$o1.Margi
 Theme.At($init(new ScrollViewer(),$o1=>{$o1.Content=list;$o1.Width=1020;$o1.Height=744;$o1.VerticalScrollBarVisibility=ScrollBarVisibility.Auto;}),220,96,this);}
 }
 $lazy(NewsPage,{
- All:()=>[new Update("3.8","2027-01-02",["修正嚴重錯誤：禮服蒙面人發動「英雄」、選牌放回牌庫頂時，整局會中斷並跳出「主機發生錯誤」","主選單點右上角的版本號，可以看每一版的更新內容"]),new Update("3.7","2027-01-02",["陣營名稱改成潛伏、軍情、醬油；回合流程的「收尾」改成「結束回合」","公開文件推理出的身份會自動標記，和試探的結果一起推算","對局紀錄加上「第 n 輪」、關鍵字搜尋，玩家名字改成粗體","單機模式也有聊天室，並新增快速表情","電腦會防蝮蛇這類會奪走勝利的角色；關鍵時刻會說話","蝮蛇的合金裝備擋下死亡時，有專屬動畫","結算畫面標示中途換陣營的醬油","已使用技能後面的備註改成白色"]),new Update("3.6","2027-01-02",["新增線上聊天室","點開邀請連結就會直接進房，不用輸入房號","對局紀錄可以改成顯示角色名稱，已知身份的玩家名字會上陣營色","對局結束後可以回頭查看整局紀錄","陣營文字上色：潛伏紅、軍情藍、醬油綠"]),new Update("3.5","2027-01-02",["遊戲名稱改為「風聲」"]),new Update("3.4","2027-01-02",["技能名稱照規則書分色：藍色回應式、紅色自動式、黃色限定","已發動的技能改成暗灰色；整局都不能再用的，名稱再加刪除線"]),new Update("3.3","2027-01-02",["規則改照「黑名單」規則書：試探猜中抽 1 張、亮劍可鎖定任意人數等","5 人與 7 人標準局新增「換陣營」，附全場特效","畫面會自動填滿視窗，設定裡可以選畫面比例、介面大小和全螢幕"]),new Update("3.2","2027-01-02",["電腦更積極拿情報：比較敢收看不到內容的密電，看到己方顏色經過會用截獲去搶","也會看是誰傳的，隊友傳來的較放心收、可疑的人傳來的較提防"]),new Update("3.1","2027-01-01",["限定技能特效修改：螳螂捕蟬改成鏡頭一路後拉，獵人背後還有黃雀","殺意改成放大目標一刀斬斷，換新音效","咄咄逼人改成三次逼近的特寫","反擊改成鋼鐵鐵拳連砸兩下，換成沉重的鋼鐵音效"]),new Update("3.0","2027-01-01",["主頁改成三陣營角色對峙，每次載入換不同角色","25 個限定技能都有專屬特效和音效","開房可以分開選「出牌時間」（每回合 45／90／180 秒、無限制）與「回應時間」（每次 5／10／20 秒、無限制），無限制時等太久會提示，房主可以請電腦代為決定","彈孔改成寫實的玻璃裂紋"]),new Update("2.9","2027-01-01",["介面調整：傳遞方式移到牌的左上角，手牌重疊時也看得到，並補上牌名","差一張就獲勝或死亡時數字會發亮","桌面中央顯示輪到誰和回合階段","註記改成鉛筆按鈕、情報牌放大","音量等收進「設定」","「總是不回應」縮小","等候室分區，並記住上次的房間設定","手機直拿時提示轉橫"]),new Update("2.8","2027-01-01",["試探確定對方真實陣營時，跳出「身份曝光」特效（只有看得到試探內容的人會看到）","試探紀錄簡化成只顯示結果"]),new Update("2.7","2027-01-01",["新增「遊戲說明」：回合流程、傳遞方式、勝利與死亡、功能卡（14 張都有情境範例）、結算順序、身份與角色、模式與設定、常見問題","主選單與牌桌右側都能打開"]),new Update("2.6","2027-01-01",["蝮蛇勝利動畫的裂痕重做：卡圖沿著裂縫碎開，毒牙咬穿畫面時像玻璃被擊中"]),new Update("2.5","2027-01-01",["連線新增「出牌時間」：不限時、標準、快速，時間到由電腦代為決定"]),new Update("2.4","2027-01-01",["電腦推理加強：湊滿 3 張同色卻沒獲勝的人，所有難度都知道他不是那個陣營，不再把己方顏色傳給他","看得到的致勝或致死情報不再判斷錯誤"]),new Update("2.3","2027-01-01",["牌放大時一律留在畫面內，靠近上緣的玩家不會再被切掉","上排座位的「鎖定」「調離」標籤也不再被切到"]),new Update("2.2","2027-01-01",["電腦新增「瘋狂」難度：非常積極殺人","新增 4 人模式：4 人（潛伏 1、軍情 1、醬油 2）、4 人簡易（潛伏 2、軍情 2）"]),new Update("2.1","2027-01-01",["功能卡改照「黑名單 功能卡效果」文件：新增博弈、權衡、增援、調包、轉移、公開文件，拿掉退回，牌組改為 113 張","鎖定、調虎離山、截獲、破譯、真偽莫辨的規則一併修正","技能說明：已發動的註記移到該技能最後面","每回合一次的技能改成藍字"]),new Update("2.0","2027-01-01",["角色技能與任務改用新文件：23 位角色的技能更新，每位角色新增 1 個限定技能（每局一次，黃字標示，用過標紅）","貝雷帽的任務改為手牌 3 紅 3 藍"]),new Update("1.14","2027-01-01",["偷龍轉鳳改為每次傳遞只能發動一次"]),new Update("1.13","2027-01-01",["更新戴笠、情報處長的卡面"]),new Update("1.12","2027-01-01",["新增「專長補給」：開房可勾選，技能要用的牌起手一定有一張，之後每兩次回合抽牌至少進一張","網頁版修正：角色技能全部被標成「已發動」、「離開遊戲」按了沒有反應"]),new Update("1.11","2027-01-01",["結算畫面：滑鼠移到醬油玩家上，會顯示他的獲勝條件","網頁版修正打開試探紀錄時跳出的錯誤"]),new Update("1.10","2027-01-01",["選擇要燒毀的情報時放大顯示，直接點牌就能燒","自己傳的情報回到情報處長面前時，可以先用偷龍轉鳳調換，電腦也會這樣做"]),new Update("1.9","2027-01-01",["結算畫面改版：勝利者放大顯示在上方並標出獲勝方式，其他玩家排在下方，公布角色和陣營"]),new Update("1.8","2027-01-01",["電腦玩家：直達時不再對指定對象以外的人用【調虎離山】","鎖定某人後，不再無故把直達給別人"]),new Update("1.7","2027-01-01",["電腦玩家：情報下一個就會輪到自己時，不再浪費【截獲】"]),new Update("1.6","2027-01-01",["區網開房時，房主可以分別開放「全玩家自選陣營」和「全玩家自選角色」"]),new Update("1.5","2027-01-01",["功能牌連鎖時，牌的上方標示使用順序，最後使用的標「先生效」","【識破】會標出是對哪一張牌發動"]),new Update("1.4","2027-01-01",["勝利動畫更新：蝮蛇奪走勝利改成雙眼撲咬、殲滅敵方改成槍響與彈孔、最後倖存改成橢圓形熄燈","動畫結束時不再閃出牌桌"]),new Update("1.3","2027-01-01",["新增混色牌模式（紅黑、藍黑），在等候室勾選"]),new Update("1.2","2027-01-01",["角色技能的優先權高於功能牌：視為鎖定、識破、調虎離山、截獲的技能，都不會被功能牌無效"]),new Update("1.1","2027-01-01",["單機對戰可以自己指定陣營和角色","福爾摩斯用【真相】看過的試探，也會留下紀錄"]),new Update("1.0","2027-01-01",["第一個有版本號的版本","電腦三種難度改成不同個性","傳遞中的情報標示由誰傳出","刀鋒、職業殺手、譯電員換新圖"])]});
+ All:()=>[new Update("3.9","2027-01-02",["燒毀特效重做：情報從四周著火，越燒越小塊，音效也換新","選擇要燒毀的情報時，玩家名稱下方會顯示他的角色","選牌視窗蓋住牌桌時，可以按「查看牌桌」暫時收起，看完再回來選","單機對戰可以暫停","開房時勾選的特殊規則會反底高亮","5 人、7 人標準局的「換陣營」改成可以選擇開或關","由試探或公開文件確定身份的玩家，標記會固定，不能再手動更改","角色圖鑑戰績的「機密任務」改成「醬油勝利」"]),new Update("3.8","2027-01-02",["修正嚴重錯誤：禮服蒙面人發動「英雄」、選牌放回牌庫頂時，整局會中斷並跳出「主機發生錯誤」","主選單點右上角的版本號，可以看每一版的更新內容"]),new Update("3.7","2027-01-02",["陣營名稱改成潛伏、軍情、醬油；回合流程的「收尾」改成「結束回合」","公開文件推理出的身份會自動標記，和試探的結果一起推算","對局紀錄加上「第 n 輪」、關鍵字搜尋，玩家名字改成粗體","單機模式也有聊天室，並新增快速表情","電腦會防蝮蛇這類會奪走勝利的角色；關鍵時刻會說話","蝮蛇的合金裝備擋下死亡時，有專屬動畫","結算畫面標示中途換陣營的醬油","已使用技能後面的備註改成白色"]),new Update("3.6","2027-01-02",["新增線上聊天室","點開邀請連結就會直接進房，不用輸入房號","對局紀錄可以改成顯示角色名稱，已知身份的玩家名字會上陣營色","對局結束後可以回頭查看整局紀錄","陣營文字上色：潛伏紅、軍情藍、醬油綠"]),new Update("3.5","2027-01-02",["遊戲名稱改為「風聲」"]),new Update("3.4","2027-01-02",["技能名稱照規則書分色：藍色回應式、紅色自動式、黃色限定","已發動的技能改成暗灰色；整局都不能再用的，名稱再加刪除線"]),new Update("3.3","2027-01-02",["規則改照「黑名單」規則書：試探猜中抽 1 張、亮劍可鎖定任意人數等","5 人與 7 人標準局新增「換陣營」，附全場特效","畫面會自動填滿視窗，設定裡可以選畫面比例、介面大小和全螢幕"]),new Update("3.2","2027-01-02",["電腦更積極拿情報：比較敢收看不到內容的密電，看到己方顏色經過會用截獲去搶","也會看是誰傳的，隊友傳來的較放心收、可疑的人傳來的較提防"]),new Update("3.1","2027-01-01",["限定技能特效修改：螳螂捕蟬改成鏡頭一路後拉，獵人背後還有黃雀","殺意改成放大目標一刀斬斷，換新音效","咄咄逼人改成三次逼近的特寫","反擊改成鋼鐵鐵拳連砸兩下，換成沉重的鋼鐵音效"]),new Update("3.0","2027-01-01",["主頁改成三陣營角色對峙，每次載入換不同角色","25 個限定技能都有專屬特效和音效","開房可以分開選「出牌時間」（每回合 45／90／180 秒、無限制）與「回應時間」（每次 5／10／20 秒、無限制），無限制時等太久會提示，房主可以請電腦代為決定","彈孔改成寫實的玻璃裂紋"]),new Update("2.9","2027-01-01",["介面調整：傳遞方式移到牌的左上角，手牌重疊時也看得到，並補上牌名","差一張就獲勝或死亡時數字會發亮","桌面中央顯示輪到誰和回合階段","註記改成鉛筆按鈕、情報牌放大","音量等收進「設定」","「總是不回應」縮小","等候室分區，並記住上次的房間設定","手機直拿時提示轉橫"]),new Update("2.8","2027-01-01",["試探確定對方真實陣營時，跳出「身份曝光」特效（只有看得到試探內容的人會看到）","試探紀錄簡化成只顯示結果"]),new Update("2.7","2027-01-01",["新增「遊戲說明」：回合流程、傳遞方式、勝利與死亡、功能卡（14 張都有情境範例）、結算順序、身份與角色、模式與設定、常見問題","主選單與牌桌右側都能打開"]),new Update("2.6","2027-01-01",["蝮蛇勝利動畫的裂痕重做：卡圖沿著裂縫碎開，毒牙咬穿畫面時像玻璃被擊中"]),new Update("2.5","2027-01-01",["連線新增「出牌時間」：不限時、標準、快速，時間到由電腦代為決定"]),new Update("2.4","2027-01-01",["電腦推理加強：湊滿 3 張同色卻沒獲勝的人，所有難度都知道他不是那個陣營，不再把己方顏色傳給他","看得到的致勝或致死情報不再判斷錯誤"]),new Update("2.3","2027-01-01",["牌放大時一律留在畫面內，靠近上緣的玩家不會再被切掉","上排座位的「鎖定」「調離」標籤也不再被切到"]),new Update("2.2","2027-01-01",["電腦新增「瘋狂」難度：非常積極殺人","新增 4 人模式：4 人（潛伏 1、軍情 1、醬油 2）、4 人簡易（潛伏 2、軍情 2）"]),new Update("2.1","2027-01-01",["功能卡改照「黑名單 功能卡效果」文件：新增博弈、權衡、增援、調包、轉移、公開文件，拿掉退回，牌組改為 113 張","鎖定、調虎離山、截獲、破譯、真偽莫辨的規則一併修正","技能說明：已發動的註記移到該技能最後面","每回合一次的技能改成藍字"]),new Update("2.0","2027-01-01",["角色技能與任務改用新文件：23 位角色的技能更新，每位角色新增 1 個限定技能（每局一次，黃字標示，用過標紅）","貝雷帽的任務改為手牌 3 紅 3 藍"]),new Update("1.14","2027-01-01",["偷龍轉鳳改為每次傳遞只能發動一次"]),new Update("1.13","2027-01-01",["更新戴笠、情報處長的卡面"]),new Update("1.12","2027-01-01",["新增「專長補給」：開房可勾選，技能要用的牌起手一定有一張，之後每兩次回合抽牌至少進一張","網頁版修正：角色技能全部被標成「已發動」、「離開遊戲」按了沒有反應"]),new Update("1.11","2027-01-01",["結算畫面：滑鼠移到醬油玩家上，會顯示他的獲勝條件","網頁版修正打開試探紀錄時跳出的錯誤"]),new Update("1.10","2027-01-01",["選擇要燒毀的情報時放大顯示，直接點牌就能燒","自己傳的情報回到情報處長面前時，可以先用偷龍轉鳳調換，電腦也會這樣做"]),new Update("1.9","2027-01-01",["結算畫面改版：勝利者放大顯示在上方並標出獲勝方式，其他玩家排在下方，公布角色和陣營"]),new Update("1.8","2027-01-01",["電腦玩家：直達時不再對指定對象以外的人用【調虎離山】","鎖定某人後，不再無故把直達給別人"]),new Update("1.7","2027-01-01",["電腦玩家：情報下一個就會輪到自己時，不再浪費【截獲】"]),new Update("1.6","2027-01-01",["區網開房時，房主可以分別開放「全玩家自選陣營」和「全玩家自選角色」"]),new Update("1.5","2027-01-01",["功能牌連鎖時，牌的上方標示使用順序，最後使用的標「先生效」","【識破】會標出是對哪一張牌發動"]),new Update("1.4","2027-01-01",["勝利動畫更新：蝮蛇奪走勝利改成雙眼撲咬、殲滅敵方改成槍響與彈孔、最後倖存改成橢圓形熄燈","動畫結束時不再閃出牌桌"]),new Update("1.3","2027-01-01",["新增混色牌模式（紅黑、藍黑），在等候室勾選"]),new Update("1.2","2027-01-01",["角色技能的優先權高於功能牌：視為鎖定、識破、調虎離山、截獲的技能，都不會被功能牌無效"]),new Update("1.1","2027-01-01",["單機對戰可以自己指定陣營和角色","福爾摩斯用【真相】看過的試探，也會留下紀錄"]),new Update("1.0","2027-01-01",["第一個有版本號的版本","電腦三種難度改成不同個性","傳遞中的情報標示由誰傳出","刀鋒、職業殺手、譯電員換新圖"])]});
 class Session{
  static room=null;
  static link=null;
@@ -11624,7 +11696,7 @@ return Deck.Load(IOPath.Combine(AppDomain.CurrentDomain.BaseDirectory,"Data",fil
 Session.Leave();
 let r=$init(new Room(single,(()=>Session.LoadDeck("cards.csv"))),$o1=>{$o1.LoadMixed=(()=>Session.LoadDeck("cards_混色.csv"));});
 let o=Settings.Lobby;
-r.Preset(o[0],o[1]===1,o[2]===1,o[3]===1,o[4],o[5]===1,o[6]===1,o[7]);
+r.Preset(o[0],o[1]===1,o[2]===1,o[3]===1,o[4],o[5]===1,o[6]===1,o[7],o[8]===1);
 let l=r.AddHost(Settings.Name);
 if(!single){r.Listen(port);}
 Session.room=r;
@@ -11969,7 +12041,7 @@ Theme.At(t,264+dx/2,508,this);
 let tag=Theme.Text("潛伏與軍情的情報攻防",24,Theme.B("#F5DCA2"),true);
 tag.IsHitTestVisible=false;
 Theme.At(tag,298+dx/2,690,this);
-let fresh=Settings.SeenNews!=="3.8";
+let fresh=Settings.SeenNews!=="3.9";
 let vt=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;});
 vt.Children.Add(Theme.Text("版本 "+$s(GameVersion.Text)+"　更新內容",16,Theme.InkText,true));
 if(fresh){vt.Children.Add($init(new Border(),$o1=>{$o1.Child=Theme.Plain("新",13,Theme.Paper,true);$o1.Background=Theme.Red;$o1.CornerRadius=new CornerRadius(4);$o1.Padding=new Thickness(5,0,5,1);$o1.Margin=new Thickness(8,0,0,0);$o1.VerticalAlignment=VerticalAlignment.Center;}));}
@@ -12020,12 +12092,22 @@ class LobbyPage extends Canvas{
 this.chat.Show(c);
 if(!c.Mine){Sound.Play("傳到下家");}
 }
+ static Lit(c,on){
+let m=c.Margin;
+c.Margin=new Thickness(0);
+if(on){
+let t=c.Content;
+t.Foreground=Theme.InkText;
+t.FontWeight=FontWeights.Bold;
+}
+return $init(new Border(),$o1=>{$o1.Child=c;$o1.Margin=new Thickness(Math.max(0,m.Left-8),Math.max(0,m.Top-4),0,0);$o1.Padding=new Thickness(8,3,8,4);$o1.Background=on?Theme.B("#F0C048"):Brushes.Transparent;$o1.CornerRadius=new CornerRadius(6);});
+}
  static Box(page,title){
-let sp=$init(new StackPanel(),$o1=>{$o1.Margin=new Thickness(18,10,10,12);});
+let sp=$init(new StackPanel(),$o1=>{$o1.Margin=new Thickness(18,8,10,10);});
 let t=Theme.Text(title,18,Theme.Brass,true);
-t.Margin=new Thickness(0,0,0,8);
+t.Margin=new Thickness(0,0,0,6);
 sp.Children.Add(t);
-page.Children.Add($init(new Border(),$o1=>{$o1.Child=sp;$o1.Width=400;$o1.Margin=new Thickness(0,0,0,10);$o1.Background=Theme.Panel;$o1.BorderBrush=Theme.Line;$o1.BorderThickness=new Thickness(1.5);$o1.CornerRadius=new CornerRadius(8);}));
+page.Children.Add($init(new Border(),$o1=>{$o1.Child=sp;$o1.Width=400;$o1.Margin=new Thickness(0,0,0,8);$o1.Background=Theme.Panel;$o1.BorderBrush=Theme.Line;$o1.BorderThickness=new Thickness(1.5);$o1.CornerRadius=new CornerRadius(8);}));
 return sp;
 }
  Update(m){
@@ -12033,7 +12115,7 @@ this.$last=m;let host=m.Lobby[m.Seat].Host;
 let now=Variant.All[m.Value];
 let useRoles=!now.Simple||m.Value2===1,mine=!Session.Single&&(m.PickFaction||m.PickRole);
 if(mine&&(m.WantFaction!==Session.WantFaction||m.WantRole!==Session.WantRole)){LobbyPage.SendWant();}
-if(host){Settings.KeepLobby([m.Value,m.Value2,m.Mixed?1:0,m.Supply?1:0,m.Time,m.PickFaction?1:0,m.PickRole?1:0,m.Reply]);}
+if(host){Settings.KeepLobby([m.Value,m.Value2,m.Mixed?1:0,m.Supply?1:0,m.Time,m.PickFaction?1:0,m.PickRole?1:0,m.Reply,m.NoSwap?1:0]);}
 this.rows.Children.Clear();
 this.right.Children.Clear();
 for(let i=0;i<m.Lobby.length;i++){this.rows.Children.Add(this.SeatRow(i,m.Lobby[i],host,i===m.Seat,Math.min(82,(mine?452:548)/m.Lobby.length-8)));}
@@ -12051,7 +12133,7 @@ let k=i;
 let on=i===m.Value;
 let b=Theme.Button(Variant.All[i].Name,(()=>{
 if(host&&!on){Session.Send($init(new Msg(),$o1=>{$o1.Kind="variant";$o1.Value=k;}));}
-}),on?Theme.BrassDark:Theme.PanelHi,17,115,38);
+}),on?Theme.BrassDark:Theme.PanelHi,17,115,36);
 b.Padding=new Thickness(4,0,4,0);
 b.Margin=new Thickness(0,0,9,7);
 if(!host){b.IsEnabled=false;}
@@ -12074,13 +12156,18 @@ right1.Children.Add(t);
 }
 let mx=$init(new CheckBox(),$o1=>{$o1.IsChecked=m.Mixed;$o1.IsEnabled=host;$o1.Content=Theme.Text("混色牌模式（加入紅黑、藍黑牌）",18,Theme.Paper);$o1.VerticalContentAlignment=VerticalAlignment.Center;$o1.Margin=new Thickness(0,10,0,0);$o1.ToolTip="部分單色牌換成混色牌，總張數不變。混色牌同時算兩種顏色：既能湊齊獲勝，也算一張假情報。";});
 $ev(mx,"Click",((o,e)=>Session.Send($init(new Msg(),$o1=>{$o1.Kind="mixed";$o1.Value=mx.IsChecked===true?1:0;}))));
-right2.Children.Add(mx);
+right2.Children.Add(LobbyPage.Lit(mx,m.Mixed));
 let su=$init(new CheckBox(),$o1=>{$o1.IsChecked=m.Supply&&useRoles;$o1.IsEnabled=host&&useRoles;$o1.Content=Theme.Text("專長補給（技能要用的牌保證抽得到）",18,useRoles?Theme.Paper:Theme.Dim);$o1.VerticalContentAlignment=VerticalAlignment.Center;$o1.Margin=new Thickness(0,10,0,0);$o1.ToolTip="起手 3 張一定有一張，之後每兩次回合抽牌至少進一張。抽牌張數不變。\n柒佰：鎖定　致命香水：鎖定或調虎離山　情報處長、六姐、戴笠：試探　譯電員：破譯或識破";});
 $ev(su,"Click",((o,e)=>Session.Send($init(new Msg(),$o1=>{$o1.Kind="supply";$o1.Value=su.IsChecked===true?1:0;}))));
-right2.Children.Add(su);
+right2.Children.Add(LobbyPage.Lit(su,m.Supply&&useRoles));
+if(now.Bystander===1){
+let sw=$init(new CheckBox(),$o1=>{$o1.IsChecked=!m.NoSwap;$o1.IsEnabled=host;$o1.Content=Theme.Plain("換陣營（醬油可以加入死者的陣營）",18,Theme.Paper);$o1.VerticalContentAlignment=VerticalAlignment.Center;$o1.Margin=new Thickness(0,10,0,0);$o1.ToolTip="第一位潛伏或軍情的人死亡時，醬油可以放棄機密任務、加入他的陣營，改成集滿 3 張該陣營的情報獲勝。加入後所有人都會知道。";});
+$ev(sw,"Click",((o,e)=>Session.Send($init(new Msg(),$o1=>{$o1.Kind="swap";$o1.Value=sw.IsChecked===true?1:0;}))));
+right2.Children.Add(LobbyPage.Lit(sw,!m.NoSwap));
+}
 if(!Session.Single){
 let pick=((word,kind,sec,now2,tip)=>{
-let tm=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.Margin=new Thickness(0,9,0,0);});
+let tm=$init(new StackPanel(),$o1=>{$o1.Orientation=Orientation.Horizontal;$o1.Margin=new Thickness(0,7,0,0);});
 right2.Children.Add(tm);
 let tl=Theme.Text(word,16,Theme.Dim);
 tl.Width=72;
@@ -12109,7 +12196,7 @@ pr.Children.Add(Theme.Text("全玩家自選",18,Theme.Dim));
 let tick=((word,kind,on,can,tip)=>{
 let c=$init(new CheckBox(),$o1=>{$o1.IsChecked=on;$o1.IsEnabled=host&&can;$o1.Content=Theme.Text(word,18,can?Theme.Paper:Theme.Dim);$o1.VerticalContentAlignment=VerticalAlignment.Center;$o1.Margin=new Thickness(18,0,0,0);$o1.ToolTip=tip;});
 $ev(c,"Click",((o,e)=>Session.Send($init(new Msg(),$o1=>{$o1.Kind=kind;$o1.Value=c.IsChecked===true?1:0;}))));
-pr.Children.Add(c);
+pr.Children.Add(LobbyPage.Lit(c,on&&can));
 });
 tick("陣營","pickfaction",m.PickFaction,true,"每位玩家可以秘密選擇想要的陣營，想要的人超過名額時抽籤。");
 tick("角色","pickrole",m.PickRole,useRoles,"每位玩家可以指定角色，多人選同一位時抽籤，沒抽中的照一般方式選角色。");
@@ -12127,7 +12214,7 @@ this.msg.Text=(m.Text??(host?"":"等待房主開始遊戲"));
 this.msg.Foreground=m.Text!=null?Theme.Bad:Theme.Dim;
 this.msg.Margin=new Thickness(0,2,0,4);
 page.Children.Add(this.msg);
-if(host){page.Children.Add(Theme.Button("開始遊戲",(()=>LobbyPage.Start(now,m.Value2===1)),Theme.Red,26,400,56));}
+if(host){page.Children.Add(Theme.Button("開始遊戲",(()=>LobbyPage.Start(now,m.Value2===1)),Theme.Red,26,400,52));}
 let leave=Theme.Button("離開",(()=>{
 Session.Leave();
 App.Win.Show(new MenuPage(null));
@@ -12288,7 +12375,7 @@ let t=Theme.Text(Session.Single?"單機對戰":"等候室",54,Theme.Paper,true);
 t.FontFamily=Theme.Kai;
 Theme.At(t,80,32,this);
 Theme.At(this.rows,80,124,this);
-Theme.At(this.right,910,20,this);
+Theme.At(this.right,910,14,this);
 if(Session.LastLog!=null){Theme.At(Theme.Button("上一局紀錄",(()=>{
 let p=null;
 p=new HistoryPage(Session.LastLog,(()=>this.Children.Remove(p)));
@@ -12353,6 +12440,7 @@ let k;
 return $T.Int32_TryParse(q,{get v(){return k;},set v($){k=$;}})?k:0;
 })));
 if(l.length===7){l=$L.ToArray($L.Concat(l,[2]));}
+if(l.length===8){l=$L.ToArray($L.Concat(l,[0]));}
 if(l.length===Settings.Lobby.length&&l[0]>=0&&l[0]<Variant.All.length){Settings.Lobby=l;}
 }
 }catch($e){{}}
@@ -12370,7 +12458,7 @@ $lazy(Settings,{
  Volume:()=>0.6,
  Speed:()=>1,
  TextScale:()=>1,
- Lobby:()=>[2,0,0,0,0,0,0,2],
+ Lobby:()=>[2,0,0,0,0,0,0,2,0],
  UiSize:()=>1,
  SeenNews:()=>"",
  AutoSkip:()=>true,
@@ -12687,7 +12775,7 @@ class BrokenCard_Piece{
  Edge=[];
 }
 
-Object.assign($types,{AiBrain,Card,Names,Deck,Emotes,GameOverException,PlayerState,Engine,Engine_Item,Engine_Transit,GameVersion,ProbeRecord,GameEvent,Option,Ask,Answer,SeatView,TransitView,StackView,PlayerView,LobbySeat,Msg,Wire,LocalLink,RemoteLink,RoleInfo,Roles,Variant,Room,Room_Seat,Room_In,Room_Stopped,Room_Reply,Anim,Anim_T,App,View,MainWindow,CardArt,ChatLine,ChatPanel,CodexPage,GamePage,GamePage_Sprite,UiExt,HelpPage,HelpPage_Info,HelpPage_Shot,LogLine,GameLog,HistoryPage,GamePage_Shard,GamePage_Bit,Update,NewsPage,Session,MenuPage,LobbyPage,Settings,MenuPage_Look,Stats,Stats_Record1,Theme,GamePage_BrokenCard,BrokenCard_Piece});
+Object.assign($types,{AiBrain,Card,Names,Deck,Emotes,GameOverException,PlayerState,Engine,Engine_Item,Engine_Transit,GameVersion,ProbeRecord,GameEvent,Option,Ask,Answer,SeatView,TransitView,StackView,PlayerView,LobbySeat,Msg,Wire,LocalLink,RemoteLink,RoleInfo,Roles,Variant,Room,Room_Seat,Room_In,Room_Stopped,Room_Reply,Anim,Anim_T,App,View,MainWindow,BurnData,CardArt,ChatLine,ChatPanel,CodexPage,GamePage,GamePage_Sprite,UiExt,HelpPage,HelpPage_Info,HelpPage_Shot,LogLine,GameLog,HistoryPage,GamePage_Shard,GamePage_Bit,Update,NewsPage,Session,MenuPage,LobbyPage,Settings,MenuPage_Look,Stats,Stats_Record1,Theme,GamePage_BrokenCard,BrokenCard_Piece});
 // ---------- 網頁版專用的調整 ----------
 Wire.ToLine = m => JSON.stringify(m, (k, v) => k === 'Seen' ? undefined : v);      // Seen 只有房主端知道，不傳給玩家
 Wire.FromLine = s => $hydrate(Msg, JSON.parse(s));
